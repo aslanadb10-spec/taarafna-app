@@ -1,0 +1,112 @@
+name: publish
+# النشر من هون (مستودع عام = دقايق GitHub بلا حد). الكود نفسو بيضل بالمستودع الخاص taarafna:
+# منقراه وقت النشر بس بمفتاح سرّي (PRIVATE_TOKEN)، وما بينحفظ هون ولا بينطبع بالسجل.
+# التشغيل: ملف request.txt (سطر واحد: server أو ota أو all) — أو يدوياً من Actions.
+on:
+  push:
+    branches: [main]
+    paths: ['request.txt']
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "server / ota / all"
+        default: "all"
+permissions:
+  contents: write
+concurrency: { group: publish, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: pub }
+      - name: what
+        id: w
+        run: |
+          W="${{ github.event.inputs.what }}"; [ -z "$W" ] && W=$(head -1 pub/request.txt | tr -d ' \r\n')
+          case "$W" in server|ota|all) ;; *) W=all;; esac
+          echo "what=$W" >> $GITHUB_OUTPUT; echo "النشر: $W"
+          if [ -z "${{ secrets.PRIVATE_TOKEN }}" ]; then echo "::error::PRIVATE_TOKEN missing"; exit 1; fi
+      - uses: actions/checkout@v4
+        with:
+          repository: aslanadb10-spec/taarafna
+          ref: main
+          token: ${{ secrets.PRIVATE_TOKEN }}
+          path: src
+          persist-credentials: false
+      # ===== السيرفر (نفس deploy-worker.yml بالخاص) =====
+      - name: Static assets
+        if: steps.w.outputs.what != 'ota'
+        working-directory: src
+        run: |
+          rm -rf server/public && mkdir -p server/public/assets
+          for d in gifts tex ico nc2 tt2 emb stk ti emo ml rk; do [ -d site/assets/$d ] && cp -r site/assets/$d server/public/assets/; done
+          mkdir -p server/public/assets/ml && (cd /tmp && npm pack @tensorflow/tfjs@4.22.0 --silent >/dev/null && tar xzf tensorflow-tfjs-4.22.0.tgz && cp package/dist/tf.min.js $GITHUB_WORKSPACE/src/server/public/assets/ml/tf.min.js)
+          cp -r web/. server/public/
+          printf '/assets/*\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000\n' > server/public/_headers
+          du -sh server/public
+      - name: Deploy server
+        if: steps.w.outputs.what != 'ota'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: src/server
+          command: deploy
+      # ===== تحديث التطبيق OTA (نفس ota.yml بالخاص). الرقم = 600 + رقم التشغيل (أكبر من آخر رقم من الخاص 544، فالجوالات بتاخدو) =====
+      - name: Zip site
+        if: steps.w.outputs.what != 'server'
+        working-directory: src
+        run: |
+          N=$((600 + ${{ github.run_number }}))
+          rm -rf prep stage && cp -r site prep
+          sed -i "s/^window.OTA_N = 0;/window.OTA_N = $N;/" prep/app_hub.js && grep -q "^window.OTA_N = $N;" prep/app_hub.js
+          python3 - <<'PY'
+          import os,re
+          H='gifts tex ico nc2 tt2 emb stk ti emo ml rk'.split()
+          rx=re.compile(r'(?<![A-Za-z0-9_./:-])assets/(' + '|'.join(H) + r')/')
+          n=0
+          for root,_,fs in os.walk('prep'):
+              for f in fs:
+                  if not f.endswith(('.html','.js','.css','.json','.webmanifest')): continue
+                  p=os.path.join(root,f); s=open(p,encoding='utf-8').read(); s2=rx.sub(r'https://api.taarafna.com/assets/\1/',s)
+                  if s2!=s: open(p,'w',encoding='utf-8').write(s2); n+=1
+          print('rewritten files',n)
+          PY
+          npm i --no-save --no-audit --no-fund --silent esbuild@0.28.2 javascript-obfuscator@4.1.1
+          python3 tools/legacy_css.py prep >/dev/null
+          python3 tools/compat.py prep >/dev/null
+          python3 tools/vendorize.py rewrite prep >/dev/null
+          OBFUSCATE=1 node tools/build_minify.mjs prep stage >/dev/null
+          python3 tools/vendorize.py fetch stage >/dev/null
+          python3 tools/vendorize.py fonts stage >/dev/null
+          test -f stage/index.html && test -f stage/room.html && test -f stage/vendor/fb/firebase-firestore.js && test -f stage/vendor/livekit-client.umd.min.js
+          for d in gifts tex ico nc2 tt2 emb stk ti emo ml rk; do rm -rf stage/assets/$d; done
+          cd stage && zip -qr ../ota-$N.zip . -x "app.json" -x "_headers" && cd ..
+          ls -la ota-$N.zip
+          SUM=$(sha256sum ota-$N.zip | cut -d' ' -f1)
+          printf '{"version":%s,"url":"https://github.com/%s/releases/download/ota/ota-%s.zip","checksum":"%s"}' "$N" "$GITHUB_REPOSITORY" "$N" "$SUM" > ota.json
+          cat ota.json
+          echo "N=$N" >> $GITHUB_ENV
+      - name: Upload zip
+        if: steps.w.outputs.what != 'server'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release view ota --repo $GITHUB_REPOSITORY >/dev/null 2>&1 || gh release create ota --repo $GITHUB_REPOSITORY --title "OTA" --notes "auto updates" --latest=false
+          gh release upload ota src/ota-$N.zip --repo $GITHUB_REPOSITORY --clobber
+          for a in $(gh release view ota --repo $GITHUB_REPOSITORY --json assets -q '.assets[].name'); do
+            n=$(echo "$a" | sed -n 's/^ota-\([0-9]*\)\.zip$/\1/p')
+            if [ -z "$n" ] || [ "$n" -le $((N-3)) ]; then gh release delete-asset ota "$a" --repo $GITHUB_REPOSITORY -y; fi
+          done
+      - name: Publish ota.json
+        if: steps.w.outputs.what != 'server'
+        working-directory: pub
+        run: |
+          mkdir -p ota && cp ../src/ota.json ota/ota.json
+          git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add ota/ota.json && git commit -qm "ota $N" && git push -q || true
+      - name: health
+        run: curl -s https://api.taarafna.com/health || true
+      - name: clean
+        if: always()
+        run: rm -rf src
