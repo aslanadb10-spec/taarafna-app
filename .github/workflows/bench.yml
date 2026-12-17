@@ -1,0 +1,177 @@
+name: bench (Flutter vs original)
+# مقعد المقارنة (من المستودع العام لأنو دقايق الخاص خلصت): بيبني نسخة فلاتر من فرع lab-app بالخاص ويصوّرها على محاكي، ويصوّر نفس العيّنات بالأصلي، والصور بإصدار bench
+on:
+  workflow_dispatch:
+    inputs:
+      ref: { description: 'فرع فلاتر', default: 'lab-app' }
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Free disk
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL /usr/share/swift /usr/local/.ghcup && df -h / | tail -1
+      - name: check
+        run: if [ -z "${{ secrets.PRIVATE_TOKEN }}" ]; then echo "::error::PRIVATE_TOKEN missing"; exit 1; fi
+      - uses: actions/checkout@v4
+        with:
+          repository: aslanadb10-spec/taarafna
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.PRIVATE_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Make project
+        working-directory: lab_app
+        run: |
+          flutter --version
+          flutter create --org com.taarafna --project-name lab --platforms android --no-pub .
+          rm -rf lib test assets && mkdir lib assets && cp -r src/. lib/
+          cp -r ../site/assets/badges ../site/assets/home assets/ && cp ../site/assets/fire_frame.webp ../site/assets/logo.webp assets/
+          mkdir -p assets/sp && cp ../site/assets/sp/dafebea344.svg ../site/assets/sp/5e913e7030.svg ../site/assets/sp/4653056a98.svg ../site/assets/sp/41aa47470d.svg assets/sp/
+          # تصاميم الأصلي (ألوان الأسامي، الألقاب، الفقاعات، الشارات) من نفس ملفاته
+          node tools/extract.mjs ../site assets/web.json
+          # شارات المستوى والدعم بوجهيها (الرسمة/الرقم) من ranks.js الأصلي — بكروم بلا شاشة
+          npm i --no-save --no-audit --no-fund puppeteer-core >/dev/null 2>&1
+          node tools/ranks.mjs ../site assets/rk2
+          node tools/badges.mjs ../site assets/bdg
+          ls assets/rk2 | wc -l
+          # خطوط التطبيق الأصلي (Readex Pro + El Messiri + Amiri) من غوغل
+          mkdir -p fonts
+          ff() { u=$(curl -s "https://fonts.googleapis.com/css2?family=$1:wght@$2" | grep -o 'https://[^)]*\.ttf' | head -1); curl -sL "$u" -o "fonts/$3-$2.ttf"; [ -s "fonts/$3-$2.ttf" ] || { echo "font fail $1 $2"; exit 1; }; }
+          for w in 400 500 600 700; do ff Readex+Pro $w Readex; done
+          for w in 500 700; do ff El+Messiri $w Messiri; done
+          ff Amiri 700 Amiri
+          # خطوط الرسائل المشتراة (نفس msg_style.js)
+          for x in "Aref+Ruqaa Aref" "Reem+Kufi Reem" "Marhey Marhey" "Lemonada Lemonada" "Mada Mada" "Harmattan Harmattan"; do set -- $x; ff $1 400 $2; ff $1 700 $2; done
+          ff Amiri 400 Amiri
+          ff Lalezar 400 Lalezar
+          ff Rakkas 400 Rakkas
+          ls -la fonts
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/>\n    <uses-permission android:name="android.permission.RECORD_AUDIO"/>\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>\n    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>\n    <application#' $M
+          sed -i 's#android:label="[^"]*"#android:label="هلا بيك تجربة"#' $M
+          for f in android/app/build.gradle.kts android/app/build.gradle; do [ -f $f ] && sed -i -e 's/minSdk = flutter.minSdkVersion/minSdk = 24/' -e 's/minSdkVersion flutter.minSdkVersion/minSdkVersion 24/' $f; done
+          printf -- '-keep class io.agora.** { *; }\n-dontwarn io.agora.**\n-keep class org.webrtc.** { *; }\n-keep class io.livekit.** { *; }\n' > android/app/proguard-rules.pro
+          # مكتبة الصوت مبنية على نسخة أندرويد قديمة: منخليها تتبنى على الأحدث (بدون ما نغيّر شي فيها)
+          R=android/build.gradle.kts
+          { printf '%s\n' 'subprojects {' '    afterEvaluate {' '        if (plugins.hasPlugin("com.android.library")) {' '            extensions.findByName("android")?.withGroovyBuilder { "compileSdkVersion"(36) }' '        }' '    }' '}'; cat $R; } > $R.new && mv $R.new $R
+          # فحص lint تبع مكتبة الصور (image_picker) بيوقع عنسخة Java الحالية (خطأ بأداة الفحص نفسها، مش بالكود): منطفّي فحص البناء النهائي
+          printf '%s\n' 'subprojects {' '    tasks.matching { it.name.startsWith("lintVital") }.configureEach { enabled = false }' '}' >> $R
+          head -12 $R
+          # الصوت بس: منشيل إضافات الفيديو والوجوه والتأثيرات يلي ما منستعملها (كانت ناطرة حجم التطبيق)
+          cat >> android/app/build.gradle.kts <<'KTS'
+          android {
+              packaging {
+                  jniLibs {
+                      // أغورا وWebRTC التنين معهن نفس المكتبة المشتركة: منخلّي وحدة
+                      pickFirsts += setOf("**/libc++_shared.so")
+                      excludes += setOf("**/libagora_lip_sync_extension.so", "**/libagora_clear_vision_extension.so", "**/libagora_spatial_audio_extension.so",
+                          "**/libagora_face_capture_extension.so", "**/libagora_face_detection_extension.so", "**/libagora_segmentation_extension.so",
+                          "**/libagora_content_inspect_extension.so", "**/libagora_video_quality_analyzer_extension.so", "**/libagora_video_av1_encoder_extension.so",
+                          "**/libagora_video_av1_decoder_extension.so", "**/libagora_video_encoder_extension.so", "**/libagora_video_decoder_extension.so",
+                          "**/libagora_audio_beauty_extension.so", "**/libagora_screen_capture_extension.so", "**/libvideo_dec.so", "**/libvideo_enc.so")
+                  }
+              }
+          }
+          KTS
+          grep -n "minSdk\|applicationId" android/app/build.gradle* || true
+      - name: Build bench
+        working-directory: lab_app
+        run: |
+          cp bench/samples.json assets/bench_samples.json
+          node bench/catalog_list.mjs assets/web.json assets/bench_catalog.json
+          # المحاكي ما فيه كرت شاشة: الرسم القديم (بدون Impeller) حتى ما يوقع
+          sed -i 's#</application>#<meta-data android:name="io.flutter.embedding.android.EnableImpeller" android:value="false"/></application>#' android/app/src/main/AndroidManifest.xml
+          flutter pub get
+          flutter build apk --debug --target-platform android-x64 --dart-define=BENCH=true
+          ls -la build/app/outputs/flutter-apk/
+          mkdir -p ../keep && cp build/app/outputs/flutter-apk/app-debug.apk ../keep/
+          # فحص الضغط (ألف واحد بالروم): نسخة profile (أقرب للسرعة الحقيقية من debug)
+          flutter build apk --profile --target-platform android-x64 --dart-define=STRESS=true
+          cp build/app/outputs/flutter-apk/app-profile.apk ../keep/stress.apk
+          # كتالوج الألقاب والأسماء الملونة (كلها) للمقارنة صف بصف
+          flutter build apk --debug --target-platform android-x64 --dart-define=CATALOG=true
+          cp build/app/outputs/flutter-apk/app-debug.apk ../keep/catalog.apk
+          # المقاعد بكل أنماط الروم
+          flutter build apk --debug --target-platform android-x64 --dart-define=SEATS=true
+          cp build/app/outputs/flutter-apk/app-debug.apk ../keep/seats.apk
+      - name: Original (headless Chrome)
+        continue-on-error: true
+        working-directory: lab_app
+        run: |
+          mkdir -p ../shots
+          npm i --no-save --no-audit --no-fund puppeteer-core >/dev/null 2>&1
+          node bench/orig.mjs ../site ../shots/orig.png
+          node bench/catalog_orig.mjs ../site assets/bench_catalog.json ../shots/cat_orig.png || true
+          node bench/seats_orig.mjs ../site ../shots/seats_orig.png || true
+      - name: Make room for emulator
+        run: |
+          rm -rf lab_app/build ~/.gradle/caches lab_app/android/.gradle
+          df -h / | tail -1
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: New app (Android emulator)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -memory 4096
+          script: |
+            adb install -r keep/app-debug.apk
+            adb shell am start -n com.taarafna.lab/.MainActivity
+            sleep 60
+            adb shell dumpsys activity activities | grep -i 'mResumedActivity' || true
+            adb exec-out screencap -p > shots/new.png
+            adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS || true
+            adb shell input swipe 540 2000 540 300 700
+            sleep 1
+            adb shell input swipe 540 2000 540 300 700
+            sleep 3
+            adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS || true
+            sleep 1
+            adb exec-out screencap -p > shots/new2.png
+            adb logcat -d -s flutter:V | tail -80 > shots/flutter_log.txt || true
+            adb uninstall com.taarafna.lab || true
+            adb install keep/stress.apk
+            adb logcat -c
+            adb shell am start -n com.taarafna.lab/.MainActivity
+            sleep 50
+            adb exec-out screencap -p > shots/stress.png
+            adb logcat -d -s flutter:V | grep STRESS > shots/stress.txt || true
+            cat shots/stress.txt
+            adb uninstall com.taarafna.lab || true
+            adb install keep/catalog.apk
+            adb shell am start -n com.taarafna.lab/.MainActivity
+            sleep 40
+            adb logcat -c
+            for k in 0 1 2 3 4 5 6 7 8 9 10 11 12 13; do adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true; adb exec-out screencap -p > shots/cat_p$k.png; adb shell input tap 540 1200; sleep 9; done
+            adb logcat -d | grep -iE "IMGERR|flutter" | tail -200 > shots/cat_log.txt || true
+            adb uninstall com.taarafna.lab || true
+            adb install keep/seats.apk
+            adb shell am start -n com.taarafna.lab/.MainActivity
+            sleep 30
+            for k in 0 1 2 3 4; do adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true; adb exec-out screencap -p > shots/seats_p$k.png; adb shell input tap 540 1200; sleep 6; done
+      - name: Publish shots (release)
+        if: always()
+        run: |
+          ls -la shots || true
+          gh release view bench --repo "${{ github.repository }}" >/dev/null 2>&1 || gh release create bench --repo "${{ github.repository }}" --prerelease --title "مقعد المقارنة" --notes "صور مقارنة فلاتر مع الأصلي — مش للناس"
+          for f in shots/*; do [ -s "$f" ] && gh release upload bench "$f" --repo "${{ github.repository }}" --clobber || true; done
+      - name: clean
+        if: always()
+        run: rm -rf "$GITHUB_WORKSPACE"/* || true
