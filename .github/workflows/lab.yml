@@ -39,8 +39,12 @@ jobs:
           flutter --version
           flutter create --org com.taarafna --project-name lab --platforms android --no-pub .
           rm -rf lib test assets && mkdir lib assets && cp -r src/. lib/
-          cp -r ../site/assets/badges ../site/assets/home assets/ && cp ../site/assets/fire_frame.webp ../site/assets/logo.webp assets/
-          mkdir -p assets/sp && cp ../site/assets/sp/dafebea344.svg ../site/assets/sp/5e913e7030.svg ../site/assets/sp/4653056a98.svg ../site/assets/sp/41aa47470d.svg assets/sp/
+          cp -r ../site/assets/badges ../site/assets/home assets/ && cp ../site/assets/fire_frame.webp ../site/assets/logo.webp ../site/assets/logo_full.webp assets/
+          # رسومات الفضاء (أصلها SVG) مرسومة WebP بنفس الضبابية والظلال
+          sudo apt-get install -y librsvg2-bin >/dev/null 2>&1 || true
+          python3 -m pip install --quiet pillow || true
+          python3 tools/art.py ../site assets
+          mkdir -p assets/ico assets/emo && cp ../site/assets/ico/bot_merchant.webp ../site/assets/ico/coin.webp ../site/assets/ico/frame_close.webp ../site/assets/ico/frame_angel.webp ../site/assets/ico/frame_eternal.webp assets/ico/ && cp ../site/assets/emo/rx_like.webp ../site/assets/emo/rx_love.webp ../site/assets/emo/rx_haha.webp ../site/assets/emo/rx_wow.webp ../site/assets/emo/rx_sad.webp ../site/assets/emo/rx_angry.webp assets/emo/
           # تصاميم الأصلي (ألوان الأسامي، الألقاب، الفقاعات، الشارات) من نفس ملفاته
           node tools/extract.mjs ../site assets/web.json
           # شارات المستوى والدعم بوجهيها (الرسمة/الرقم) من ranks.js الأصلي — بكروم بلا شاشة
