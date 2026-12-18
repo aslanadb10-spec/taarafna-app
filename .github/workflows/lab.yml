@@ -50,6 +50,7 @@ jobs:
           # شارات المستوى والدعم بوجهيها (الرسمة/الرقم) من ranks.js الأصلي — بكروم بلا شاشة
           npm i --no-save --no-audit --no-fund puppeteer-core >/dev/null 2>&1
           node tools/ranks.mjs ../site assets/rk2
+          node tools/gift_sfx.mjs ../site assets/sfx
           node tools/badges.mjs ../site assets/bdg
           ls assets/rk2 | wc -l
           # خطوط التطبيق الأصلي (Readex Pro + El Messiri + Amiri) من غوغل
