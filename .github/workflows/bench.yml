@@ -64,6 +64,8 @@ jobs:
           M=android/app/src/main/AndroidManifest.xml
           sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/>\n    <uses-permission android:name="android.permission.RECORD_AUDIO"/>\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>\n    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>\n    <application#' $M
           sed -i 's#android:label="[^"]*"#android:label="هلا بيك تجربة"#' $M
+          # الرسم بـSkia مش Impeller: على أجهزة كتير (تابلت/Mali) لما ترجع عالتطبيق من تطبيق تاني كان نص الشاشة يطلع أسود (سطح الرسم ما بيرجع كامل)
+          sed -i 's#</application>#    <meta-data android:name="io.flutter.embedding.android.EnableImpeller" android:value="false"/>\n    </application>#' $M
           for f in android/app/build.gradle.kts android/app/build.gradle; do [ -f $f ] && sed -i -e 's/minSdk = flutter.minSdkVersion/minSdk = 24/' -e 's/minSdkVersion flutter.minSdkVersion/minSdkVersion 24/' $f; done
           printf -- '-keep class io.agora.** { *; }\n-dontwarn io.agora.**\n-keep class org.webrtc.** { *; }\n-keep class io.livekit.** { *; }\n' > android/app/proguard-rules.pro
           # مكتبة الصوت مبنية على نسخة أندرويد قديمة: منخليها تتبنى على الأحدث (بدون ما نغيّر شي فيها)
