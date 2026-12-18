@@ -38,6 +38,8 @@ jobs:
         run: |
           flutter --version
           flutter create --org com.taarafna --project-name lab --platforms android --no-pub .
+          # كود أندرويد تبعنا (شهادة الجوال الحقيقي + بصمة الجوال) فوق يلي عملو flutter create
+          mkdir -p android/app/src/main/kotlin/com/taarafna/lab && rm -f android/app/src/main/kotlin/com/taarafna/lab/MainActivity.kt && cp native/MainActivity.kt android/app/src/main/kotlin/com/taarafna/lab/MainActivity.kt
           rm -rf lib test assets && mkdir lib assets && cp -r src/. lib/
           cp -r ../site/assets/badges ../site/assets/home assets/ && cp ../site/assets/fire_frame.webp ../site/assets/logo.webp ../site/assets/logo_full.webp assets/
           # رسومات الفضاء (أصلها SVG) مرسومة WebP بنفس الضبابية والظلال
@@ -113,7 +115,7 @@ jobs:
             if [ -n "$LAB_KS" ]; then $BT/apksigner sign --ks $RUNNER_TEMP/ks.jks --ks-key-alias lab --ks-pass pass:taarafna-lab --key-pass pass:taarafna-lab --out $OUT $IN; else echo "::warning::LAB_KS_B64 missing: مفتاح debug (بيتغيّر كل بناء)"; cp $IN $OUT; fi
           done
           rm -f $RUNNER_TEMP/ks.jks
-          $BT/apksigner verify --print-certs taarafna-lab-64.apk | grep -i "SHA-1" || true
+          $BT/apksigner verify --print-certs taarafna-lab-64.apk | grep -i "SHA-1\|SHA-256" || true
           ls -la taarafna-lab-*.apk
       - name: Upload (private pre-release)
         run: |
