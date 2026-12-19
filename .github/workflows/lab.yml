@@ -124,17 +124,35 @@ jobs:
           rm -f $RUNNER_TEMP/ks.jks
           $BT/apksigner verify --print-certs taarafna-lab-64.apk | grep -i "SHA-1\|SHA-256" || true
           ls -la taarafna-lab-*.apk
-      - name: Upload (private repo only)
-        # نسخة الإدارة بتنرفع للمستودع الخاص بس — ما بتنزل إلا لصاحب الحساب وهو مسجّل دخول
-        env:
-          GH_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
+      - name: Encrypt (private)
+        # نسخة الإدارة ما بتنرفع مكشوفة لأي مكان: بتتشفّر بمفتاح عام (الخاص بس مع Claude بجلسة المالك)، وبتنحفظ يوم واحد مشفّرة
         run: |
-          P=aslanadb10-spec/taarafna
-          if ! gh release view lab-app --repo $P >/dev/null 2>&1; then
-            gh release create lab-app --repo $P --prerelease --title "نسخة الإدارة الخاصة" --notes "خاصة — مش للناس"
-          fi
-          gh release upload lab-app taarafna-lab-64.apk taarafna-lab-32.apk --repo $P --clobber
-          rm -f taarafna-lab-*.apk
+          cat > pub.pem <<'PUB'
+          -----BEGIN PUBLIC KEY-----
+          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA6CrlHlFIyzRUaJoSni9e
+          alVrwDcXrkBKDr+Xhj1mLIZL3v5k2RLyLWbS7onhOWt6vUcFlkFG7HGpR6q0CIxa
+          uZ/3GN37FdOGY6zc1fVlkNgQawL+JRCdtgpHjB8e9XCxlmdZ+CnKXhSD9IZwMNoU
+          hJvI9IRIPvmtJ7oBvjSGXsdGch1fuCcfSZ63ea0Zgh/hPHj4a2ho0Vo4rMFtGxWF
+          hbC6dK6xmbm/fZbXbqLn0RJiC3gsirk2gkpE9uh8mP7nuTBIP2Tp4bLiksMaVp5M
+          8r8MQAkbN4tjbWdemQIOI9qRRoOQnFR94lp1FtT6kW6OGsoUUROvJQxcLVXedYyt
+          2vNJ57L8405VYTDpQbU8dntY50r1MAY0y+IBEs50ywp2b2GwIWoD5o5wxV6tBbOI
+          5+HNiuPRLFdATlxIJealV+napZhbgtDti6RRyAEG7SZc1j899Eu4FjET+4j4OrPE
+          a20QVo7ymBXJqPi7XaHu8hIMyfSH9r0XKFPBlwUMELbjAgMBAAE=
+          -----END PUBLIC KEY-----
+          PUB
+          mkdir enc
+          for f in taarafna-lab-64.apk taarafna-lab-32.apk; do
+            k=$(openssl rand -hex 32)
+            openssl enc -aes-256-cbc -pbkdf2 -salt -pass pass:$k -in $f -out enc/$f.enc
+            printf '%s' "$k" | openssl pkeyutl -encrypt -pubin -inkey pub.pem -pkeyopt rsa_padding_mode:oaep -out enc/$f.key
+            unset k
+          done
+          rm -f taarafna-lab-*.apk; ls -la enc
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lab-enc
+          path: enc/
+          retention-days: 1
       - name: clean
         if: always()
         run: rm -rf "$GITHUB_WORKSPACE"/* || true
