@@ -43,6 +43,8 @@ jobs:
           # اسم التطبيق الأصلي للناس (com.taarafna.app ما بيتغيّر)
           sed -i -e 's/"com.taarafna.lab"/"com.taarafna.app"/g' android/app/build.gradle.kts && grep -c 'com.taarafna.app' android/app/build.gradle.kts
           rm -rf lib test assets && mkdir lib assets && cp -r src/. lib/
+          # أيقونة التطبيق الأصلية (هلا بيك) بدل أيقونة فلاتر
+          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do [ -f ../app/icons/$d.png ] && cp ../app/icons/$d.png android/app/src/main/res/mipmap-$d/ic_launcher.png; done; ls ../app/icons
           cp -r ../site/assets/badges ../site/assets/home assets/ && cp ../site/assets/fire_frame.webp ../site/assets/logo.webp ../site/assets/logo_full.webp assets/
           # رسومات الفضاء (أصلها SVG) مرسومة WebP بنفس الضبابية والظلال
           sudo apt-get install -y librsvg2-bin >/dev/null 2>&1 || true

@@ -46,6 +46,8 @@ jobs:
           # كود أندرويد تبعنا (شهادة الجوال الحقيقي + بصمة الجوال) فوق يلي عملو flutter create
           mkdir -p android/app/src/main/kotlin/com/taarafna/lab && rm -f android/app/src/main/kotlin/com/taarafna/lab/MainActivity.kt && cp native/MainActivity.kt android/app/src/main/kotlin/com/taarafna/lab/MainActivity.kt
           rm -rf lib test assets && mkdir lib assets && cp -r src/. lib/
+          # أيقونة التطبيق الأصلية (هلا بيك) بدل أيقونة فلاتر
+          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do [ -f ../app/icons/$d.png ] && cp ../app/icons/$d.png android/app/src/main/res/mipmap-$d/ic_launcher.png; done; ls ../app/icons
           cp -r ../site/assets/badges ../site/assets/home assets/ && cp ../site/assets/fire_frame.webp ../site/assets/logo.webp ../site/assets/logo_full.webp assets/
           # رسومات الفضاء (أصلها SVG) مرسومة WebP بنفس الضبابية والظلال
           sudo apt-get install -y librsvg2-bin >/dev/null 2>&1 || true
