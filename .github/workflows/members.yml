@@ -112,6 +112,7 @@ jobs:
           # تأكيد إنو كود الإدارة انشال من نسخة الناس: ما لازم يضل ولا عنوان /admin/ جوّا الكود المبني
           n=$(unzip -p build/app/outputs/flutter-apk/app-arm64-v8a-release.apk lib/arm64-v8a/libapp.so | strings | grep -c '/admin/' || true)
           echo "admin strings: $n"; unzip -p build/app/outputs/flutter-apk/app-arm64-v8a-release.apk lib/arm64-v8a/libapp.so | strings | grep '/admin/' | head -20 || true
+          [ "$n" = 0 ] || { echo "::error::لسا في كود إدارة بنسخة الناس"; exit 1; }
       - name: Sign
         run: |
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
