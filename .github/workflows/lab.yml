@@ -11,7 +11,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: write  # لمسح النسخة العامة القديمة بس
     env:
       # مفتاح توقيع النسخة التجريبية بس (مش مفتاح التطبيق الأصلي): ثابت، فكل نسخة جديدة بتتركّب فوق القديمة بلا مسح
       LAB_KS: ${{ secrets.LAB_KS_B64 }}
@@ -19,6 +19,11 @@ jobs:
     steps:
       - name: check
         run: if [ -z "${{ secrets.PRIVATE_TOKEN }}" ]; then echo "::error::PRIVATE_TOKEN missing"; exit 1; fi
+      - name: Remove public copy
+        # نسخة الإدارة ما لازم تكون بالمستودع العام (أي حدا كان يقدر ينزّلها): منمسح أي نسخة قديمة هون أول شي
+        run: |
+          gh release delete lab-app --repo "${{ github.repository }}" --yes --cleanup-tag 2>/dev/null || true
+          ! gh release view lab-app --repo "${{ github.repository }}" >/dev/null 2>&1
       - uses: actions/checkout@v4
         with:
           repository: aslanadb10-spec/taarafna
@@ -117,13 +122,17 @@ jobs:
           rm -f $RUNNER_TEMP/ks.jks
           $BT/apksigner verify --print-certs taarafna-lab-64.apk | grep -i "SHA-1\|SHA-256" || true
           ls -la taarafna-lab-*.apk
-      - name: Upload (private pre-release)
+      - name: Upload (private repo only)
+        # نسخة الإدارة بتنرفع للمستودع الخاص بس — ما بتنزل إلا لصاحب الحساب وهو مسجّل دخول
+        env:
+          GH_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
         run: |
-          if ! gh release view lab-app --repo "${{ github.repository }}" >/dev/null 2>&1; then
-            gh release create lab-app --repo "${{ github.repository }}" --prerelease --title "تطبيق التجربة النظامي" --notes "نسخة تجربة — مش للناس"
+          P=aslanadb10-spec/taarafna
+          if ! gh release view lab-app --repo $P >/dev/null 2>&1; then
+            gh release create lab-app --repo $P --prerelease --title "نسخة الإدارة الخاصة" --notes "خاصة — مش للناس"
           fi
-          gh release delete-asset lab-app taarafna-lab.apk --repo "${{ github.repository }}" -y 2>/dev/null || true
-          gh release upload lab-app taarafna-lab-64.apk taarafna-lab-32.apk --repo "${{ github.repository }}" --clobber
+          gh release upload lab-app taarafna-lab-64.apk taarafna-lab-32.apk --repo $P --clobber
+          rm -f taarafna-lab-*.apk
       - name: clean
         if: always()
         run: rm -rf "$GITHUB_WORKSPACE"/* || true
