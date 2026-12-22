@@ -19,6 +19,13 @@ jobs:
     steps:
       - name: check
         run: if [ -z "${{ secrets.PRIVATE_TOKEN }}" ]; then echo "::error::PRIVATE_TOKEN missing"; exit 1; fi
+      - name: Private place ready
+        # قبل البناء: المستودع لازم يكون خاص، والمفتاح يقدر يكتب عليه. غير هيك منوقف هون
+        env:
+          GH_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
+        run: |
+          [ "$(gh api repos/aslanadb10-spec/taarafna -q .private)" = "true" ] || { echo "::error::repo not private"; exit 1; }
+          gh release view admin-private --repo aslanadb10-spec/taarafna >/dev/null 2>&1 || gh release create admin-private --repo aslanadb10-spec/taarafna --prerelease --title "admin" --notes "admin"
       - name: Remove public copy
         # نسخة الإدارة ما لازم تكون بالمستودع العام (أي حدا كان يقدر ينزّلها): منمسح أي نسخة قديمة هون أول شي
         run: |
@@ -151,10 +158,11 @@ jobs:
             unset k
           done
           rm -f taarafna-lab-*.apk; ls -la enc
-      - name: Hand over (encrypted, deleted after pickup)
-        run: |
-          gh release delete tmp-enc --repo "${{ github.repository }}" --yes --cleanup-tag 2>/dev/null || true
-          gh release create tmp-enc enc/* --repo "${{ github.repository }}" --prerelease --title "tmp" --notes "tmp"
+      - name: Hand over (private repo only)
+        # قرار صاحب التطبيق 22/12: نسخة الإدارة ما بتنحط بأي مكان عام، ولا مقفولة. بتروح للمستودع الخاص بس
+        env:
+          GH_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
+        run: gh release upload admin-private enc/* --repo aslanadb10-spec/taarafna --clobber
       - name: clean
         if: always()
         run: rm -rf "$GITHUB_WORKSPACE"/* || true
