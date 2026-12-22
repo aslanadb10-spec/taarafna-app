@@ -91,6 +91,7 @@ jobs:
           android {
               packaging {
                   jniLibs {
+                      useLegacyPackaging = true // المكتبات مضغوطة: الملف الواحد (32+64) أصغر من نسخة الـ64 لحالها
                       // أغورا وWebRTC التنين معهن نفس المكتبة المشتركة: منخلّي وحدة
                       pickFirsts += setOf("**/libc++_shared.so")
                       excludes += setOf("**/libagora_lip_sync_extension.so", "**/libagora_clear_vision_extension.so", "**/libagora_spatial_audio_extension.so",
@@ -98,6 +99,7 @@ jobs:
                           "**/libagora_content_inspect_extension.so", "**/libagora_video_quality_analyzer_extension.so", "**/libagora_video_av1_encoder_extension.so",
                           "**/libagora_video_av1_decoder_extension.so", "**/libagora_video_encoder_extension.so", "**/libagora_video_decoder_extension.so",
                           "**/libagora_audio_beauty_extension.so", "**/libagora_screen_capture_extension.so", "**/libvideo_dec.so", "**/libvideo_enc.so")
+                      excludes += setOf("**/x86_64/**", "**/x86/**") // معالجات الكمبيوتر: ناقصة وما بتلزم الجوالات، 25 ميغا زيادة
                   }
               }
           }
@@ -112,25 +114,26 @@ jobs:
           AKEY=$(python3 -c "import json;print(json.load(open('../app/google-services.json'))['client'][0]['api_key'][0]['current_key'])")
           flutter pub get
           # تشويش الكود (--obfuscate): أسامي الكلاسات والدوال بتصير رموز، وملف الرموز بيضل بالبناء وما بينرفع
-          flutter build apk --release --split-per-abi --target-platform android-arm,android-arm64 --build-number=${{ github.run_number }} --build-name=0.1.${{ github.run_number }} --dart-define=AKEY=$AKEY --dart-define=BUILD=$(date -u +%y%m%d%H) --obfuscate --split-debug-info=build/symbols
+          flutter build apk --release --target-platform android-arm,android-arm64 --build-number=$((3000 + ${{ github.run_number }})) --build-name=0.1.${{ github.run_number }} --dart-define=AKEY=$AKEY --dart-define=BUILD=$(date -u +%y%m%d%H) --obfuscate --split-debug-info=build/symbols
       - name: Check no admin
         working-directory: lab_app
         run: |
           # تأكيد إنو كود الإدارة انشال من نسخة الناس: ما لازم يضل ولا عنوان /admin/ جوّا الكود المبني
-          n=$(unzip -p build/app/outputs/flutter-apk/app-arm64-v8a-release.apk lib/arm64-v8a/libapp.so | strings | grep -c '/admin/' || true)
-          echo "admin strings: $n"; unzip -p build/app/outputs/flutter-apk/app-arm64-v8a-release.apk lib/arm64-v8a/libapp.so | strings | grep '/admin/' | head -20 || true
+          n=$(unzip -p build/app/outputs/flutter-apk/app-release.apk lib/arm64-v8a/libapp.so | strings | grep -c '/admin/' || true)
+          echo "admin strings: $n"; unzip -p build/app/outputs/flutter-apk/app-release.apk lib/arm64-v8a/libapp.so | strings | grep '/admin/' | head -20 || true
           [ "$n" = 0 ] || { echo "::error::لسا في كود إدارة بنسخة الناس"; exit 1; }
       - name: Sign
         run: |
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
           O=lab_app/build/app/outputs/flutter-apk
           echo "$MEM_KS" | base64 -d > $RUNNER_TEMP/ks.jks
-          for a in arm64-v8a:64 armeabi-v7a:32; do
-            $BT/apksigner sign --ks $RUNNER_TEMP/ks.jks --ks-key-alias taarafna --ks-pass env:MEM_PASS --key-pass env:MEM_PASS --out taarafna-${a##*:}.apk $O/app-${a%%:*}-release.apk
-          done
+          # ملف واحد لكل الجوالات (22/12): كان ملفين، وناس كتير يطلعلا «لم يتم تثبيت التطبيق» لأنها نزّلت الغلط، أو نزّلت 32 (رقمها 1xxx) فوق 64 (رقمها 2xxx).
+          # الرقم 3xxx أعلى من الاتنين. الاسمين القديمين بيضلو لنفس الملف، فكل الروابط يلي مع الناس بتشتغل
+          $BT/apksigner sign --ks $RUNNER_TEMP/ks.jks --ks-key-alias taarafna --ks-pass env:MEM_PASS --key-pass env:MEM_PASS --out taarafna-64.apk $O/app-release.apk
+          cp taarafna-64.apk taarafna-32.apk
           rm -f $RUNNER_TEMP/ks.jks
           $BT/apksigner verify --print-certs taarafna-64.apk | grep -i "SHA-256" || true
-          $BT/aapt2 dump badging taarafna-64.apk | head -2 || true
+          $BT/aapt2 dump badging taarafna-64.apk | grep -E "^package|native-code|^sdkVersion|^minSdk" || true
           ls -la taarafna-*.apk
       - name: Upload (test release)
         run: |
