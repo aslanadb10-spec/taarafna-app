@@ -104,6 +104,9 @@ jobs:
           }
           KTS
           grep -n "minSdk\|applicationId" android/app/build.gradle* || true
+      - name: Extra (badges, notifications)
+        working-directory: lab_app
+        run: bash tools/build_extra.sh
       - name: Build
         working-directory: lab_app
         run: |
