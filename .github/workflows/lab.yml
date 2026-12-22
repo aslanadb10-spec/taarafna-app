@@ -148,11 +148,10 @@ jobs:
             unset k
           done
           rm -f taarafna-lab-*.apk; ls -la enc
-      - uses: actions/upload-artifact@v4
-        with:
-          name: lab-enc
-          path: enc/
-          retention-days: 1
+      - name: Hand over (encrypted, deleted after pickup)
+        run: |
+          gh release delete tmp-enc --repo "${{ github.repository }}" --yes --cleanup-tag 2>/dev/null || true
+          gh release create tmp-enc enc/* --repo "${{ github.repository }}" --prerelease --title "tmp" --notes "tmp"
       - name: clean
         if: always()
         run: rm -rf "$GITHUB_WORKSPACE"/* || true
