@@ -3,7 +3,7 @@ name: members (Flutter للناس)
 # باسم com.taarafna.app وبمفتاح الأعضاء (MEM_KS_B64/MEM_KS_PASS). بترفع لإصدار «members-app» (تجربة) — ما بتلمس الموقع ولا التحديثات.
 on:
   workflow_dispatch:
-concurrency: { group: members, cancel-in-progress: true }
+concurrency: { group: members-test, cancel-in-progress: true }
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: aslanadb10-spec/taarafna
-          ref: lab-app
+          ref: fl-work
           token: ${{ secrets.PRIVATE_TOKEN }}
           persist-credentials: false
       - uses: actions/setup-java@v4
@@ -73,6 +73,8 @@ jobs:
           ls -la fonts
           M=android/app/src/main/AndroidManifest.xml
           sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/>\n    <uses-permission android:name="android.permission.RECORD_AUDIO"/>\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>\n    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>\n    <application#' $M
+          # بلا نسخ احتياطي: ملفات الدخول ما بتطلع من الجوال
+          sed -i 's#<application#<application android:allowBackup="false" android:fullBackupContent="false"#' $M && grep -c 'allowBackup="false"' $M
           sed -i 's#android:label="[^"]*"#android:label="هلا بيك"#' $M
           # الرسم بـSkia مش Impeller: على أجهزة كتير (تابلت/Mali) لما ترجع عالتطبيق من تطبيق تاني كان نص الشاشة يطلع أسود (سطح الرسم ما بيرجع كامل)
           sed -i 's#</application>#    <meta-data android:name="io.flutter.embedding.android.EnableImpeller" android:value="false"/>\n    </application>#' $M
@@ -129,10 +131,10 @@ jobs:
           ls -la taarafna-*.apk
       - name: Upload (test release)
         run: |
-          if ! gh release view members-app --repo "${{ github.repository }}" >/dev/null 2>&1; then
-            gh release create members-app --repo "${{ github.repository }}" --prerelease --title "تطبيق الأعضاء (فلوتر) — تجربة" --notes "نسخة الأعضاء الجديدة — تجربة قبل النشر"
+          if ! gh release view test-app --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release create test-app --repo "${{ github.repository }}" --prerelease --title "نسخة تجربة" --notes "للتجربة بس — مش للأعضاء"
           fi
-          gh release upload members-app taarafna-64.apk taarafna-32.apk --repo "${{ github.repository }}" --clobber
+          gh release upload test-app taarafna-64.apk taarafna-32.apk --repo "${{ github.repository }}" --clobber
       - name: clean
         if: always()
         run: rm -rf "$GITHUB_WORKSPACE"/* || true
