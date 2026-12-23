@@ -72,6 +72,9 @@ jobs:
           ff Rakkas 400 Rakkas
           ls -la fonts
           M=android/app/src/main/AndroidManifest.xml
+          # أذونات جايين مع مكتبات الصوت وما منستعملهن (كاميرا، تصوير شاشة، حالة الهاتف): بينشالو كلياً، حتى ما حدا يفكر إنو التطبيق بيفتح الكاميرا
+          grep -q 'xmlns:tools' $M || sed -i 's#<manifest #<manifest xmlns:tools="http://schemas.android.com/tools" #' $M
+          for P in CAMERA FOREGROUND_SERVICE_MEDIA_PROJECTION READ_PHONE_STATE READ_EXTERNAL_STORAGE WRITE_EXTERNAL_STORAGE READ_MEDIA_IMAGES READ_MEDIA_VIDEO; do sed -i "s#<application#<uses-permission android:name=\"android.permission.$P\" tools:node=\"remove\"/>\n    <application#" $M; done
           sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/>\n    <uses-permission android:name="android.permission.RECORD_AUDIO"/>\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>\n    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>\n    <application#' $M
           # بلا نسخ احتياطي: ملفات الدخول ما بتطلع من الجوال
           sed -i 's#<application#<application android:allowBackup="false" android:fullBackupContent="false"#' $M && grep -c 'allowBackup="false"' $M
@@ -133,7 +136,7 @@ jobs:
           cp taarafna-64.apk taarafna-32.apk
           rm -f $RUNNER_TEMP/ks.jks
           $BT/apksigner verify --print-certs taarafna-64.apk | grep -i "SHA-256" || true
-          $BT/aapt2 dump badging taarafna-64.apk | grep -E "^package|native-code|^sdkVersion|^minSdk" || true
+          $BT/aapt2 dump badging taarafna-64.apk | grep -E "^package|native-code|^sdkVersion|^minSdk|uses-permission" || true
           ls -la taarafna-*.apk
       - name: Upload (test release)
         run: |
