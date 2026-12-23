@@ -1,0 +1,123 @@
+name: shots
+on:
+  push:
+    branches: [shots]
+concurrency: { group: shots, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      # مفتاح الأعضاء: لازم يضل نفسو، وإلا التحديثات ما بتركب فوق
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: check
+        run: |
+          if [ -z "${{ secrets.PRIVATE_TOKEN }}" ]; then echo "::error::PRIVATE_TOKEN missing"; exit 1; fi
+      - uses: actions/checkout@v4
+        with:
+          repository: aslanadb10-spec/taarafna
+          ref: fl-work
+          token: ${{ secrets.PRIVATE_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Make project
+        working-directory: lab_app
+        run: |
+          flutter --version
+          flutter create --org com.taarafna --project-name lab --platforms android --no-pub .
+          # كود أندرويد تبعنا (شهادة الجوال الحقيقي + بصمة الجوال) فوق يلي عملو flutter create
+          rm -rf android/app/src/main/kotlin/com/taarafna/lab && mkdir -p android/app/src/main/kotlin/com/taarafna/app && sed 's/^package com.taarafna.lab$/package com.taarafna.app/' native/MainActivity.kt > android/app/src/main/kotlin/com/taarafna/app/MainActivity.kt
+          # اسم التطبيق الأصلي للناس (com.taarafna.app ما بيتغيّر)
+          sed -i -e 's/"com.taarafna.lab"/"com.taarafna.app"/g' android/app/build.gradle.kts && grep -c 'com.taarafna.app' android/app/build.gradle.kts
+          rm -rf lib test assets && mkdir lib assets && cp -r src/. lib/
+          # أيقونة التطبيق الأصلية (هلا بيك) بدل أيقونة فلاتر
+          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do [ -f ../app/icons/$d.png ] && cp ../app/icons/$d.png android/app/src/main/res/mipmap-$d/ic_launcher.png; done; ls ../app/icons
+          cp -r ../site/assets/badges ../site/assets/home assets/ && cp ../site/assets/fire_frame.webp ../site/assets/logo.webp ../site/assets/logo_full.webp assets/
+          # رسومات الفضاء (أصلها SVG) مرسومة WebP بنفس الضبابية والظلال
+          sudo apt-get install -y librsvg2-bin >/dev/null 2>&1 || true
+          python3 -m pip install --quiet pillow || true
+          python3 tools/art.py ../site assets
+          mkdir -p assets/ico assets/emo && cp ../site/assets/ico/bot_merchant.webp ../site/assets/ico/coin.webp ../site/assets/ico/frame_close.webp ../site/assets/ico/frame_angel.webp ../site/assets/ico/frame_eternal.webp assets/ico/ && cp ../site/assets/emo/rx_like.webp ../site/assets/emo/rx_love.webp ../site/assets/emo/rx_haha.webp ../site/assets/emo/rx_wow.webp ../site/assets/emo/rx_sad.webp ../site/assets/emo/rx_angry.webp assets/emo/
+          # تصاميم الأصلي (ألوان الأسامي، الألقاب، الفقاعات، الشارات) من نفس ملفاته
+          node tools/extract.mjs ../site assets/web.json
+          # شارات المستوى والدعم بوجهيها (الرسمة/الرقم) من ranks.js الأصلي — بكروم بلا شاشة
+          npm i --no-save --no-audit --no-fund puppeteer-core >/dev/null 2>&1
+          node tools/ranks.mjs ../site assets/rk2
+          node tools/gift_sfx.mjs ../site assets/sfx
+          node tools/badges.mjs ../site assets/bdg
+          ls assets/rk2 | wc -l
+          # خطوط التطبيق الأصلي (Readex Pro + El Messiri + Amiri) من غوغل
+          mkdir -p fonts
+          ff() { u=$(curl -s "https://fonts.googleapis.com/css2?family=$1:wght@$2" | grep -o 'https://[^)]*\.ttf' | head -1); curl -sL "$u" -o "fonts/$3-$2.ttf"; [ -s "fonts/$3-$2.ttf" ] || { echo "font fail $1 $2"; exit 1; }; }
+          for w in 400 500 600 700; do ff Readex+Pro $w Readex; done
+          for w in 500 700; do ff El+Messiri $w Messiri; done
+          ff Amiri 700 Amiri
+          # خطوط الرسائل المشتراة (نفس msg_style.js)
+          for x in "Aref+Ruqaa Aref" "Reem+Kufi Reem" "Marhey Marhey" "Lemonada Lemonada" "Mada Mada" "Harmattan Harmattan"; do set -- $x; ff $1 400 $2; ff $1 700 $2; done
+          ff Amiri 400 Amiri
+          ff Lalezar 400 Lalezar
+          ff Rakkas 400 Rakkas
+          ls -la fonts
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/>\n    <uses-permission android:name="android.permission.RECORD_AUDIO"/>\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>\n    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>\n    <application#' $M
+          # بلا نسخ احتياطي: ملفات الدخول ما بتطلع من الجوال
+          sed -i 's#<application#<application android:allowBackup="false" android:fullBackupContent="false"#' $M && grep -c 'allowBackup="false"' $M
+          sed -i 's#android:label="[^"]*"#android:label="هلا بيك"#' $M
+          # الرسم بـSkia مش Impeller: على أجهزة كتير (تابلت/Mali) لما ترجع عالتطبيق من تطبيق تاني كان نص الشاشة يطلع أسود (سطح الرسم ما بيرجع كامل)
+          sed -i 's#</application>#    <meta-data android:name="io.flutter.embedding.android.EnableImpeller" android:value="false"/>\n    </application>#' $M
+          for f in android/app/build.gradle.kts android/app/build.gradle; do [ -f $f ] && sed -i -e 's/minSdk = flutter.minSdkVersion/minSdk = 24/' -e 's/minSdkVersion flutter.minSdkVersion/minSdkVersion 24/' $f; done
+          printf -- '-keep class io.agora.** { *; }\n-dontwarn io.agora.**\n-keep class org.webrtc.** { *; }\n-keep class io.livekit.** { *; }\n' > android/app/proguard-rules.pro
+          # مكتبة الصوت مبنية على نسخة أندرويد قديمة: منخليها تتبنى على الأحدث (بدون ما نغيّر شي فيها)
+          R=android/build.gradle.kts
+          { printf '%s\n' 'subprojects {' '    afterEvaluate {' '        if (plugins.hasPlugin("com.android.library")) {' '            extensions.findByName("android")?.withGroovyBuilder { "compileSdkVersion"(36) }' '        }' '    }' '}'; cat $R; } > $R.new && mv $R.new $R
+          # فحص lint تبع مكتبة الصور (image_picker) بيوقع عنسخة Java الحالية (خطأ بأداة الفحص نفسها، مش بالكود): منطفّي فحص البناء النهائي
+          printf '%s\n' 'subprojects {' '    tasks.matching { it.name.startsWith("lintVital") }.configureEach { enabled = false }' '}' >> $R
+          head -12 $R
+          # الصوت بس: منشيل إضافات الفيديو والوجوه والتأثيرات يلي ما منستعملها (كانت ناطرة حجم التطبيق)
+          cat >> android/app/build.gradle.kts <<'KTS'
+          android {
+              packaging {
+                  jniLibs {
+                      useLegacyPackaging = true // المكتبات مضغوطة: الملف الواحد (32+64) أصغر من نسخة الـ64 لحالها
+                      // أغورا وWebRTC التنين معهن نفس المكتبة المشتركة: منخلّي وحدة
+                      pickFirsts += setOf("**/libc++_shared.so")
+                      excludes += setOf("**/libagora_lip_sync_extension.so", "**/libagora_clear_vision_extension.so", "**/libagora_spatial_audio_extension.so",
+                          "**/libagora_face_capture_extension.so", "**/libagora_face_detection_extension.so", "**/libagora_segmentation_extension.so",
+                          "**/libagora_content_inspect_extension.so", "**/libagora_video_quality_analyzer_extension.so", "**/libagora_video_av1_encoder_extension.so",
+                          "**/libagora_video_av1_decoder_extension.so", "**/libagora_video_encoder_extension.so", "**/libagora_video_decoder_extension.so",
+                          "**/libagora_audio_beauty_extension.so", "**/libagora_screen_capture_extension.so", "**/libvideo_dec.so", "**/libvideo_enc.so")
+                      excludes += setOf("**/x86_64/**", "**/x86/**") // معالجات الكمبيوتر: ناقصة وما بتلزم الجوالات، 25 ميغا زيادة
+                  }
+              }
+          }
+          KTS
+          grep -n "minSdk\|applicationId" android/app/build.gradle* || true
+      - name: Extra (badges, notifications)
+        working-directory: lab_app
+        run: bash tools/build_extra.sh
+      - name: Shots
+        working-directory: lab_app
+        env:
+        run: |
+          export ONLY="${{ github.event.head_commit.message }}"; [ "$ONLY" = all ] && export ONLY=
+          flutter pub get
+          mkdir -p test && cp shots/shots_test.dart test/
+          timeout 1200 flutter test test/shots_test.dart --update-goldens --dart-define=AKEY=x > /tmp/t.txt 2>&1 || true
+          grep -E "SHOTERR|TOK |Error:|error:|\.dart:[0-9]+:[0-9]+: Error" /tmp/t.txt | sort | uniq -c | sort -rn | head -60; tail -5 /tmp/t.txt; ls test/out | wc -l
+          cp /tmp/t.txt test/out/log.txt; tar czf shots.tgz -C test/out .
+      - name: Upload (private repo)
+        env:
+          GH_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
+        run: gh release upload admin-private lab_app/shots.tgz --repo aslanadb10-spec/taarafna --clobber
+      - name: clean
+        if: always()
+        run: rm -rf "$GITHUB_WORKSPACE"/* || true
