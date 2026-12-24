@@ -1,8 +1,8 @@
-name: shots
+name: perf
 on:
   push:
-    branches: [shots]
-concurrency: { group: shots, cancel-in-progress: true }
+    branches: [perf]
+concurrency: { group: perf, cancel-in-progress: true }
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -21,6 +21,7 @@ jobs:
           ref: fl-work
           token: ${{ secrets.PRIVATE_TOKEN }}
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -104,22 +105,22 @@ jobs:
       - name: Extra (badges, notifications)
         working-directory: lab_app
         run: bash tools/build_extra.sh
-      - name: Shots
+      - name: Perf
         working-directory: lab_app
-        env:
-          ONLY: ${{ github.event.head_commit.message }}
         run: |
-          [ "$ONLY" = all ] && export ONLY=
-          flutter pub get
-          flutter analyze --no-fatal-infos --no-fatal-warnings lib 2>/dev/null | grep -E 'unused_|dead_code|unnecessary_null|error •' | sed 's/^/ANA /' | head -150 || true
-          mkdir -p test && cp shots/shots_test.dart test/
-          timeout 1200 flutter test test/shots_test.dart --update-goldens --dart-define=AKEY=x > /tmp/t.txt 2>&1 || true
-          grep -E "SHOTERR|TOK |Error:|error:|\.dart:[0-9]+:[0-9]+: Error" /tmp/t.txt | sort | uniq -c | sort -rn | head -60; tail -5 /tmp/t.txt; ls test/out | wc -l
-          cp /tmp/t.txt test/out/log.txt; tar czf shots.tgz -C test/out .
+          flutter pub add agora_rtc_engine >/dev/null 2>&1 || true
+          flutter pub get >/dev/null
+          mkdir -p test /tmp/pics && cp shots/perf_test.dart test/
+          for round in 1 2; do for v in old:94dfa29 rel:6921ee2 now:HEAD; do
+            n=${v%%:*}; c=${v##*:}; rm -rf lib /tmp/x && mkdir -p /tmp/x lib && git -C .. archive $c lab_app/src | tar x -C /tmp/x && cp -r /tmp/x/lab_app/src/. lib/
+            VER=$n PIC=/tmp/pics/$n timeout 500 flutter test test/perf_test.dart > /tmp/t_$n.txt 2>&1 || true
+            grep -h "PERF" /tmp/t_$n.txt || { grep -E "Error|error" /tmp/t_$n.txt | head -20; tail -5 /tmp/t_$n.txt; }
+          done; done
+          tar czf perf.tgz -C /tmp/pics .
       - name: Upload (private repo)
         env:
           GH_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
-        run: gh release upload admin-private lab_app/shots.tgz --repo aslanadb10-spec/taarafna --clobber
+        run: gh release upload admin-private lab_app/perf.tgz --repo aslanadb10-spec/taarafna --clobber
       - name: clean
         if: always()
         run: rm -rf "$GITHUB_WORKSPACE"/* || true
