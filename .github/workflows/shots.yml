@@ -115,7 +115,7 @@ jobs:
           mkdir -p test && cp shots/shots_test.dart test/
           timeout 1200 flutter test test/shots_test.dart --update-goldens --dart-define=AKEY=x > /tmp/t.txt 2>&1 || true
           grep -E "SHOTERR|TOK |Error:|error:|\.dart:[0-9]+:[0-9]+: Error" /tmp/t.txt | sort | uniq -c | sort -rn | head -60; tail -5 /tmp/t.txt; ls test/out | wc -l
-          cp /tmp/t.txt test/out/log.txt; tar czf shots.tgz -C test/out .
+          cp /tmp/t.txt test/out/log.txt; cp pubspec.lock test/out/; tar czf shots.tgz -C test/out .
       - name: Upload (private repo)
         env:
           GH_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
