@@ -32,6 +32,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: 3.50.4 # مثبّت: ما بيتبدّل لحالو
           cache: true
       - name: Make project
         working-directory: lab_app
@@ -115,7 +116,7 @@ jobs:
         working-directory: lab_app
         run: |
           AKEY=$(python3 -c "import json;print(json.load(open('../app/google-services.json'))['client'][0]['api_key'][0]['current_key'])")
-          flutter pub get
+          git checkout -- pubspec.lock && flutter pub get --enforce-lockfile
           # تشويش الكود (--obfuscate): أسامي الكلاسات والدوال بتصير رموز، وملف الرموز بيضل بالبناء وما بينرفع
           flutter build apk --release --target-platform android-arm,android-arm64 --build-number=$((3000 + ${{ github.run_number }})) --build-name=0.1.${{ github.run_number }} --dart-define=AKEY=$AKEY --dart-define=BUILD=$(date -u +%y%m%d%H) --obfuscate --split-debug-info=build/symbols
       - name: Check no admin
