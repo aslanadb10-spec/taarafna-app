@@ -111,11 +111,11 @@ jobs:
           flutter pub add agora_rtc_engine >/dev/null 2>&1 || true
           flutter pub get >/dev/null
           mkdir -p test /tmp/pics && cp shots/perf_test.dart test/
-          for round in 1 2; do for v in rel:6921ee2 before:7627d27 after:HEAD; do
+          for round in 1 2; do for v in before:4fe6442 msg:2e60537 after:HEAD; do
             n=${v%%:*}; c=${v##*:}; rm -rf lib /tmp/x && mkdir -p /tmp/x lib && git -C .. archive $c lab_app/src | tar x -C /tmp/x && cp -r /tmp/x/lab_app/src/. lib/
             for m in "" 1; do
             env ${m:+EV=1} VER=$n PIC=/tmp/pics/$n timeout 500 flutter test test/perf_test.dart > /tmp/t_$n.txt 2>&1 || true
-            grep -hE "EV (rel|before|after)|PERF (rel|before|after)" /tmp/t_$n.txt || { grep -E "Error|error" /tmp/t_$n.txt | head -20; tail -5 /tmp/t_$n.txt; }
+            grep -hE "EV (msg|before|after)|PERF (msg|before|after)" /tmp/t_$n.txt || { grep -E "Error|error" /tmp/t_$n.txt | head -20; tail -5 /tmp/t_$n.txt; }
             done
           done; done
           tar czf perf.tgz -C /tmp/pics .
