@@ -124,7 +124,7 @@ jobs:
           AKEY=$(python3 -c "import json;print(json.load(open('../app/google-services.json'))['client'][0]['api_key'][0]['current_key'])")
           git checkout -- pubspec.lock && flutter pub get --enforce-lockfile
           # تشويش الكود (--obfuscate): أسامي الكلاسات والدوال بتصير رموز، وملف الرموز بيضل بالبناء وما بينرفع
-          flutter build apk --release --split-per-abi --target-platform android-arm,android-arm64 --build-number=${{ github.run_number }} --build-name=0.1.${{ github.run_number }} --dart-define=AKEY=$AKEY --dart-define=ADMIN=true --dart-define=BUILD=$(date -u +%y%m%d%H) --obfuscate --split-debug-info=build/symbols
+          flutter build apk --release --split-per-abi --target-platform android-arm,android-arm64 --build-number=${{ github.run_number }} --build-name=0.1.${{ github.run_number }} --dart-define=AKEY=$AKEY --dart-define=ADMIN=true --dart-define=VER=${{ github.run_number }} --dart-define=BUILD=$(date -u +%y%m%d%H) --obfuscate --split-debug-info=build/symbols
       - name: Sign
         run: |
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
