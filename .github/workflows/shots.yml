@@ -113,6 +113,7 @@ jobs:
           flutter pub get
           flutter analyze --no-fatal-infos --no-fatal-warnings lib 2>/dev/null | grep -E 'unused_|dead_code|unnecessary_null|error •' | sed 's/^/ANA /' | head -150 || true
           mkdir -p test && cp shots/shots_test.dart test/
+          cp shots/net_test.dart test/ && timeout 200 flutter test test/net_test.dart 2>&1 | grep -E 'NETT|rror|All tests|Expected' | sed 's/^/FRAMES /' | head -30 || true
           timeout 1200 flutter test test/shots_test.dart --update-goldens --dart-define=AKEY=x > /tmp/t.txt 2>&1 || true
           grep -E "SHOTERR|TOK |Error:|error:|\.dart:[0-9]+:[0-9]+: Error" /tmp/t.txt | sort | uniq -c | sort -rn | head -60; tail -5 /tmp/t.txt; ls test/out | wc -l
           cp /tmp/t.txt test/out/log.txt; cp pubspec.lock test/out/; tar czf shots.tgz -C test/out .
