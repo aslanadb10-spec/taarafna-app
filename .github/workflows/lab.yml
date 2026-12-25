@@ -143,15 +143,15 @@ jobs:
         run: |
           cat > pub.pem <<'PUB'
           -----BEGIN PUBLIC KEY-----
-          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAuMhbTYac7Qz38Fc0AFjY
-          IWFhGukGNJNf5PhNWRhB++Fls9ZgczW38cf2avxx9kqP34U8ZzAMCJZ3mT3zOdDw
-          ELkiW1BgIyZ9Gjbw4q60rdToSTMg5llplbV0C3VpJYlx09402KZA9F5Ef5PnD9PA
-          jRoIlCAd8XsGoxbUdmIhlLkih3XieeUzylU5YKPU57FlokgLg1txLUjJHrrrWDJ8
-          xosG4LuC94zo4aOLG8PHj99tB5MDgIEFrC2/2zgmhYh9JES1Wypsr9Z7GW4SIBwV
-          4MPMS2c1Y64bj3JP/Dzm3yXiwgPVRosgwPgbuR8KE0iEelbIYXHSxOya6yWm9Edl
-          b625VT8/Ureeb8qIsH3FT+WIB/8ExvDxwRVOI3eCpIXczijzk8/XRW3gcxXaRkj6
-          m5Tv+L2U+JIiG9Y0w6jLEWZfs7sPTReIqjTMbSn7DelOsI4xdFMxNILnMf+lNARn
-          XAFc4m/PItdjP32dhi87mab8ZeOem9Knmx3nT6FDRogVAgMBAAE=
+          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAifmKlrXlHLHVpxNAkVUX
+          ALFGx7rSO73OGu9LEMxtr17xdmFocrFkTYqkoPUcYJW+qrtTCbgMrVIKaWjB60uG
+          WD+w9N/Gaj+4AVPoOL5Go+ediTrzEdnlArpXe6+jIS+KbaDRvPv5DCqQh9g6KXBr
+          +i1t3fENwVGz7JLdws7ibB9Wy4WsGf8Rhz4gEtcvD31oPMT0KYjPzTS3qJBcaz0o
+          +RzsLvkxyZT4Gk3TGYSnSvMk/63IuYXloitEwIwOAgsWfioTJoasYkRr9+y5Q4/W
+          TpIQMiZyeSIwPExo3AkVbxpibwI4TkjiAdA2inodfwQVX9JVWrlzVAy9eBm22v1k
+          iwiKSb3b67almEZupKXyrGo/mycgz/12pnCP/cmv4/+0jZSQ4DiF5m3INkExhhbs
+          WSTCCgpfbJVaHky2KFd9NeXKJPKTA7M3w2yyuK7wCCkW5n30yCpSGqM0AHTlwIH0
+          pdKI+qUaUViEMOu3rOvlkadIvVclAsjIx3ng1jcDc6KNAgMBAAE=
           -----END PUBLIC KEY-----
           PUB
           mkdir enc
@@ -161,7 +161,7 @@ jobs:
             printf '%s' "$k" | openssl pkeyutl -encrypt -pubin -inkey pub.pem -pkeyopt rsa_padding_mode:oaep -out enc/$f.key
             unset k
           done
-          rm -f taarafna-lab-*.apk; ls -la enc
+          rm -f taarafna-lab-*.apk; for f in enc/*; do mv $f enc/id6-$(basename $f); done; ls -la enc
       - name: Hand over (private repo only)
         # قرار صاحب التطبيق 22/12: نسخة الإدارة ما بتنحط بأي مكان عام، ولا مقفولة. بتروح للمستودع الخاص بس
         env:
