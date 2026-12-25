@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [who]
+        part: [crowd, who]
     permissions:
       contents: write
     env:
