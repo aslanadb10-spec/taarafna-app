@@ -6,6 +6,10 @@ concurrency: { group: perf, cancel-in-progress: true }
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [crowd, room, a, b, c]
     permissions:
       contents: write
     env:
@@ -111,18 +115,14 @@ jobs:
           flutter pub add agora_rtc_engine >/dev/null 2>&1 || true
           flutter pub get >/dev/null
           mkdir -p test /tmp/pics && cp shots/perf_test.dart test/
-          for round in 1; do for v in $(cat ../lab_app/shots/perf_vers.txt); do
-            n=${v%%:*}; c=${v##*:}; rm -rf lib /tmp/x && mkdir -p /tmp/x lib && git -C .. archive $c lab_app/src | tar x -C /tmp/x && cp -r /tmp/x/lab_app/src/. lib/
-            for m in 1; do
-            { env EV=1 VER=$n timeout 500 flutter test test/perf_test.dart; env EV=chat VER=$n timeout 400 flutter test test/perf_test.dart; env VER=$n timeout 400 flutter test test/perf_test.dart; } > /tmp/t_$n.txt 2>&1 || true
-            grep -hE "EV (rel|now|try)|PERF (rel|now)" /tmp/t_$n.txt || { grep -E "Error|error" /tmp/t_$n.txt | head -20; tail -5 /tmp/t_$n.txt; }
-            done
-          done; done
-          tar czf perf.tgz -C /tmp/pics .
+          cp shots/crazy_test.dart test/
+          case "${{ matrix.part }}" in crowd) export T=crowd;; room) export ONLY=room;; a) export ONLY=home,moments,messages,notifs,me,dm,group,people;; b) export ONLY=profile,profile2,store,store_colors,store_custom-title,store_frames,store_verify,store_msgcolor,store_msgfont;; c) export ONLY=store_bubble,store_types,store_themes,store_coins,settings_,settings_profile,settings_privacy,honor,daily,newpost;; esac
+          VER=now timeout 2400 flutter test test/crazy_test.dart > crz-${{ matrix.part }}.txt 2>&1 || true
+          wc -l crz-*.txt
       - name: Upload (private repo)
         env:
           GH_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
-        run: gh release upload admin-private lab_app/perf.tgz --repo aslanadb10-spec/taarafna --clobber
+        run: gh release upload admin-private lab_app/crz-${{ matrix.part }}.txt --repo aslanadb10-spec/taarafna --clobber
       - name: clean
         if: always()
         run: rm -rf "$GITHUB_WORKSPACE"/* || true
