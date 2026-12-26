@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: ["crowd"]
+        part: ["btn"]
     permissions:
       contents: write
     env:
@@ -116,7 +116,7 @@ jobs:
           flutter pub get >/dev/null
           mkdir -p test /tmp/pics && cp shots/perf_test.dart test/
           cp shots/crazy_test.dart test/
-          case "${{ matrix.part }}" in crowd) export T=crowd;; who) export T=crowd WHO=1;; room) export ONLY=room;; a) export ONLY=home,moments,messages,notifs,me,dm,group,people;; b) export ONLY=profile,profile2,store,store_colors,store_custom-title,store_frames,store_verify,store_msgcolor,store_msgfont;; c) export ONLY=store_bubble,store_types,store_themes,store_coins,settings_,settings_profile,settings_privacy,honor,daily,newpost;; esac
+          case "${{ matrix.part }}" in crowd) export T=crowd;; btn) export T=btn;; who) export T=crowd WHO=1;; room) export ONLY=room;; a) export ONLY=home,moments,messages,notifs,me,dm,group,people;; b) export ONLY=profile,profile2,store,store_colors,store_custom-title,store_frames,store_verify,store_msgcolor,store_msgfont;; c) export ONLY=store_bubble,store_types,store_themes,store_coins,settings_,settings_profile,settings_privacy,honor,daily,newpost;; esac
           VER=now timeout 2400 flutter test test/crazy_test.dart > crz-${{ matrix.part }}.txt 2>&1 || true
           wc -l crz-*.txt
       - name: Upload (private repo)
