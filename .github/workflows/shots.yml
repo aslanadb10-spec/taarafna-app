@@ -10,8 +10,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: new, ref: fl-look-2612 }
-          - { v: v148, ref: 6964b49 }
+          - { v: split, ref: fl-look-2612, m: perf_split }
     permissions:
       contents: write
     env:
@@ -122,7 +121,7 @@ jobs:
       - name: Build
         working-directory: lab_app
         run: |
-          cp ../tool/lab_app/bench/perf_main.dart lib/perf_main.dart
+          cp ../tool/lab_app/bench/${{ matrix.m }}.dart lib/perf_main.dart
           flutter pub get > /tmp/pg.txt 2>&1
           flutter build apk --profile -t lib/perf_main.dart --target-platform android-x64 > /tmp/b.txt 2>&1 || { grep -E "Error|error" /tmp/b.txt | grep -c . ; mkdir -p ../out; cp /tmp/b.txt ../out/real-${{ matrix.v }}.txt; }
           mkdir -p ../keep ../out && cp build/app/outputs/flutter-apk/app-profile.apk ../keep/a.apk
@@ -135,7 +134,7 @@ jobs:
           adb logcat -G 4M; adb logcat -c
           adb shell am start -n com.taarafna.app/.MainActivity
           sleep 40; adb exec-out screencap -p > out/real-$1.png
-          for i in $(seq 1 40); do sleep 6; adb logcat -d -s flutter:I > out/real-$1.txt; grep -q "PERF END" out/real-$1.txt && break; done
+          for i in $(seq 1 75); do sleep 6; adb logcat -d -s flutter:I > out/real-$1.txt; grep -q "PERF END" out/real-$1.txt && break; done
           adb logcat -d | grep -E "FATAL|AndroidRuntime" | head -20 >> out/real-$1.txt; true
           X
       - name: Enable KVM
