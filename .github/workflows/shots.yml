@@ -1,11 +1,18 @@
-name: shots
+name: realperf
 on:
   push:
-    branches: [shots-ui]
-concurrency: { group: shots-ui, cancel-in-progress: true }
+    branches: [realperf]
+concurrency: { group: realperf, cancel-in-progress: true }
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { v: pub, ref: fl-work }
+          - { v: asr, ref: e9f671ba7ada1f8aaf51079d915f74f4e45c82f9 }
+          - { v: new, ref: fl-look-2612 }
     permissions:
       contents: write
     env:
@@ -18,7 +25,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: aslanadb10-spec/taarafna
+          ref: ${{ matrix.ref }}
+          token: ${{ secrets.PRIVATE_TOKEN }}
+          persist-credentials: false
+      - name: Free disk
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL /usr/share/swift /usr/local/.ghcup
+      - uses: actions/checkout@v4
+        with:
+          repository: aslanadb10-spec/taarafna
           ref: fl-look-2612
+          path: tool
+          sparse-checkout: lab_app/bench
           token: ${{ secrets.PRIVATE_TOKEN }}
           persist-credentials: false
       - uses: actions/setup-java@v4
@@ -104,23 +121,45 @@ jobs:
       - name: Extra (badges, notifications)
         working-directory: lab_app
         run: bash tools/build_extra.sh
-      - name: Shots
+      - name: Build
         working-directory: lab_app
-        env:
-          ONLY: ${{ github.event.head_commit.message }}
         run: |
-          [ "$ONLY" = all ] && export ONLY=
-          flutter pub get
-          flutter analyze --no-fatal-infos --no-fatal-warnings lib 2>/dev/null | grep -E 'unused_|dead_code|unnecessary_null|error •' | sed 's/^/ANA /' | head -150 || true
-          mkdir -p test && cp shots/shots_test.dart test/
-          cp shots/net_test.dart test/ && timeout 200 flutter test test/net_test.dart 2>&1 | grep -E 'NETT|rror|All tests|Expected' | sed 's/^/FRAMES /' | head -30 || true
-          timeout 1200 flutter test test/shots_test.dart --update-goldens --dart-define=AKEY=x > /tmp/t.txt 2>&1 || true
-          grep -E "SHOTERR|TOK |Error:|error:|\.dart:[0-9]+:[0-9]+: Error" /tmp/t.txt | sort | uniq -c | sort -rn | head -60; tail -5 /tmp/t.txt; ls test/out | wc -l
-          cp /tmp/t.txt test/out/log.txt; cp pubspec.lock test/out/; tar czf shots.tgz -C test/out .
+          cp ../tool/lab_app/bench/perf_main.dart lib/perf_main.dart
+          flutter pub get > /tmp/pg.txt 2>&1
+          flutter build apk --profile -t lib/perf_main.dart --target-platform android-x64 > /tmp/b.txt 2>&1 || { grep -E "Error|error" /tmp/b.txt | grep -c . ; mkdir -p ../out; cp /tmp/b.txt ../out/real-${{ matrix.v }}.txt; }
+          mkdir -p ../keep ../out && cp build/app/outputs/flutter-apk/app-profile.apk ../keep/a.apk
+          rm -rf build ~/.gradle/caches android/.gradle
+      - name: Script
+        run: |
+          cat > run_emu.sh <<'X'
+          adb shell wm size 540x1170; adb shell wm density 210
+          adb install -r keep/a.apk
+          adb logcat -G 4M; adb logcat -c
+          adb shell am start -n com.taarafna.app/.MainActivity
+          sleep 40; adb exec-out screencap -p > out/real-$1.png
+          for i in $(seq 1 40); do sleep 6; adb logcat -d -s flutter:I > out/real-$1.txt; grep -q "PERF END" out/real-$1.txt && break; done
+          adb logcat -d | grep -E "FATAL|AndroidRuntime" | head -20 >> out/real-$1.txt; true
+          X
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Run
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          cores: 4
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -memory 4096
+          script: bash ../run_emu.sh ${{ matrix.v }} || bash run_emu.sh ${{ matrix.v }}
       - name: Upload (private repo)
+        if: always()
         env:
           GH_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
-        run: mv lab_app/shots.tgz lab_app/shots-ui.tgz; gh release upload admin-private lab_app/shots-ui.tgz --repo aslanadb10-spec/taarafna --clobber
+        run: ls out; gh release upload admin-private out/real-${{ matrix.v }}.* --repo aslanadb10-spec/taarafna --clobber
       - name: clean
         if: always()
         run: rm -rf "$GITHUB_WORKSPACE"/* || true
