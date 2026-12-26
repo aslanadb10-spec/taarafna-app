@@ -6,7 +6,7 @@ on:
     branches: [main]
     paths: ['lab.txt']
   workflow_dispatch:
-concurrency: { group: lab, cancel-in-progress: true }
+concurrency: { group: lab-2612, cancel-in-progress: true }
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -143,22 +143,22 @@ jobs:
         run: |
           cat > pub.pem <<'PUB'
           -----BEGIN PUBLIC KEY-----
-          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA79ulRO5lC0fBhZLiARw0
-          FIxVr1f7B25ercPO/Rq/Ei6ls2Y9kohTcKRQxKFxbtlEtweOLkVAdwvwLgu/na2+
-          BORgZ6N8IwAIFmi6a70M3+AVBypOWrKiho3qSgDuUsdyfKTLhoUMOm7TqgSzRRs8
-          zZEaqCauvw3RVaJlxWMOqEyB5z+roHB0iqvTmAFNaXS4sc5TaMHcKrABqljIl1IA
-          88eRFvvP1OED2ZIfQM4VNYbkXUCALqwthyZyIg7PF57xjTmRxzZq+dBZptAVKvNB
-          YzTf3P28csxQ6Ap4kFNwCKyHz5goMA2BQQaQVBMV8q0s9MtBoqe+JKFov1ownbIg
-          NOi5J1YnS21gx1zZdZSO/NT8qCDE4KlDYgKe+qVT+ZLer7Oi696S/AJM2VlFI4ZG
-          O9vclOyn5F2vMHV7dFUSBaetBEVn1ukDaOCCL4GfWbR5fMNRqw33eaWpkwFx1m3l
-          z4S+UUICygjQGNeUP7P5D6DrF6usW1UtQ1/n53R83EYjAgMBAAE=
+          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAuMhbTYac7Qz38Fc0AFjY
+          IWFhGukGNJNf5PhNWRhB++Fls9ZgczW38cf2avxx9kqP34U8ZzAMCJZ3mT3zOdDw
+          ELkiW1BgIyZ9Gjbw4q60rdToSTMg5llplbV0C3VpJYlx09402KZA9F5Ef5PnD9PA
+          jRoIlCAd8XsGoxbUdmIhlLkih3XieeUzylU5YKPU57FlokgLg1txLUjJHrrrWDJ8
+          xosG4LuC94zo4aOLG8PHj99tB5MDgIEFrC2/2zgmhYh9JES1Wypsr9Z7GW4SIBwV
+          4MPMS2c1Y64bj3JP/Dzm3yXiwgPVRosgwPgbuR8KE0iEelbIYXHSxOya6yWm9Edl
+          b625VT8/Ureeb8qIsH3FT+WIB/8ExvDxwRVOI3eCpIXczijzk8/XRW3gcxXaRkj6
+          m5Tv+L2U+JIiG9Y0w6jLEWZfs7sPTReIqjTMbSn7DelOsI4xdFMxNILnMf+lNARn
+          XAFc4m/PItdjP32dhi87mab8ZeOem9Knmx3nT6FDRogVAgMBAAE=
           -----END PUBLIC KEY-----
           PUB
           mkdir enc
           for f in taarafna-lab-64.apk taarafna-lab-32.apk; do
             k=$(openssl rand -hex 32)
-            openssl enc -aes-256-cbc -pbkdf2 -salt -pass pass:$k -in $f -out enc/$f.enc
-            printf '%s' "$k" | openssl pkeyutl -encrypt -pubin -inkey pub.pem -pkeyopt rsa_padding_mode:oaep -out enc/$f.key
+            openssl enc -aes-256-cbc -pbkdf2 -salt -pass pass:$k -in $f -out enc/s1-$f.enc
+            printf '%s' "$k" | openssl pkeyutl -encrypt -pubin -inkey pub.pem -pkeyopt rsa_padding_mode:oaep -out enc/s1-$f.key
             unset k
           done
           rm -f taarafna-lab-*.apk; ls -la enc
