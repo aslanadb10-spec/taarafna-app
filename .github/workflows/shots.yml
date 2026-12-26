@@ -10,12 +10,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: new1, ref: fl-look-2612, m: perf_main }
-          - { v: new2, ref: fl-look-2612, m: perf_main }
-          - { v: new3, ref: fl-look-2612, m: perf_main }
-          - { v: bas1, ref: 73816a08b2990756289c49f51f8443e4e437b5ca, m: perf_main }
-          - { v: bas2, ref: 73816a08b2990756289c49f51f8443e4e437b5ca, m: perf_main }
-          - { v: pub1, ref: fl-work, m: perf_main }
+          - { v: cr1, ref: fl-look-2612, m: perf_main }
+          - { v: cr2, ref: fl-look-2612, m: perf_main }
+          - { v: cr3, ref: fl-look-2612, m: perf_main }
+          - { v: cr4, ref: fl-look-2612, m: perf_main }
+          - { v: cr5, ref: fl-look-2612, m: perf_main }
+          - { v: cr6, ref: fl-look-2612, m: perf_main }
+          - { v: cr7, ref: fl-look-2612, m: perf_main }
+          - { v: cr8, ref: fl-look-2612, m: perf_main }
     permissions:
       contents: write
     env:
