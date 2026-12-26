@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [crowd, room, b, c]
+        part: ["crowd","who","a","b","c"]
     permissions:
       contents: write
     env:
