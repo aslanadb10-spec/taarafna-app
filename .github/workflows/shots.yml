@@ -112,7 +112,6 @@ jobs:
                           "**/libagora_content_inspect_extension.so", "**/libagora_video_quality_analyzer_extension.so", "**/libagora_video_av1_encoder_extension.so",
                           "**/libagora_video_av1_decoder_extension.so", "**/libagora_video_encoder_extension.so", "**/libagora_video_decoder_extension.so",
                           "**/libagora_audio_beauty_extension.so", "**/libagora_screen_capture_extension.so", "**/libvideo_dec.so", "**/libvideo_enc.so")
-                      excludes += setOf("**/x86_64/**", "**/x86/**") // معالجات الكمبيوتر: ناقصة وما بتلزم الجوالات، 25 ميغا زيادة
                   }
               }
           }
