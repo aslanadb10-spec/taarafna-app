@@ -134,8 +134,8 @@ jobs:
           adb logcat -G 4M; adb logcat -c
           adb shell am start -n com.taarafna.app/.MainActivity
           sleep 40; adb exec-out screencap -p > out/real-$1.png
-          for i in $(seq 1 75); do sleep 6; adb logcat -d -s flutter:I > out/real-$1.txt; grep -q "PERF END" out/real-$1.txt && break; done
-          adb logcat -d | grep -E "FATAL|AndroidRuntime" | head -20 >> out/real-$1.txt; true
+          for i in $(seq 1 25); do sleep 6; adb logcat -d -s flutter:I > out/real-$1.txt; grep -q "PERF END" out/real-$1.txt && break; done
+          adb exec-out screencap -p > out/real-$1-end.png; adb logcat -d | grep -E "ANR|FATAL|AndroidRuntime" | head -20 >> out/real-$1.txt; true
           X
       - name: Enable KVM
         run: |
