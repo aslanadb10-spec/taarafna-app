@@ -10,7 +10,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: split, ref: fl-look-2612, m: perf_split }
+          - { v: win, ref: fl-look-2612, m: perf_win }
     permissions:
       contents: write
     env:
