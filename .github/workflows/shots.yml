@@ -10,9 +10,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: win, ref: fl-look-2612, m: perf_win }
-          - { v: new, ref: fl-look-2612, m: perf_main }
-          - { v: pub, ref: fl-work, m: perf_main }
+          - { v: new1, ref: fl-look-2612, m: perf_main }
+          - { v: new2, ref: fl-look-2612, m: perf_main }
+          - { v: new3, ref: fl-look-2612, m: perf_main }
+          - { v: bas1, ref: 73816a08b2990756289c49f51f8443e4e437b5ca, m: perf_main }
+          - { v: bas2, ref: 73816a08b2990756289c49f51f8443e4e437b5ca, m: perf_main }
+          - { v: pub1, ref: fl-work, m: perf_main }
     permissions:
       contents: write
     env:
@@ -137,7 +140,7 @@ jobs:
           adb shell am start -n com.taarafna.app/.MainActivity
           sleep 40; adb exec-out screencap -p > out/real-$1.png
           for i in $(seq 1 25); do sleep 6; adb logcat -d -s flutter:I > out/real-$1.txt; grep -q "PERF END" out/real-$1.txt && break; done
-          adb exec-out screencap -p > out/real-$1-end.png; adb logcat -d | grep -E "ANR|FATAL|AndroidRuntime" | head -20 >> out/real-$1.txt; true
+          adb exec-out screencap -p > out/real-$1-end.png; echo ==CRASH >> out/real-$1.txt; adb logcat -d -b crash | head -60 >> out/real-$1.txt; adb logcat -d | grep -iE "ANR in|FATAL|lowmemorykiller|am_kill|Killing|has died|OutOfMemory|signal" | tail -25 >> out/real-$1.txt; true
           X
       - name: Enable KVM
         run: |
