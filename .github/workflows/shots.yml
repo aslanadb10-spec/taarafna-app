@@ -1,8 +1,8 @@
 name: shots
 on:
   push:
-    branches: [shots-ui]
-concurrency: { group: shots-ui, cancel-in-progress: true }
+    branches: [shots-pub]
+concurrency: { group: shots-pub, cancel-in-progress: true }
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: aslanadb10-spec/taarafna
-          ref: fl-look-2612
+          ref: fl-work
           token: ${{ secrets.PRIVATE_TOKEN }}
           persist-credentials: false
       - uses: actions/setup-java@v4
@@ -120,7 +120,7 @@ jobs:
       - name: Upload (private repo)
         env:
           GH_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
-        run: mv lab_app/shots.tgz lab_app/shots-ui.tgz; gh release upload admin-private lab_app/shots-ui.tgz --repo aslanadb10-spec/taarafna --clobber
+        run: mv lab_app/shots.tgz lab_app/shots-pub.tgz; gh release upload admin-private lab_app/shots-pub.tgz --repo aslanadb10-spec/taarafna --clobber
       - name: clean
         if: always()
         run: rm -rf "$GITHUB_WORKSPACE"/* || true
