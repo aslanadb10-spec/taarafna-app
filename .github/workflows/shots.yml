@@ -10,9 +10,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: pub, ref: fl-work }
-          - { v: asr, ref: e9f671ba7ada1f8aaf51079d915f74f4e45c82f9 }
           - { v: new, ref: fl-look-2612 }
+          - { v: v148, ref: 6964b49 }
     permissions:
       contents: write
     env:
