@@ -10,10 +10,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: f1, ref: fl-look-2612, m: perf_main }
-          - { v: f2, ref: fl-look-2612, m: perf_main }
-          - { v: f3, ref: fl-look-2612, m: perf_main }
-          - { v: f4, ref: fl-look-2612, m: perf_main }
+          - { v: v1, ref: fl-look-2612, m: vid_main }
     permissions:
       contents: write
     env:
