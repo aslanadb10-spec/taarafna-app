@@ -143,15 +143,15 @@ jobs:
         run: |
           cat > pub.pem <<'PUB'
           -----BEGIN PUBLIC KEY-----
-          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA79ulRO5lC0fBhZLiARw0
-          FIxVr1f7B25ercPO/Rq/Ei6ls2Y9kohTcKRQxKFxbtlEtweOLkVAdwvwLgu/na2+
-          BORgZ6N8IwAIFmi6a70M3+AVBypOWrKiho3qSgDuUsdyfKTLhoUMOm7TqgSzRRs8
-          zZEaqCauvw3RVaJlxWMOqEyB5z+roHB0iqvTmAFNaXS4sc5TaMHcKrABqljIl1IA
-          88eRFvvP1OED2ZIfQM4VNYbkXUCALqwthyZyIg7PF57xjTmRxzZq+dBZptAVKvNB
-          YzTf3P28csxQ6Ap4kFNwCKyHz5goMA2BQQaQVBMV8q0s9MtBoqe+JKFov1ownbIg
-          NOi5J1YnS21gx1zZdZSO/NT8qCDE4KlDYgKe+qVT+ZLer7Oi696S/AJM2VlFI4ZG
-          O9vclOyn5F2vMHV7dFUSBaetBEVn1ukDaOCCL4GfWbR5fMNRqw33eaWpkwFx1m3l
-          z4S+UUICygjQGNeUP7P5D6DrF6usW1UtQ1/n53R83EYjAgMBAAE=
+          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAsRc9lRi7wvCs0i07j5+9
+          6g7WKbNXWGHbJhxeDQO3nm6xBAH8ixMcRvwnQYofPr31h4Zd0k0p7Z14cpdy/91b
+          1HOEhry5bUMdUSfzlavW5IuznOA0wHQo0jeENODlWt/VKQS9qBaBFsCoHet6qF8s
+          Unt22aC13zaNfhe7qlN/bGJaclP9STxrH6UFs7OSqL2JBU+G2Ra6lw9Zo0IUKSYp
+          +Z7sP0dapAYIeVTMCi++1SdjXI+koNzpvp17h/Ew8enBr105cZeQEBs/NFxtjhfe
+          NGkP4iQcL2Lt1y6vjsjC+HQR7o1gwyVPOY2jFqarxL7g7KCFFJMOkMMADp9SXAna
+          +0wsuJYAfeuPWRQCbKsBX9ReFRgsVIcyZ0VVluNYnyFuYHYLvpRwTTPUuAkp+gWT
+          KDy3WntMESaNszZz13iV5O66AYNQ6OHoh2f2JL+qnRpyTvjmnz8cgXrMGHoYevPT
+          mgKqTQ6kRY92di79kohIKtcjfMMSyzfzCSDI5l1Mgg3XAgMBAAE=
           -----END PUBLIC KEY-----
           PUB
           mkdir enc
