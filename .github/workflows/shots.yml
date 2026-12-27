@@ -32,7 +32,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: aslanadb10-spec/taarafna
-          ref: perf-voice-2812
+          ref: fl-look-2612
           path: tool
           sparse-checkout: lab_app/bench
           token: ${{ secrets.PRIVATE_TOKEN }}
