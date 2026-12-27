@@ -10,7 +10,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: v1, ref: fl-look-2612, m: vid_main }
+          - { v: v1, ref: fl-look-2612, m: aud_main }
     permissions:
       contents: write
     env:
@@ -123,14 +123,14 @@ jobs:
         run: |
           cp ../tool/lab_app/bench/${{ matrix.m }}.dart lib/perf_main.dart
           flutter pub get > /tmp/pg.txt 2>&1
-          flutter build apk --profile -t lib/perf_main.dart --target-platform android-x64 > /tmp/b.txt 2>&1 || { grep -E "Error|error" /tmp/b.txt | grep -c . ; mkdir -p ../out; cp /tmp/b.txt ../out/real-${{ matrix.v }}.txt; }
-          mkdir -p ../keep ../out && cp build/app/outputs/flutter-apk/app-profile.apk ../keep/a.apk
+          flutter build apk --release -t lib/perf_main.dart --target-platform android-x64 > /tmp/b.txt 2>&1 || { grep -E "Error|error" /tmp/b.txt | grep -c . ; mkdir -p ../out; cp /tmp/b.txt ../out/real-${{ matrix.v }}.txt; }
+          mkdir -p ../keep ../out && cp build/app/outputs/flutter-apk/app-release.apk ../keep/a.apk
           rm -rf build ~/.gradle/caches android/.gradle
       - name: Script
         run: |
           cat > run_emu.sh <<'X'
           adb shell wm size 540x1170; adb shell wm density 210
-          adb install -r keep/a.apk
+          adb install -r -g keep/a.apk
           adb logcat -G 4M; adb logcat -c
           adb shell am start -n com.taarafna.app/.MainActivity
           sleep 40; adb exec-out screencap -p > out/real-$1.png
