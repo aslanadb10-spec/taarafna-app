@@ -10,10 +10,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: v1, ref: c07cdc43617fd9f6ec2a65fa7f6d5b0ff09db9b7, m: perf_main }
-          - { v: v2, ref: fb316796966583605268b90733cc7fc237fe55c4, m: perf_main }
-          - { v: v3, ref: c07cdc43617fd9f6ec2a65fa7f6d5b0ff09db9b7, m: perf_main }
-          - { v: v4, ref: fb316796966583605268b90733cc7fc237fe55c4, m: perf_main }
+          - { v: pv1, ref: 88d32d7abfd7fa7cfbefaf08181c84e5204ee88a, m: perf_voice }
+          - { v: pv2, ref: 88d32d7abfd7fa7cfbefaf08181c84e5204ee88a, m: perf_voice }
     permissions:
       contents: write
     env:
@@ -34,7 +32,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: aslanadb10-spec/taarafna
-          ref: fl-look-2612
+          ref: perf-voice-2812
           path: tool
           sparse-checkout: lab_app/bench
           token: ${{ secrets.PRIVATE_TOKEN }}
@@ -134,10 +132,10 @@ jobs:
           cat > run_emu.sh <<'X'
           adb shell wm size 540x1170; adb shell wm density 210
           adb install -r -g keep/a.apk
-          adb logcat -G 4M; adb logcat -c
+          adb shell pm grant com.taarafna.app android.permission.RECORD_AUDIO; adb shell pm grant com.taarafna.app android.permission.BLUETOOTH_CONNECT; adb logcat -G 4M; adb logcat -c
           adb shell am start -n com.taarafna.app/.MainActivity
           sleep 40; adb exec-out screencap -p > out/real-$1.png
-          for i in $(seq 1 25); do sleep 6; adb logcat -d -s flutter:I > out/real-$1.txt; grep -q "PERF END" out/real-$1.txt && break; done
+          for i in $(seq 1 95); do sleep 6; adb logcat -d -s flutter:I > out/real-$1.txt; grep -q "PERF END" out/real-$1.txt && break; done
           adb exec-out screencap -p > out/real-$1-end.png; echo ==CRASH >> out/real-$1.txt; adb logcat -d -b crash | head -60 >> out/real-$1.txt; adb logcat -d | grep -iE "ANR in|FATAL|lowmemorykiller|am_kill|Killing|has died|OutOfMemory|signal" | tail -25 >> out/real-$1.txt; true
           X
       - name: Enable KVM
