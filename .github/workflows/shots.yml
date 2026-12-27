@@ -10,8 +10,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: pr1, ref: 8df5e666ec8d942f0dd7fd9b6d31dda8a341efc2, m: perf_room }
-          - { v: pr2, ref: 8df5e666ec8d942f0dd7fd9b6d31dda8a341efc2, m: perf_room }
+          - { v: sc1, ref: 4b50d6c983b05537faaf34c7a4c8686424ac12ba, m: perf_scroll }
+          - { v: sc2, ref: 4b50d6c983b05537faaf34c7a4c8686424ac12ba, m: perf_scroll }
     permissions:
       contents: write
     env:
@@ -135,7 +135,7 @@ jobs:
           adb shell pm grant com.taarafna.app android.permission.RECORD_AUDIO; adb shell pm grant com.taarafna.app android.permission.BLUETOOTH_CONNECT; adb logcat -G 4M; adb logcat -c
           adb shell am start -n com.taarafna.app/.MainActivity
           sleep 40; adb exec-out screencap -p > out/real-$1.png
-          for i in $(seq 1 70); do sleep 6; adb logcat -d -s flutter:I > out/real-$1.txt; grep -q "PERF END" out/real-$1.txt && break; done
+          for i in $(seq 1 80); do sleep 6; adb logcat -d -s flutter:I > out/real-$1.txt; grep -q "PERF END" out/real-$1.txt && break; done
           adb exec-out screencap -p > out/real-$1-end.png; echo ==CRASH >> out/real-$1.txt; adb logcat -d -b crash | head -60 >> out/real-$1.txt; adb logcat -d | grep -iE "ANR in|FATAL|lowmemorykiller|am_kill|Killing|has died|OutOfMemory|signal" | tail -25 >> out/real-$1.txt; true
           X
       - name: Enable KVM
