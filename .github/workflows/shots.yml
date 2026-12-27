@@ -10,8 +10,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: sc1, ref: 4b50d6c983b05537faaf34c7a4c8686424ac12ba, m: perf_scroll }
-          - { v: sc2, ref: 4b50d6c983b05537faaf34c7a4c8686424ac12ba, m: perf_scroll }
+          - { v: a1931, ref: 552899adfd9372611ad5e1d29b3999aa3f508cb5, m: perf_scroll }
+          - { v: b1951, ref: 0c44a177feb70d66ac24daa03be79e2fbb65b047, m: perf_scroll }
+          - { v: c1961, ref: 68a2ae87bfeb13cc5f9cda978969988e2a20a8ed, m: perf_scroll }
+          - { v: dnew1, ref: 4b9166fec7dc5c972b58f19e8f85e201bf15a6da, m: perf_scroll }
+          - { v: a1932, ref: 552899adfd9372611ad5e1d29b3999aa3f508cb5, m: perf_scroll }
+          - { v: b1952, ref: 0c44a177feb70d66ac24daa03be79e2fbb65b047, m: perf_scroll }
+          - { v: c1962, ref: 68a2ae87bfeb13cc5f9cda978969988e2a20a8ed, m: perf_scroll }
+          - { v: dnew2, ref: 4b9166fec7dc5c972b58f19e8f85e201bf15a6da, m: perf_scroll }
     permissions:
       contents: write
     env:
@@ -135,7 +141,7 @@ jobs:
           adb shell pm grant com.taarafna.app android.permission.RECORD_AUDIO; adb shell pm grant com.taarafna.app android.permission.BLUETOOTH_CONNECT; adb logcat -G 4M; adb logcat -c
           adb shell am start -n com.taarafna.app/.MainActivity
           sleep 40; adb exec-out screencap -p > out/real-$1.png
-          for i in $(seq 1 80); do sleep 6; adb logcat -d -s flutter:I > out/real-$1.txt; grep -q "PERF END" out/real-$1.txt && break; done
+          for i in $(seq 1 90); do sleep 6; adb logcat -d -s flutter:I > out/real-$1.txt; grep -q "PERF END" out/real-$1.txt && break; done
           adb exec-out screencap -p > out/real-$1-end.png; echo ==CRASH >> out/real-$1.txt; adb logcat -d -b crash | head -60 >> out/real-$1.txt; adb logcat -d | grep -iE "ANR in|FATAL|lowmemorykiller|am_kill|Killing|has died|OutOfMemory|signal" | tail -25 >> out/real-$1.txt; true
           X
       - name: Enable KVM
