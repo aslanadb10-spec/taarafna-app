@@ -11,6 +11,8 @@ jobs:
       matrix:
         include:
           - { v: v1, ref: fl-look-2612, m: aud_main }
+          - { v: v2, ref: fl-look-2612, m: perf_main }
+          - { v: v3, ref: 8124d72, m: perf_main }
     permissions:
       contents: write
     env:
