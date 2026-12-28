@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: aslanadb10-spec/taarafna
-          ref: e9f671ba7ada1f8aaf51079d915f74f4e45c82f9
+          ref: c736e644cf300f35b70e7506ca602fab2a8d9a63
           token: ${{ secrets.PRIVATE_TOKEN }}
           persist-credentials: false
       - uses: actions/setup-java@v4
