@@ -10,13 +10,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: n1, ref: 18ebade8eddb6d4a434bbba9fba8e28bd2004cd3, m: perf_vs }
-          - { v: n2, ref: 18ebade8eddb6d4a434bbba9fba8e28bd2004cd3, m: perf_vs }
-          - { v: n3, ref: 18ebade8eddb6d4a434bbba9fba8e28bd2004cd3, m: perf_vs }
-          - { v: b3, ref: 5710a91bcbb6ee73eea86eb3f3380ff414ce97fc, m: perf_vs }
-          - { v: ncrowd, ref: 18ebade8eddb6d4a434bbba9fba8e28bd2004cd3, m: perf_crowd }
-          - { v: ncrowd2, ref: 18ebade8eddb6d4a434bbba9fba8e28bd2004cd3, m: perf_crowd }
-          - { v: bcrowd2, ref: 5710a91bcbb6ee73eea86eb3f3380ff414ce97fc, m: perf_crowd }
+          - { v: qo1, ref: 5710a91bcbb6ee73eea86eb3f3380ff414ce97fc, m: perf_vs }
+          - { v: qn1, ref: ba68f5150b52e8d5af7d54668454a78ccc7f2a6c, m: perf_vs }
+          - { v: qo2, ref: 5710a91bcbb6ee73eea86eb3f3380ff414ce97fc, m: perf_vs }
+          - { v: qn2, ref: ba68f5150b52e8d5af7d54668454a78ccc7f2a6c, m: perf_vs }
+          - { v: qo3, ref: 5710a91bcbb6ee73eea86eb3f3380ff414ce97fc, m: perf_vs }
+          - { v: qn3, ref: ba68f5150b52e8d5af7d54668454a78ccc7f2a6c, m: perf_vs }
+          - { v: qo4, ref: 5710a91bcbb6ee73eea86eb3f3380ff414ce97fc, m: perf_vs }
+          - { v: qn4, ref: ba68f5150b52e8d5af7d54668454a78ccc7f2a6c, m: perf_vs }
+          - { v: qo5, ref: 5710a91bcbb6ee73eea86eb3f3380ff414ce97fc, m: perf_vs }
+          - { v: qn5, ref: ba68f5150b52e8d5af7d54668454a78ccc7f2a6c, m: perf_vs }
     permissions:
       contents: write
     env:
@@ -163,7 +166,7 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
-        run: ls out; gh release upload admin-private out/real-${{ matrix.v }}.txt --repo aslanadb10-spec/taarafna --clobber
+        run: echo "CPUMODEL $(grep -m1 'model name' /proc/cpuinfo)" >> out/real-${{ matrix.v }}.txt; ls out; gh release upload admin-private out/real-${{ matrix.v }}.txt --repo aslanadb10-spec/taarafna --clobber
       - name: clean
         if: always()
         run: rm -rf "$GITHUB_WORKSPACE"/* || true
