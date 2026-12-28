@@ -10,16 +10,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: qo1, ref: 5710a91bcbb6ee73eea86eb3f3380ff414ce97fc, m: perf_vs }
-          - { v: qn1, ref: ba68f5150b52e8d5af7d54668454a78ccc7f2a6c, m: perf_vs }
-          - { v: qo2, ref: 5710a91bcbb6ee73eea86eb3f3380ff414ce97fc, m: perf_vs }
-          - { v: qn2, ref: ba68f5150b52e8d5af7d54668454a78ccc7f2a6c, m: perf_vs }
-          - { v: qo3, ref: 5710a91bcbb6ee73eea86eb3f3380ff414ce97fc, m: perf_vs }
-          - { v: qn3, ref: ba68f5150b52e8d5af7d54668454a78ccc7f2a6c, m: perf_vs }
-          - { v: qo4, ref: 5710a91bcbb6ee73eea86eb3f3380ff414ce97fc, m: perf_vs }
-          - { v: qn4, ref: ba68f5150b52e8d5af7d54668454a78ccc7f2a6c, m: perf_vs }
-          - { v: qo5, ref: 5710a91bcbb6ee73eea86eb3f3380ff414ce97fc, m: perf_vs }
-          - { v: qn5, ref: ba68f5150b52e8d5af7d54668454a78ccc7f2a6c, m: perf_vs }
+          - { v: old, ref: 5710a91bcbb6ee73eea86eb3f3380ff414ce97fc, m: perf_vs }
+          - { v: new, ref: ba68f5150b52e8d5af7d54668454a78ccc7f2a6c, m: perf_vs }
     permissions:
       contents: write
     env:
@@ -135,17 +127,41 @@ jobs:
           flutter build apk --release -t lib/perf_main.dart --target-platform android-x64 > /tmp/b.txt 2>&1 || { grep -E "Error|error" /tmp/b.txt | grep -c . ; mkdir -p ../out; cp /tmp/b.txt ../out/real-${{ matrix.v }}.txt; }
           mkdir -p ../keep ../out && cp build/app/outputs/flutter-apk/app-release.apk ../keep/a.apk
           rm -rf build ~/.gradle/caches android/.gradle
+      - name: Keep (private repo)
+        env:
+          GH_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
+        run: cp keep/a.apk cmp-${{ matrix.v }}.apk && gh release upload admin-private cmp-${{ matrix.v }}.apk --repo aslanadb10-spec/taarafna --clobber
+  bench:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { n: 1, order: "old new" }
+          - { n: 2, order: "new old" }
+          - { n: 3, order: "old new" }
+          - { n: 4, order: "new old" }
+          - { n: 5, order: "old new" }
+          - { n: 6, order: "new old" }
+    steps:
       - name: Script
+        env:
+          GH_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
         run: |
+          mkdir -p out && gh release download admin-private --repo aslanadb10-spec/taarafna -p 'cmp-*.apk'
           cat > run_emu.sh <<'X'
           adb shell wm size 540x1170; adb shell wm density 210
-          adb install -r -g keep/a.apk
-          adb shell pm grant com.taarafna.app android.permission.RECORD_AUDIO; adb shell pm grant com.taarafna.app android.permission.BLUETOOTH_CONNECT; adb logcat -G 4M; adb logcat -c
-          adb shell am start -n com.taarafna.app/.MainActivity
-          case $1 in net*) sleep 35; for k in 1 2; do adb shell svc wifi disable; adb shell log -t flutter 'PERF NET --- wifi off'; sleep 25; adb shell svc wifi enable; adb shell log -t flutter 'PERF NET --- wifi on'; sleep 25; done;; esac
-          sleep 40; adb exec-out screencap -p > out/real-$1.png
-          for i in $(seq 1 90); do sleep 6; adb logcat -d -s flutter:I > out/real-$1.txt; grep -q "PERF END" out/real-$1.txt && break; done
-          adb exec-out screencap -p > out/real-$1-end.png; echo ==CRASH >> out/real-$1.txt; adb logcat -d -b crash | head -60 >> out/real-$1.txt; adb logcat -d | grep -iE "ANR in|FATAL|lowmemorykiller|am_kill|Killing|has died|OutOfMemory|signal" | tail -25 >> out/real-$1.txt; true
+          for w in $2; do
+            f=out/real-pair$1-$w.txt
+            adb uninstall com.taarafna.app; adb install -r -g cmp-$w.apk
+            adb shell pm grant com.taarafna.app android.permission.RECORD_AUDIO; adb shell pm grant com.taarafna.app android.permission.BLUETOOTH_CONNECT; adb logcat -G 4M; adb logcat -c
+            sleep 20; adb shell am start -n com.taarafna.app/.MainActivity
+            sleep 40
+            for i in $(seq 1 90); do sleep 6; adb logcat -d -s flutter:I > $f; grep -q "PERF END" $f && break; done
+            echo ==CRASH >> $f; adb logcat -d -b crash | head -60 >> $f; echo "CPUMODEL $(grep -m1 'model name' /proc/cpuinfo)" >> $f
+          done
+          true
           X
       - name: Enable KVM
         run: |
@@ -161,12 +177,12 @@ jobs:
           cores: 4
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -memory 4096
-          script: bash ../run_emu.sh ${{ matrix.v }} || bash run_emu.sh ${{ matrix.v }}
+          script: bash run_emu.sh ${{ matrix.n }} "${{ matrix.order }}"
       - name: Upload (private repo)
         if: always()
         env:
           GH_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
-        run: echo "CPUMODEL $(grep -m1 'model name' /proc/cpuinfo)" >> out/real-${{ matrix.v }}.txt; ls out; gh release upload admin-private out/real-${{ matrix.v }}.txt --repo aslanadb10-spec/taarafna --clobber
+        run: ls out; gh release upload admin-private out/real-pair*.txt --repo aslanadb10-spec/taarafna --clobber
       - name: clean
         if: always()
         run: rm -rf "$GITHUB_WORKSPACE"/* || true
