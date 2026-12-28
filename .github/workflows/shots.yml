@@ -10,7 +10,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: end1, ref: 62b4d990e33cb3b5f364900774b05d0b705a57c8, m: perf_scroll }
+          - { v: x1961, ref: 68a2ae87bfeb13cc5f9cda978969988e2a20a8ed, m: perf_scroll }
+          - { v: x1981, ref: 62b4d990e33cb3b5f364900774b05d0b705a57c8, m: perf_scroll }
+          - { v: x1962, ref: 68a2ae87bfeb13cc5f9cda978969988e2a20a8ed, m: perf_scroll }
+          - { v: x1982, ref: 62b4d990e33cb3b5f364900774b05d0b705a57c8, m: perf_scroll }
+          - { v: x1963, ref: 68a2ae87bfeb13cc5f9cda978969988e2a20a8ed, m: perf_scroll }
+          - { v: x1983, ref: 62b4d990e33cb3b5f364900774b05d0b705a57c8, m: perf_scroll }
+          - { v: x1964, ref: 68a2ae87bfeb13cc5f9cda978969988e2a20a8ed, m: perf_scroll }
+          - { v: x1984, ref: 62b4d990e33cb3b5f364900774b05d0b705a57c8, m: perf_scroll }
     permissions:
       contents: write
     env:
