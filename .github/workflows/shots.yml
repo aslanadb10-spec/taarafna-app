@@ -10,12 +10,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: new, part: evt, ref: 2ec8e8ee8a09f0145bf2777b12d279a9402e54af }
-          - { v: new2, part: evt, ref: 2ec8e8ee8a09f0145bf2777b12d279a9402e54af }
-          - { v: new, part: crowd, ref: 2ec8e8ee8a09f0145bf2777b12d279a9402e54af }
-          - { v: new, part: btn, ref: 2ec8e8ee8a09f0145bf2777b12d279a9402e54af }
-          - { v: new, part: a, ref: 2ec8e8ee8a09f0145bf2777b12d279a9402e54af }
-          - { v: new, part: b, ref: 2ec8e8ee8a09f0145bf2777b12d279a9402e54af }
+          - { v: old, part: pic, ref: 5710a91bcbb6ee73eea86eb3f3380ff414ce97fc }
+          - { v: new, part: pic, ref: 18ebade8eddb6d4a434bbba9fba8e28bd2004cd3 }
+          - { v: new, part: evt, ref: 18ebade8eddb6d4a434bbba9fba8e28bd2004cd3 }
+          - { v: new2, part: evt, ref: 18ebade8eddb6d4a434bbba9fba8e28bd2004cd3 }
+          - { v: new, part: crowd, ref: 18ebade8eddb6d4a434bbba9fba8e28bd2004cd3 }
     permissions:
       contents: write
     env:
@@ -131,9 +130,9 @@ jobs:
           flutter pub get >/dev/null
           mkdir -p test /tmp/pics && cp shots/perf_test.dart test/
           cp ../tool/lab_app/shots/crazy_test.dart test/; if [ "${{ matrix.part }}" = crowd ]; then flutter analyze lib > crz-an.txt 2>&1 || true; mv crz-an.txt crz-${{ matrix.v }}-analyze.txt; fi
-          case "${{ matrix.part }}" in crowd) export T=crowd;; btn) export T=btn;; evt*) export T=evt;; who) export T=crowd WHO=1;; room) export ONLY=room;; a) export ONLY=home,moments,messages,notifs,me,dm,group,people;; b) export ONLY=profile,profile2,store,store_colors,store_custom-title,store_frames,store_verify,store_msgcolor,store_msgfont;; c) export ONLY=store_bubble,store_types,store_themes,store_coins,settings_,settings_profile,settings_privacy,honor,daily,newpost;; esac
+          case "${{ matrix.part }}" in crowd) export T=crowd;; btn) export T=btn;; evt*) export T=evt;; pic) export T=pic;; who) export T=crowd WHO=1;; room) export ONLY=room;; a) export ONLY=home,moments,messages,notifs,me,dm,group,people;; b) export ONLY=profile,profile2,store,store_colors,store_custom-title,store_frames,store_verify,store_msgcolor,store_msgfont;; c) export ONLY=store_bubble,store_types,store_themes,store_coins,settings_,settings_profile,settings_privacy,honor,daily,newpost;; esac
           VER=now timeout 2400 flutter test test/crazy_test.dart > crz-${{ matrix.part }}.txt 2>&1 || true
-          mv crz-${{ matrix.part }}.txt crz-${{ env.TAG }}-${{ matrix.part }}.txt; wc -l crz-*.txt
+          mv crz-${{ matrix.part }}.txt crz-${{ env.TAG }}-${{ matrix.part }}.txt; if [ -d pics ]; then tar czf crz-${{ env.TAG }}-pics.txt pics; fi; wc -l crz-*.txt
       - name: Upload (private repo)
         env:
           GH_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
