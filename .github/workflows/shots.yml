@@ -10,8 +10,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: crowd1, ref: c07ec06e57e482531c3b29b2c79c6c399efd7e00, m: perf_crowd }
-          - { v: crowdp, ref: c07ec06e57e482531c3b29b2c79c6c399efd7e00, m: perf_crowd }
+          - { v: pub1, ref: c736e644cf300f35b70e7506ca602fab2a8d9a63, m: perf_vs }
+          - { v: cur1, ref: 70f406f6588018029d2e805e630fe90c890d4aaa, m: perf_vs }
+          - { v: pub2, ref: c736e644cf300f35b70e7506ca602fab2a8d9a63, m: perf_vs }
+          - { v: cur2, ref: 70f406f6588018029d2e805e630fe90c890d4aaa, m: perf_vs }
+          - { v: pub3, ref: c736e644cf300f35b70e7506ca602fab2a8d9a63, m: perf_vs }
+          - { v: cur3, ref: 70f406f6588018029d2e805e630fe90c890d4aaa, m: perf_vs }
+          - { v: pub4, ref: c736e644cf300f35b70e7506ca602fab2a8d9a63, m: perf_vs }
+          - { v: cur4, ref: 70f406f6588018029d2e805e630fe90c890d4aaa, m: perf_vs }
     permissions:
       contents: write
     env:
@@ -122,7 +128,7 @@ jobs:
       - name: Build
         working-directory: lab_app
         run: |
-          cp ../tool/lab_app/bench/${{ matrix.m }}.dart lib/perf_main.dart; case '${{ matrix.v }}' in crowdp) sed -i 's/const short = false/const short = true/' lib/perf_main.dart;; esac
+          cp ../tool/lab_app/bench/${{ matrix.m }}.dart lib/perf_main.dart
           flutter pub get > /tmp/pg.txt 2>&1
           flutter build apk --release -t lib/perf_main.dart --target-platform android-x64 > /tmp/b.txt 2>&1 || { grep -E "Error|error" /tmp/b.txt | grep -c . ; mkdir -p ../out; cp /tmp/b.txt ../out/real-${{ matrix.v }}.txt; }
           mkdir -p ../keep ../out && cp build/app/outputs/flutter-apk/app-release.apk ../keep/a.apk
@@ -136,7 +142,7 @@ jobs:
           adb shell am start -n com.taarafna.app/.MainActivity
           case $1 in net*) sleep 35; for k in 1 2; do adb shell svc wifi disable; adb shell log -t flutter 'PERF NET --- wifi off'; sleep 25; adb shell svc wifi enable; adb shell log -t flutter 'PERF NET --- wifi on'; sleep 25; done;; esac
           sleep 40; adb exec-out screencap -p > out/real-$1.png
-          for i in $(seq 1 130); do sleep 6; adb logcat -d -s flutter:I > out/real-$1.txt; grep -q "PERF END" out/real-$1.txt && break; done
+          for i in $(seq 1 90); do sleep 6; adb logcat -d -s flutter:I > out/real-$1.txt; grep -q "PERF END" out/real-$1.txt && break; done
           adb exec-out screencap -p > out/real-$1-end.png; echo ==CRASH >> out/real-$1.txt; adb logcat -d -b crash | head -60 >> out/real-$1.txt; adb logcat -d | grep -iE "ANR in|FATAL|lowmemorykiller|am_kill|Killing|has died|OutOfMemory|signal" | tail -25 >> out/real-$1.txt; true
           X
       - name: Enable KVM
