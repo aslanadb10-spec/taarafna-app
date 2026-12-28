@@ -9,11 +9,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: ["evt", "evt2"]
+        include:
+          - { v: old, part: evt, ref: 5710a91bcbb6ee73eea86eb3f3380ff414ce97fc }
+          - { v: new, part: evt, ref: 539e66d3c7875dbcd74f0a01661a1f9017c078b8 }
+          - { v: old2, part: evt, ref: 5710a91bcbb6ee73eea86eb3f3380ff414ce97fc }
+          - { v: new2, part: evt, ref: 539e66d3c7875dbcd74f0a01661a1f9017c078b8 }
+          - { v: old, part: crowd, ref: 5710a91bcbb6ee73eea86eb3f3380ff414ce97fc }
+          - { v: new, part: crowd, ref: 539e66d3c7875dbcd74f0a01661a1f9017c078b8 }
+          - { v: old, part: btn, ref: 5710a91bcbb6ee73eea86eb3f3380ff414ce97fc }
+          - { v: new, part: btn, ref: 539e66d3c7875dbcd74f0a01661a1f9017c078b8 }
     permissions:
       contents: write
     env:
-      TAG: before
+      TAG: ${{ matrix.v }}
       # مفتاح الأعضاء: لازم يضل نفسو، وإلا التحديثات ما بتركب فوق
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -23,10 +31,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: aslanadb10-spec/taarafna
-          ref: 5710a91bcbb6ee73eea86eb3f3380ff414ce97fc
+          ref: ${{ matrix.ref }}
           token: ${{ secrets.PRIVATE_TOKEN }}
           persist-credentials: false
           fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: aslanadb10-spec/taarafna
+          ref: fl-look-2612
+          path: tool
+          sparse-checkout: lab_app/shots
+          token: ${{ secrets.PRIVATE_TOKEN }}
+          persist-credentials: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -116,7 +132,7 @@ jobs:
           flutter pub add agora_rtc_engine >/dev/null 2>&1 || true
           flutter pub get >/dev/null
           mkdir -p test /tmp/pics && cp shots/perf_test.dart test/
-          cp shots/crazy_test.dart test/
+          cp ../tool/lab_app/shots/crazy_test.dart test/; if [ "${{ matrix.part }}" = crowd ]; then flutter analyze lib > crz-an.txt 2>&1 || true; mv crz-an.txt crz-${{ matrix.v }}-analyze.txt; fi
           case "${{ matrix.part }}" in crowd) export T=crowd;; btn) export T=btn;; evt*) export T=evt;; who) export T=crowd WHO=1;; room) export ONLY=room;; a) export ONLY=home,moments,messages,notifs,me,dm,group,people;; b) export ONLY=profile,profile2,store,store_colors,store_custom-title,store_frames,store_verify,store_msgcolor,store_msgfont;; c) export ONLY=store_bubble,store_types,store_themes,store_coins,settings_,settings_profile,settings_privacy,honor,daily,newpost;; esac
           VER=now timeout 2400 flutter test test/crazy_test.dart > crz-${{ matrix.part }}.txt 2>&1 || true
           mv crz-${{ matrix.part }}.txt crz-${{ env.TAG }}-${{ matrix.part }}.txt; wc -l crz-*.txt
