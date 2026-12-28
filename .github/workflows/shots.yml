@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: ["room", "btn"]
+        part: ["a", "room", "btn"]
     permissions:
       contents: write
     env:
