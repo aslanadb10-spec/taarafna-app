@@ -10,14 +10,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: z1981, ref: 62b4d990e33cb3b5f364900774b05d0b705a57c8, m: perf_scroll }
-          - { v: znew1, ref: aecbbacaeae7799d7935e83bb363eb892033308c, m: perf_scroll }
-          - { v: z1982, ref: 62b4d990e33cb3b5f364900774b05d0b705a57c8, m: perf_scroll }
-          - { v: znew2, ref: aecbbacaeae7799d7935e83bb363eb892033308c, m: perf_scroll }
-          - { v: z1983, ref: 62b4d990e33cb3b5f364900774b05d0b705a57c8, m: perf_scroll }
-          - { v: znew3, ref: aecbbacaeae7799d7935e83bb363eb892033308c, m: perf_scroll }
-          - { v: z1984, ref: 62b4d990e33cb3b5f364900774b05d0b705a57c8, m: perf_scroll }
-          - { v: znew4, ref: aecbbacaeae7799d7935e83bb363eb892033308c, m: perf_scroll }
+          - { v: crowd1, ref: 3841ced8562151da409d01de1ccc7cdda3f309a7, m: perf_crowd }
+          - { v: crowd2, ref: 3841ced8562151da409d01de1ccc7cdda3f309a7, m: perf_crowd }
     permissions:
       contents: write
     env:
@@ -142,7 +136,7 @@ jobs:
           adb shell am start -n com.taarafna.app/.MainActivity
           case $1 in net*) sleep 35; for k in 1 2; do adb shell svc wifi disable; adb shell log -t flutter 'PERF NET --- wifi off'; sleep 25; adb shell svc wifi enable; adb shell log -t flutter 'PERF NET --- wifi on'; sleep 25; done;; esac
           sleep 40; adb exec-out screencap -p > out/real-$1.png
-          for i in $(seq 1 90); do sleep 6; adb logcat -d -s flutter:I > out/real-$1.txt; grep -q "PERF END" out/real-$1.txt && break; done
+          for i in $(seq 1 130); do sleep 6; adb logcat -d -s flutter:I > out/real-$1.txt; grep -q "PERF END" out/real-$1.txt && break; done
           adb exec-out screencap -p > out/real-$1-end.png; echo ==CRASH >> out/real-$1.txt; adb logcat -d -b crash | head -60 >> out/real-$1.txt; adb logcat -d | grep -iE "ANR in|FATAL|lowmemorykiller|am_kill|Killing|has died|OutOfMemory|signal" | tail -25 >> out/real-$1.txt; true
           X
       - name: Enable KVM
