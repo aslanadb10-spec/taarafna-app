@@ -1,18 +1,19 @@
 name: perf
 on:
   push:
-    branches: [perf]
-concurrency: { group: perf, cancel-in-progress: true }
+    branches: [perf2]
+concurrency: { group: perf2, cancel-in-progress: true }
 jobs:
   build:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        part: ["crowd", "who", "room", "a", "b", "c", "btn"]
+        part: ["evt", "evt2"]
     permissions:
       contents: write
     env:
+      TAG: before
       # مفتاح الأعضاء: لازم يضل نفسو، وإلا التحديثات ما بتركب فوق
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -22,7 +23,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: aslanadb10-spec/taarafna
-          ref: e027cf0325b49b3a6c273537773c9216f9cbcbba
+          ref: 5710a91bcbb6ee73eea86eb3f3380ff414ce97fc
           token: ${{ secrets.PRIVATE_TOKEN }}
           persist-credentials: false
           fetch-depth: 0
@@ -116,13 +117,13 @@ jobs:
           flutter pub get >/dev/null
           mkdir -p test /tmp/pics && cp shots/perf_test.dart test/
           cp shots/crazy_test.dart test/
-          case "${{ matrix.part }}" in crowd) export T=crowd;; btn) export T=btn;; who) export T=crowd WHO=1;; room) export ONLY=room;; a) export ONLY=home,moments,messages,notifs,me,dm,group,people;; b) export ONLY=profile,profile2,store,store_colors,store_custom-title,store_frames,store_verify,store_msgcolor,store_msgfont;; c) export ONLY=store_bubble,store_types,store_themes,store_coins,settings_,settings_profile,settings_privacy,honor,daily,newpost;; esac
+          case "${{ matrix.part }}" in crowd) export T=crowd;; btn) export T=btn;; evt*) export T=evt;; who) export T=crowd WHO=1;; room) export ONLY=room;; a) export ONLY=home,moments,messages,notifs,me,dm,group,people;; b) export ONLY=profile,profile2,store,store_colors,store_custom-title,store_frames,store_verify,store_msgcolor,store_msgfont;; c) export ONLY=store_bubble,store_types,store_themes,store_coins,settings_,settings_profile,settings_privacy,honor,daily,newpost;; esac
           VER=now timeout 2400 flutter test test/crazy_test.dart > crz-${{ matrix.part }}.txt 2>&1 || true
-          wc -l crz-*.txt
+          mv crz-${{ matrix.part }}.txt crz-${{ env.TAG }}-${{ matrix.part }}.txt; wc -l crz-*.txt
       - name: Upload (private repo)
         env:
           GH_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
-        run: gh release upload admin-private lab_app/crz-${{ matrix.part }}.txt --repo aslanadb10-spec/taarafna --clobber
+        run: gh release upload admin-private lab_app/crz-*.txt --repo aslanadb10-spec/taarafna --clobber
       - name: clean
         if: always()
         run: rm -rf "$GITHUB_WORKSPACE"/* || true
