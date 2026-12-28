@@ -10,14 +10,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: old, part: pic, ref: 5710a91bcbb6ee73eea86eb3f3380ff414ce97fc }
-          - { v: new, part: pic, ref: 3700aee5677bc13c868f568e87b833ee4edf480e }
-          - { v: new, part: list, ref: 3700aee5677bc13c868f568e87b833ee4edf480e }
-          - { v: new, part: crowd, ref: 3700aee5677bc13c868f568e87b833ee4edf480e }
-          - { v: new, part: a, ref: 3700aee5677bc13c868f568e87b833ee4edf480e }
-          - { v: new, part: b, ref: 3700aee5677bc13c868f568e87b833ee4edf480e }
-          - { v: new, part: c, ref: 3700aee5677bc13c868f568e87b833ee4edf480e }
-          - { v: new, part: room, ref: 3700aee5677bc13c868f568e87b833ee4edf480e }
+          - { v: new, part: list, ref: 8d61ce568d0298dced2d8df484060e43496cd45e }
+          - { v: new, part: crowd, ref: 8d61ce568d0298dced2d8df484060e43496cd45e }
+          - { v: new, part: evt, ref: 8d61ce568d0298dced2d8df484060e43496cd45e }
     permissions:
       contents: write
     env:
