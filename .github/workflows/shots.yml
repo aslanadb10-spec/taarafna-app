@@ -10,9 +10,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: new, part: list, ref: 8d61ce568d0298dced2d8df484060e43496cd45e }
-          - { v: new, part: crowd, ref: 8d61ce568d0298dced2d8df484060e43496cd45e }
-          - { v: new, part: evt, ref: 8d61ce568d0298dced2d8df484060e43496cd45e }
+          - { v: new, part: list, ref: 502854c2421b1b62bacb34c2bfa161dd792b78b9 }
+          - { v: new, part: crowd, ref: 502854c2421b1b62bacb34c2bfa161dd792b78b9 }
     permissions:
       contents: write
     env:
