@@ -11,7 +11,7 @@ jobs:
       matrix:
         include:
           - { v: old, ref: 5710a91bcbb6ee73eea86eb3f3380ff414ce97fc, m: perf_vs }
-          - { v: new, ref: ba68f5150b52e8d5af7d54668454a78ccc7f2a6c, m: perf_vs }
+          - { v: new, ref: 4ed4cf015227b05be8bb5e56e5e716d43c7c2c6d, m: perf_vs }
     permissions:
       contents: write
     env:
@@ -138,12 +138,20 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { n: 1, order: "old new" }
-          - { n: 2, order: "new old" }
-          - { n: 3, order: "old new" }
-          - { n: 4, order: "new old" }
-          - { n: 5, order: "old new" }
-          - { n: 6, order: "new old" }
+          - { n: 11, order: "old new" }
+          - { n: 12, order: "new old" }
+          - { n: 13, order: "old new" }
+          - { n: 14, order: "new old" }
+          - { n: 15, order: "old new" }
+          - { n: 16, order: "new old" }
+          - { n: 17, order: "old new" }
+          - { n: 18, order: "new old" }
+          - { n: 19, order: "old new" }
+          - { n: 20, order: "new old" }
+          - { n: 21, order: "old new" }
+          - { n: 22, order: "new old" }
+          - { n: 23, order: "old new" }
+          - { n: 24, order: "new old" }
     steps:
       - name: Script
         env:
