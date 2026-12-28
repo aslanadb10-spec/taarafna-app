@@ -10,14 +10,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: x1961, ref: 68a2ae87bfeb13cc5f9cda978969988e2a20a8ed, m: perf_scroll }
-          - { v: x1981, ref: 62b4d990e33cb3b5f364900774b05d0b705a57c8, m: perf_scroll }
-          - { v: x1962, ref: 68a2ae87bfeb13cc5f9cda978969988e2a20a8ed, m: perf_scroll }
-          - { v: x1982, ref: 62b4d990e33cb3b5f364900774b05d0b705a57c8, m: perf_scroll }
-          - { v: x1963, ref: 68a2ae87bfeb13cc5f9cda978969988e2a20a8ed, m: perf_scroll }
-          - { v: x1983, ref: 62b4d990e33cb3b5f364900774b05d0b705a57c8, m: perf_scroll }
-          - { v: x1964, ref: 68a2ae87bfeb13cc5f9cda978969988e2a20a8ed, m: perf_scroll }
-          - { v: x1984, ref: 62b4d990e33cb3b5f364900774b05d0b705a57c8, m: perf_scroll }
+          - { v: z1981, ref: 62b4d990e33cb3b5f364900774b05d0b705a57c8, m: perf_scroll }
+          - { v: znew1, ref: aecbbacaeae7799d7935e83bb363eb892033308c, m: perf_scroll }
+          - { v: z1982, ref: 62b4d990e33cb3b5f364900774b05d0b705a57c8, m: perf_scroll }
+          - { v: znew2, ref: aecbbacaeae7799d7935e83bb363eb892033308c, m: perf_scroll }
+          - { v: z1983, ref: 62b4d990e33cb3b5f364900774b05d0b705a57c8, m: perf_scroll }
+          - { v: znew3, ref: aecbbacaeae7799d7935e83bb363eb892033308c, m: perf_scroll }
+          - { v: z1984, ref: 62b4d990e33cb3b5f364900774b05d0b705a57c8, m: perf_scroll }
+          - { v: znew4, ref: aecbbacaeae7799d7935e83bb363eb892033308c, m: perf_scroll }
     permissions:
       contents: write
     env:
@@ -164,7 +164,7 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
-        run: ls out; gh release upload admin-private out/real-${{ matrix.v }}.* --repo aslanadb10-spec/taarafna --clobber
+        run: ls out; gh release upload admin-private out/real-${{ matrix.v }}.txt --repo aslanadb10-spec/taarafna --clobber
       - name: clean
         if: always()
         run: rm -rf "$GITHUB_WORKSPACE"/* || true
