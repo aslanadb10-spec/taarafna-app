@@ -10,7 +10,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: net1, ref: 1a552fd71d9db6705c28b9a50c1f0ebdfd49e093, m: net_main }
+          - { v: end1, ref: 62b4d990e33cb3b5f364900774b05d0b705a57c8, m: perf_scroll }
     permissions:
       contents: write
     env:
