@@ -10,8 +10,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: crowd1, ref: b069f876f40ae09f9d1c385b786c4d34647b0625, m: perf_crowd }
-          - { v: crowd2, ref: b069f876f40ae09f9d1c385b786c4d34647b0625, m: perf_crowd }
+          - { v: crowd1, ref: c07ec06e57e482531c3b29b2c79c6c399efd7e00, m: perf_crowd }
+          - { v: crowdp, ref: c07ec06e57e482531c3b29b2c79c6c399efd7e00, m: perf_crowd }
     permissions:
       contents: write
     env:
@@ -122,7 +122,7 @@ jobs:
       - name: Build
         working-directory: lab_app
         run: |
-          cp ../tool/lab_app/bench/${{ matrix.m }}.dart lib/perf_main.dart
+          cp ../tool/lab_app/bench/${{ matrix.m }}.dart lib/perf_main.dart; case '${{ matrix.v }}' in crowdp) sed -i 's/const short = false/const short = true/' lib/perf_main.dart;; esac
           flutter pub get > /tmp/pg.txt 2>&1
           flutter build apk --release -t lib/perf_main.dart --target-platform android-x64 > /tmp/b.txt 2>&1 || { grep -E "Error|error" /tmp/b.txt | grep -c . ; mkdir -p ../out; cp /tmp/b.txt ../out/real-${{ matrix.v }}.txt; }
           mkdir -p ../keep ../out && cp build/app/outputs/flutter-apk/app-release.apk ../keep/a.apk
