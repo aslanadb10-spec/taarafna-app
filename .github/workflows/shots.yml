@@ -10,14 +10,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: old, part: evt, ref: 5710a91bcbb6ee73eea86eb3f3380ff414ce97fc }
-          - { v: new, part: evt, ref: 539e66d3c7875dbcd74f0a01661a1f9017c078b8 }
-          - { v: old2, part: evt, ref: 5710a91bcbb6ee73eea86eb3f3380ff414ce97fc }
-          - { v: new2, part: evt, ref: 539e66d3c7875dbcd74f0a01661a1f9017c078b8 }
-          - { v: old, part: crowd, ref: 5710a91bcbb6ee73eea86eb3f3380ff414ce97fc }
-          - { v: new, part: crowd, ref: 539e66d3c7875dbcd74f0a01661a1f9017c078b8 }
-          - { v: old, part: btn, ref: 5710a91bcbb6ee73eea86eb3f3380ff414ce97fc }
-          - { v: new, part: btn, ref: 539e66d3c7875dbcd74f0a01661a1f9017c078b8 }
+          - { v: new, part: evt, ref: 2ec8e8ee8a09f0145bf2777b12d279a9402e54af }
+          - { v: new2, part: evt, ref: 2ec8e8ee8a09f0145bf2777b12d279a9402e54af }
+          - { v: new, part: crowd, ref: 2ec8e8ee8a09f0145bf2777b12d279a9402e54af }
+          - { v: new, part: btn, ref: 2ec8e8ee8a09f0145bf2777b12d279a9402e54af }
+          - { v: new, part: a, ref: 2ec8e8ee8a09f0145bf2777b12d279a9402e54af }
+          - { v: new, part: b, ref: 2ec8e8ee8a09f0145bf2777b12d279a9402e54af }
     permissions:
       contents: write
     env:
