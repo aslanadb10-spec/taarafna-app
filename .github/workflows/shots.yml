@@ -10,8 +10,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: crowd1, ref: 3841ced8562151da409d01de1ccc7cdda3f309a7, m: perf_crowd }
-          - { v: crowd2, ref: 3841ced8562151da409d01de1ccc7cdda3f309a7, m: perf_crowd }
+          - { v: crowd1, ref: b069f876f40ae09f9d1c385b786c4d34647b0625, m: perf_crowd }
+          - { v: crowd2, ref: b069f876f40ae09f9d1c385b786c4d34647b0625, m: perf_crowd }
     permissions:
       contents: write
     env:
