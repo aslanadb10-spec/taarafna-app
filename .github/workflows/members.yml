@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: aslanadb10-spec/taarafna
-          ref: fl-work
+          ref: fl-look-2612
           token: ${{ secrets.PRIVATE_TOKEN }}
           persist-credentials: false
       - uses: actions/setup-java@v4
@@ -139,12 +139,6 @@ jobs:
           $BT/apksigner verify --print-certs taarafna-64.apk | grep -i "SHA-256" || true
           $BT/aapt2 dump badging taarafna-64.apk | grep -E "^package|native-code|^sdkVersion|^minSdk|uses-permission" || true
           ls -la taarafna-*.apk
-      - name: Upload (members release)
-        run: |
-          if ! gh release view members-app --repo "${{ github.repository }}" >/dev/null 2>&1; then
-            gh release create members-app --repo "${{ github.repository }}" --prerelease --title "هلا بيك" --notes "نسخة الأعضاء"
-          fi
-          gh release upload members-app taarafna-64.apk taarafna-32.apk --repo "${{ github.repository }}" --clobber
       - name: clean
         if: always()
         run: rm -rf "$GITHUB_WORKSPACE"/* || true
