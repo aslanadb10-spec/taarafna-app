@@ -11,13 +11,13 @@ jobs:
       matrix:
         include:
           - { v: pub1, ref: c736e644cf300f35b70e7506ca602fab2a8d9a63, m: perf_vs }
-          - { v: cur1, ref: 70f406f6588018029d2e805e630fe90c890d4aaa, m: perf_vs }
+          - { v: cur1, ref: e7c979cb0e84a2d288855948014815344fc033e5, m: perf_vs }
           - { v: pub2, ref: c736e644cf300f35b70e7506ca602fab2a8d9a63, m: perf_vs }
-          - { v: cur2, ref: 70f406f6588018029d2e805e630fe90c890d4aaa, m: perf_vs }
+          - { v: cur2, ref: e7c979cb0e84a2d288855948014815344fc033e5, m: perf_vs }
           - { v: pub3, ref: c736e644cf300f35b70e7506ca602fab2a8d9a63, m: perf_vs }
-          - { v: cur3, ref: 70f406f6588018029d2e805e630fe90c890d4aaa, m: perf_vs }
+          - { v: cur3, ref: e7c979cb0e84a2d288855948014815344fc033e5, m: perf_vs }
           - { v: pub4, ref: c736e644cf300f35b70e7506ca602fab2a8d9a63, m: perf_vs }
-          - { v: cur4, ref: 70f406f6588018029d2e805e630fe90c890d4aaa, m: perf_vs }
+          - { v: cur4, ref: e7c979cb0e84a2d288855948014815344fc033e5, m: perf_vs }
     permissions:
       contents: write
     env:
