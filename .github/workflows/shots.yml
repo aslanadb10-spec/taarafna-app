@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: ["a", "room", "btn"]
+        part: ["crowd", "who", "room", "a", "b", "c", "btn"]
     permissions:
       contents: write
     env:
@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: aslanadb10-spec/taarafna
-          ref: fl-look-2612
+          ref: e027cf0325b49b3a6c273537773c9216f9cbcbba
           token: ${{ secrets.PRIVATE_TOKEN }}
           persist-credentials: false
           fetch-depth: 0
