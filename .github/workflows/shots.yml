@@ -10,11 +10,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: b1, ref: e027cf0325b49b3a6c273537773c9216f9cbcbba, m: perf_vs }
-          - { v: b2, ref: e027cf0325b49b3a6c273537773c9216f9cbcbba, m: perf_vs }
-          - { v: bcrowd, ref: e027cf0325b49b3a6c273537773c9216f9cbcbba, m: perf_crowd }
-          - { v: bsplit, ref: e027cf0325b49b3a6c273537773c9216f9cbcbba, m: perf_split }
-          - { v: bwin, ref: e027cf0325b49b3a6c273537773c9216f9cbcbba, m: perf_win }
+          - { v: n1, ref: 18ebade8eddb6d4a434bbba9fba8e28bd2004cd3, m: perf_vs }
+          - { v: n2, ref: 18ebade8eddb6d4a434bbba9fba8e28bd2004cd3, m: perf_vs }
+          - { v: n3, ref: 18ebade8eddb6d4a434bbba9fba8e28bd2004cd3, m: perf_vs }
+          - { v: b3, ref: 5710a91bcbb6ee73eea86eb3f3380ff414ce97fc, m: perf_vs }
+          - { v: ncrowd, ref: 18ebade8eddb6d4a434bbba9fba8e28bd2004cd3, m: perf_crowd }
+          - { v: ncrowd2, ref: 18ebade8eddb6d4a434bbba9fba8e28bd2004cd3, m: perf_crowd }
+          - { v: bcrowd2, ref: 5710a91bcbb6ee73eea86eb3f3380ff414ce97fc, m: perf_crowd }
     permissions:
       contents: write
     env:
