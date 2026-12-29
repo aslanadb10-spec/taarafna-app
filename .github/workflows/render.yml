@@ -1,10 +1,10 @@
 name: render
 on: { push: { branches: [render] } }
-concurrency: { group: render, cancel-in-progress: true }
+concurrency: { group: render-wide, cancel-in-progress: true }
 jobs:
   g:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, matrix: { m: [pwingold, pwinice, pwindark, pcrowns, pgems, pcorners, pchains, cgold, cfirethin, cmoon, crosethin, glion, gphoenix, gcar, gcastle, gheart, gdragon, gship, grose] } }
+    strategy: { fail-fast: false, matrix: { m: [wgold, wfire, wice, wrose, wdragon, wroyal] } }
     steps:
       - uses: actions/checkout@v4
       - env: { GT: '${{ github.token }}' }

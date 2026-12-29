@@ -1,97 +1,32 @@
 {
- "pwingold": {
-  "w": 1024,
-  "h": 768,
-  "p": "A single separate decorative ornament piece for assembling game frames, nothing else in the picture: a pair of spread golden wings with pearl white feather tips, empty gap between the two wings. Perfectly symmetrical, front view. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, centered with wide margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
+ "wgold": {
+  "w": 1152,
+  "h": 896,
+  "p": "A wide landscape user info card frame for a chat app, thin border line, the large inside is completely empty pure black. Decorations sit on top of the border edges and corners, the top center has a small half round notch left free for a portrait. Fine gold border, golden wings spreading along the top edge from the center, small violet gems, a jewel at the bottom center. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
  },
- "pwinice": {
-  "w": 1024,
-  "h": 768,
-  "p": "A single separate decorative ornament piece for assembling game frames, nothing else in the picture: a pair of spread wings made of pale blue ice crystal feathers, empty gap between the two wings. Perfectly symmetrical, front view. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, centered with wide margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
+ "wfire": {
+  "w": 1152,
+  "h": 896,
+  "p": "A wide landscape user info card frame for a chat app, thin border line, the large inside is completely empty pure black. Decorations sit on top of the border edges and corners, the top center has a small half round notch left free for a portrait. Black and gold border, flame wings spreading along the top edge from the center, small flames at the lower corners, a ruby at the bottom center. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
  },
- "pwindark": {
-  "w": 1024,
-  "h": 768,
-  "p": "A single separate decorative ornament piece for assembling game frames, nothing else in the picture: a pair of spread black feather wings with glowing violet edges and golden joints, empty gap between the two wings. Perfectly symmetrical, front view. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, centered with wide margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
+ "wice": {
+  "w": 1152,
+  "h": 896,
+  "p": "A wide landscape user info card frame for a chat app, thin border line, the large inside is completely empty pure black. Decorations sit on top of the border edges and corners, the top center has a small half round notch left free for a portrait. White gold border, ice crystal wings spreading along the top edge from the center, frost at the lower corners, a sapphire at the bottom center. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
  },
- "pcrowns": {
-  "w": 768,
-  "h": 768,
-  "p": "A single separate decorative ornament piece for assembling game frames, nothing else in the picture: a set of four different small royal crowns in a two by two grid, gold with ruby, silver with sapphire, rose gold with pink gem, black gold with amethyst, wide spacing. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, centered with wide margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
+ "wrose": {
+  "w": 1152,
+  "h": 896,
+  "p": "A wide landscape user info card frame for a chat app, thin border line, the large inside is completely empty pure black. Decorations sit on top of the border edges and corners, the top center has a small half round notch left free for a portrait. Rose gold border, pink butterfly wings spreading along the top edge from the center, roses at the lower corners, a pink heart gem at the bottom center. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
  },
- "pgems": {
-  "w": 768,
-  "h": 768,
-  "p": "A single separate decorative ornament piece for assembling game frames, nothing else in the picture: a set of six cut gemstones in golden settings in a two by three grid, ruby, sapphire, emerald, amethyst, diamond, pink heart, wide spacing. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, centered with wide margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
+ "wdragon": {
+  "w": 1152,
+  "h": 896,
+  "p": "A wide landscape user info card frame for a chat app, thin border line, the large inside is completely empty pure black. Decorations sit on top of the border edges and corners, the top center has a small half round notch left free for a portrait. Dark silver and violet border, two purple dragons lying along the top edge facing the center, an amethyst at the bottom center. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
  },
- "pcorners": {
-  "w": 768,
-  "h": 768,
-  "p": "A single separate decorative ornament piece for assembling game frames, nothing else in the picture: a set of four golden filigree corner ornaments of palm leaves and scrolls, one in each corner of the picture, wide spacing, thin and delicate. Perfectly symmetrical, front view. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, centered with wide margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
- },
- "pchains": {
-  "w": 768,
-  "h": 768,
-  "p": "A single separate decorative ornament piece for assembling game frames, nothing else in the picture: four hanging golden jewelry chains with drop shaped gems at the ends, side by side, wide spacing. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, centered with wide margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
- },
- "cgold": {
-  "w": 768,
-  "h": 1152,
-  "p": "A very thin elegant vertical rectangular frame, hairline border, the inside is completely empty pure black, ornaments only small and only at the corners and the top center. Fine gold line, small golden palm leaves, one tiny violet gem. Perfectly symmetrical, front view. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, centered with wide margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
- },
- "cfirethin": {
-  "w": 768,
-  "h": 1152,
-  "p": "A very thin elegant vertical rectangular frame, hairline border, the inside is completely empty pure black, ornaments only small and only at the corners and the top center. Fine black and gold line with thin small flames licking the lower corners, a small ruby at the top. Perfectly symmetrical, front view. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, centered with wide margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
- },
- "cmoon": {
-  "w": 768,
-  "h": 1152,
-  "p": "A very thin elegant vertical rectangular frame, hairline border, the inside is completely empty pure black, ornaments only small and only at the corners and the top center. Fine silver and violet line, a small crescent moon and tiny stars at the top, soft purple glow. Perfectly symmetrical, front view. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, centered with wide margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
- },
- "crosethin": {
-  "w": 768,
-  "h": 1152,
-  "p": "A very thin elegant vertical rectangular frame, hairline border, the inside is completely empty pure black, ornaments only small and only at the corners and the top center. Fine rose gold line, small red roses at two opposite corners, a tiny heart gem at the top. Perfectly symmetrical, front view. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, centered with wide margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
- },
- "glion": {
-  "w": 768,
-  "h": 768,
-  "p": "A majestic golden lion with a flowing mane of golden light, wearing a small jeweled crown, standing proudly. A single luxurious virtual gift item, three quarter view, dramatic glow. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, centered with wide margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
- },
- "gphoenix": {
-  "w": 768,
-  "h": 768,
-  "p": "A magnificent phoenix of fire and gold flying upward with long flaming tail feathers. A single luxurious virtual gift item, three quarter view, dramatic glow. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, centered with wide margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
- },
- "gcar": {
-  "w": 768,
-  "h": 768,
-  "p": "A futuristic luxury sports car of black and gold with violet neon lines, original design with no logos, on a glowing platform. A single luxurious virtual gift item, three quarter view, dramatic glow. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, centered with wide margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
- },
- "gcastle": {
-  "w": 768,
-  "h": 768,
-  "p": "A floating crystal castle on a small island with waterfalls and glowing violet windows. A single luxurious virtual gift item, three quarter view, dramatic glow. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, centered with wide margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
- },
- "gheart": {
-  "w": 768,
-  "h": 768,
-  "p": "A large ruby crystal heart held by golden wings with a small crown and floating rose petals. A single luxurious virtual gift item, three quarter view, dramatic glow. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, centered with wide margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
- },
- "gdragon": {
-  "w": 768,
-  "h": 768,
-  "p": "A blue ice dragon curled around a huge glowing sapphire. A single luxurious virtual gift item, three quarter view, dramatic glow. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, centered with wide margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
- },
- "gship": {
-  "w": 768,
-  "h": 768,
-  "p": "A golden flying sailing ship with glowing silk sails among small clouds and stars. A single luxurious virtual gift item, three quarter view, dramatic glow. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, centered with wide margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
- },
- "grose": {
-  "w": 768,
-  "h": 768,
-  "p": "A bouquet of glowing crystal roses, red and pink, wrapped with golden ribbon, sparkles. A single luxurious virtual gift item, three quarter view, dramatic glow. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, centered with wide margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
+ "wroyal": {
+  "w": 1152,
+  "h": 896,
+  "p": "A wide landscape user info card frame for a chat app, thin border line, the large inside is completely empty pure black. Decorations sit on top of the border edges and corners, the top center has a small half round notch left free for a portrait. Black and gold border, golden lion heads at the two upper corners, golden laurel along the top edge, a ruby at the bottom center. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
  }
 }
