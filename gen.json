@@ -166,5 +166,77 @@
   "h": 768,
   "p": "A luxurious legendary circular avatar frame, the round hole in the middle is large, empty and pure black. A thick ring of pearl white and gold, a golden tiara with lilac diamonds at the top, white and pink crystal butterfly wings along both sides, a wide empty lilac enamel plaque with a gold border at the bottom. Premium mobile game UI asset, legendary tier, hand-painted digital illustration, thick polished metal ring with crisp bevels and engraved details, rich saturated colors, strong rim light, glowing highlights, very clean compact silhouette hugging the ring, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark.",
   "seed": 21
+ },
+ "pt_goldf1": {
+  "w": 448,
+  "h": 768,
+  "p": "One single long ornate golden metal feather, perfectly vertical, pointed tip at the top and narrow quill root at the bottom, slightly curved blade, engraved barbs, polished bright yellow gold. Premium mobile game UI asset, hand-painted digital illustration matching a luxury golden avatar frame, crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, single object only, centered with margin, high detail, no text, no watermark.",
+  "seed": 3
+ },
+ "pt_goldf2": {
+  "w": 448,
+  "h": 768,
+  "p": "One single long ornate golden metal feather, perfectly vertical, pointed tip at the top and narrow quill root at the bottom, slightly curved blade, engraved barbs, polished bright yellow gold. Premium mobile game UI asset, hand-painted digital illustration matching a luxury golden avatar frame, crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, single object only, centered with margin, high detail, no text, no watermark.",
+  "seed": 8
+ },
+ "pt_bluef1": {
+  "w": 448,
+  "h": 768,
+  "p": "One single long ornate royal blue enamel feather with a golden spine and thin golden edge, perfectly vertical, pointed tip at the top and narrow golden quill root at the bottom, engraved barbs, bright sapphire blue. Premium mobile game UI asset, hand-painted digital illustration matching a luxury golden avatar frame, crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, single object only, centered with margin, high detail, no text, no watermark.",
+  "seed": 3
+ },
+ "pt_bluef2": {
+  "w": 448,
+  "h": 768,
+  "p": "One single long ornate royal blue enamel feather with a golden spine and thin golden edge, perfectly vertical, pointed tip at the top and narrow golden quill root at the bottom, engraved barbs, bright sapphire blue. Premium mobile game UI asset, hand-painted digital illustration matching a luxury golden avatar frame, crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, single object only, centered with margin, high detail, no text, no watermark.",
+  "seed": 8
+ },
+ "pt_icef1": {
+  "w": 448,
+  "h": 768,
+  "p": "One single long sharp ice crystal blade, perfectly vertical, pointed tip at the top and narrower base at the bottom, bright icy blue and white facets, translucent, glowing edges. Premium mobile game UI asset, hand-painted digital illustration matching a luxury golden avatar frame, crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, single object only, centered with margin, high detail, no text, no watermark.",
+  "seed": 3
+ },
+ "pt_icef2": {
+  "w": 448,
+  "h": 768,
+  "p": "One single long sharp ice crystal blade, perfectly vertical, pointed tip at the top and narrower base at the bottom, bright icy blue and white facets, translucent, glowing edges. Premium mobile game UI asset, hand-painted digital illustration matching a luxury golden avatar frame, crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, single object only, centered with margin, high detail, no text, no watermark.",
+  "seed": 8
+ },
+ "pt_firef1": {
+  "w": 448,
+  "h": 768,
+  "p": "One single long phoenix feather made of living flame, perfectly vertical, pointed flickering tip at the top and narrow root at the bottom, bright yellow core, vivid orange and red edges. Premium mobile game UI asset, hand-painted digital illustration matching a luxury golden avatar frame, crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, single object only, centered with margin, high detail, no text, no watermark.",
+  "seed": 3
+ },
+ "pt_firef2": {
+  "w": 448,
+  "h": 768,
+  "p": "One single long phoenix feather made of living flame, perfectly vertical, pointed flickering tip at the top and narrow root at the bottom, bright yellow core, vivid orange and red edges. Premium mobile game UI asset, hand-painted digital illustration matching a luxury golden avatar frame, crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, single object only, centered with margin, high detail, no text, no watermark.",
+  "seed": 8
+ },
+ "pt_rose1": {
+  "w": 576,
+  "h": 576,
+  "p": "One single fully bloomed pink rose flower seen exactly from the front, round, many layered petals, no leaves, no stem. Premium mobile game UI asset, hand-painted digital illustration matching a luxury golden avatar frame, crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, single object only, centered with margin, high detail, no text, no watermark.",
+  "seed": 3
+ },
+ "pt_rose2": {
+  "w": 576,
+  "h": 576,
+  "p": "One single fully bloomed pink rose flower seen exactly from the front, round, many layered petals, no leaves, no stem. Premium mobile game UI asset, hand-painted digital illustration matching a luxury golden avatar frame, crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, single object only, centered with margin, high detail, no text, no watermark.",
+  "seed": 8
+ },
+ "pt_bfly1": {
+  "w": 640,
+  "h": 576,
+  "p": "One single butterfly seen exactly from above with wings fully open, perfectly symmetrical, lilac and pink crystal wings with thin rose gold edges, slim golden body in the middle. Premium mobile game UI asset, hand-painted digital illustration matching a luxury golden avatar frame, crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, single object only, centered with margin, high detail, no text, no watermark.",
+  "seed": 3
+ },
+ "pt_bfly2": {
+  "w": 640,
+  "h": 576,
+  "p": "One single butterfly seen exactly from above with wings fully open, perfectly symmetrical, lilac and pink crystal wings with thin rose gold edges, slim golden body in the middle. Premium mobile game UI asset, hand-painted digital illustration matching a luxury golden avatar frame, crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, single object only, centered with margin, high detail, no text, no watermark.",
+  "seed": 8
  }
 }
