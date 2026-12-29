@@ -1,14 +1,65 @@
 {
- "lioness2": {
-  "w": 768,
-  "h": 768,
-  "p": "A sleek female mountain lion, cougar with smooth short golden fur on the head and neck, slim smooth neck, round ears, standing proudly on four legs, three quarter view with the head turned to the right, mouth closed, calm fierce eyes, full body from head to paws, wearing a thin golden collar with a pink gem. Luxury mobile game gift art, ultra detailed 3D render, dramatic rim light, centered, whole subject visible with wide margin, isolated on pure black background, no text, no logo.",
-  "seed": 11
+ "roar_lioness17": {
+  "w": 512,
+  "h": 512,
+  "p": "A majestic lioness with short smooth tawny golden fur roaring powerfully, mouth wide open, showing sharp white fangs, red tongue and dark throat, wrinkled nose, fierce eyes, thin golden collar, black background.",
+  "src": "g-lioness3.tgz",
+  "init": "lioness3_0.png",
+  "crop": [
+   256,
+   0,
+   768,
+   512
+  ],
+  "mask": [
+   455,
+   85,
+   640,
+   350
+  ],
+  "s": 0.92,
+  "seed": 17
  },
- "lioness3": {
-  "w": 768,
-  "h": 768,
-  "p": "A female lion, sleek hunting lioness with completely smooth short tawny fur on head, cheeks and neck, bare slim neck, no long hair anywhere, round ears, standing proudly on four legs, three quarter view with the head turned to the right, mouth closed, calm fierce eyes, full body from head to paws, wearing a thin golden collar with a pink gem. Luxury mobile game gift art, ultra detailed 3D render, dramatic rim light, centered, whole subject visible with wide margin, isolated on pure black background, no text, no logo.",
-  "seed": 31
+ "roar_lioness29": {
+  "w": 512,
+  "h": 512,
+  "p": "A majestic lioness with short smooth tawny golden fur roaring powerfully, mouth wide open, showing sharp white fangs, red tongue and dark throat, wrinkled nose, fierce eyes, thin golden collar, black background.",
+  "src": "g-lioness3.tgz",
+  "init": "lioness3_0.png",
+  "crop": [
+   256,
+   0,
+   768,
+   512
+  ],
+  "mask": [
+   455,
+   85,
+   640,
+   350
+  ],
+  "s": 0.92,
+  "seed": 29
+ },
+ "roar_lioness5": {
+  "w": 512,
+  "h": 512,
+  "p": "A majestic lioness with short smooth tawny golden fur roaring powerfully, mouth wide open, showing sharp white fangs, red tongue and dark throat, wrinkled nose, fierce eyes, thin golden collar, black background.",
+  "src": "g-lioness3.tgz",
+  "init": "lioness3_0.png",
+  "crop": [
+   256,
+   0,
+   768,
+   512
+  ],
+  "mask": [
+   455,
+   85,
+   640,
+   350
+  ],
+  "s": 0.92,
+  "seed": 5
  }
 }

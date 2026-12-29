@@ -1,10 +1,10 @@
 name: render
 on: { push: { branches: [render] } }
-concurrency: { group: render-lioness, cancel-in-progress: true }
+concurrency: { group: render-lion2, cancel-in-progress: true }
 jobs:
   g:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, matrix: { m: [lioness2, lioness3] } }
+    strategy: { fail-fast: false, matrix: { m: [roar_lioness17, roar_lioness29, roar_lioness5] } }
     steps:
       - uses: actions/checkout@v4
       - env: { GT: '${{ github.token }}', GH_TOKEN: '${{ secrets.PRIVATE_TOKEN }}' }
