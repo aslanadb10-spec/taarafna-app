@@ -1,0 +1,37 @@
+{
+ "ring": {
+  "w": 768,
+  "h": 768,
+  "p": "An ornate circular avatar frame, empty round hole in the middle showing pure black. Sweeping layered golden feathers with pearl white tips rising along both sides, a deep violet enamel band around the ring, a small elegant crown at the top with one cut amethyst, golden palm leaves meeting at the bottom around a small violet gem. Premium mobile game UI asset, hand-painted digital illustration, polished metallic gold with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered, isolated on a plain solid pure black background, high detail, no text, no letters, no watermark."
+ },
+ "fire": {
+  "w": 768,
+  "h": 768,
+  "p": "An ornate circular avatar frame, empty round hole in the middle showing pure black. Made of blazing orange and golden flame wings on both sides, dark red metal ring with golden edges, a falcon head crest at the top, a glowing ruby at the bottom, small sparks. Premium mobile game UI asset, hand-painted digital illustration, polished metallic gold with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered, isolated on a plain solid pure black background, high detail, no text, no letters, no watermark."
+ },
+ "lv": {
+  "w": 768,
+  "h": 768,
+  "p": "A luxurious level badge emblem: a violet faceted crystal shield with an empty smooth center, thick golden border, three layered golden wings on each side, a small royal crown on top, a crescent moon ornament at the bottom. Premium mobile game UI asset, hand-painted digital illustration, polished metallic gold with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered, isolated on a plain solid pure black background, high detail, no text, no letters, no watermark."
+ },
+ "lvset": {
+  "w": 1024,
+  "h": 768,
+  "p": "A set of six game rank badges arranged in a grid of two rows and three columns, each badge is an empty round medallion with wings, progressing from simple bronze, silver, blue steel, to gold, ruby and gold, and diamond violet with crown. Wings grow larger with each rank. Premium mobile game UI asset, hand-painted digital illustration, polished metallic gold with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered, isolated on a plain solid pure black background, high detail, no text, no letters, no watermark."
+ },
+ "entry": {
+  "w": 1280,
+  "h": 448,
+  "p": "A long horizontal entrance banner bar for a game chat room, empty smooth middle area. Royal violet to magenta gradient panel with tiny stars, thick ornate golden border, a round empty portrait ring with golden wings and a crown at the right end, a golden crescent moon and star ornament at the left end. Premium mobile game UI asset, hand-painted digital illustration, polished metallic gold with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered, isolated on a plain solid pure black background, high detail, no text, no letters, no watermark."
+ },
+ "card": {
+  "w": 768,
+  "h": 1152,
+  "p": "An ornate vertical rectangular profile card frame, empty inside showing pure black. Thin elegant golden border, corners decorated with golden palm leaves and violet cut gems, a crown with spread golden wings at the top center, a violet jewel with golden scrollwork at the bottom center. Premium mobile game UI asset, hand-painted digital illustration, polished metallic gold with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered, isolated on a plain solid pure black background, high detail, no text, no letters, no watermark."
+ },
+ "chest": {
+  "w": 768,
+  "h": 768,
+  "p": "A magical open treasure chest of violet enamel and gold trim, filled with glowing colorful cut gems and gold coins, blue light shining from inside. Premium mobile game UI asset, hand-painted digital illustration, polished metallic gold with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered, isolated on a plain solid pure black background, high detail, no text, no letters, no watermark."
+ }
+}
