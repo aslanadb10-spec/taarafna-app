@@ -352,5 +352,59 @@
   "h": 576,
   "p": "One jewelry brooch: a roaring golden lion head with a big ruby in its forehead surrounded by ornate golden filigree mane, symmetrical. Premium jewelry render for a luxury mobile game, extremely detailed, polished precious metal and brilliant cut gemstones, crisp reflections, strong rim light, vivid colors, very clean silhouette, isolated on a plain solid pure black background, single object only, centered with margin, front view, no text, no watermark, no picture frame.",
   "seed": 5
+ },
+ "vp_gold1": {
+  "w": 832,
+  "h": 832,
+  "p": "A circular avatar frame with a large empty pure black round hole in the middle. Massive gold ring with ruby diamonds inset, a tall red and gold royal crown at the top, two roaring golden lion heads at the upper left and upper right looking outward, crimson cloth banners with gold trim hanging at the lower left and lower right, a wide empty crimson nameplate with thick golden border at the bottom with lion claws gripping it, golden acanthus armor plates layered around the ring. Epic fantasy mobile game VIP rank avatar frame, hand-painted AAA game UI art, dense layered ornaments, thick beveled polished gold with sharp golden edges, dramatic rim light, glowing energy, vivid saturated colors, extremely detailed, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, no text, no letters, no numbers, no watermark.",
+  "seed": 7
+ },
+ "vp_gold2": {
+  "w": 832,
+  "h": 832,
+  "p": "A circular avatar frame with a large empty pure black round hole in the middle. Massive gold ring with ruby diamonds inset, a tall red and gold royal crown at the top, two roaring golden lion heads at the upper left and upper right looking outward, crimson cloth banners with gold trim hanging at the lower left and lower right, a wide empty crimson nameplate with thick golden border at the bottom with lion claws gripping it, golden acanthus armor plates layered around the ring. Epic fantasy mobile game VIP rank avatar frame, hand-painted AAA game UI art, dense layered ornaments, thick beveled polished gold with sharp golden edges, dramatic rim light, glowing energy, vivid saturated colors, extremely detailed, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, no text, no letters, no numbers, no watermark.",
+  "seed": 19
+ },
+ "vp_diam1": {
+  "w": 832,
+  "h": 832,
+  "p": "A circular avatar frame with a large empty pure black round hole in the middle. Massive silver and gold ring with diamonds inset, a tall sapphire blue and silver royal crown at the top, two white crystal tiger heads with glowing blue eyes at the upper left and upper right looking outward, royal blue cloth banners with silver trim hanging at the lower left and lower right, a wide empty sapphire blue nameplate with thick golden border at the bottom, big blue crystals layered around the ring. Epic fantasy mobile game VIP rank avatar frame, hand-painted AAA game UI art, dense layered ornaments, thick beveled polished gold with sharp golden edges, dramatic rim light, glowing energy, vivid saturated colors, extremely detailed, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, no text, no letters, no numbers, no watermark.",
+  "seed": 7
+ },
+ "vp_diam2": {
+  "w": 832,
+  "h": 832,
+  "p": "A circular avatar frame with a large empty pure black round hole in the middle. Massive silver and gold ring with diamonds inset, a tall sapphire blue and silver royal crown at the top, two white crystal tiger heads with glowing blue eyes at the upper left and upper right looking outward, royal blue cloth banners with silver trim hanging at the lower left and lower right, a wide empty sapphire blue nameplate with thick golden border at the bottom, big blue crystals layered around the ring. Epic fantasy mobile game VIP rank avatar frame, hand-painted AAA game UI art, dense layered ornaments, thick beveled polished gold with sharp golden edges, dramatic rim light, glowing energy, vivid saturated colors, extremely detailed, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, no text, no letters, no numbers, no watermark.",
+  "seed": 19
+ },
+ "vp_royal1": {
+  "w": 832,
+  "h": 832,
+  "p": "A circular avatar frame with a large empty pure black round hole in the middle. Massive rose gold ring with pink diamonds inset, a tall magenta and gold queen crown at the top, two elegant white unicorn heads with pink manes at the upper left and upper right looking outward, blooming pink roses with golden leaves, magenta cloth banners with gold trim at the lower left and lower right, a wide empty magenta nameplate with thick golden border at the bottom. Epic fantasy mobile game VIP rank avatar frame, hand-painted AAA game UI art, dense layered ornaments, thick beveled polished gold with sharp golden edges, dramatic rim light, glowing energy, vivid saturated colors, extremely detailed, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, no text, no letters, no numbers, no watermark.",
+  "seed": 7
+ },
+ "vp_royal2": {
+  "w": 832,
+  "h": 832,
+  "p": "A circular avatar frame with a large empty pure black round hole in the middle. Massive rose gold ring with pink diamonds inset, a tall magenta and gold queen crown at the top, two elegant white unicorn heads with pink manes at the upper left and upper right looking outward, blooming pink roses with golden leaves, magenta cloth banners with gold trim at the lower left and lower right, a wide empty magenta nameplate with thick golden border at the bottom. Epic fantasy mobile game VIP rank avatar frame, hand-painted AAA game UI art, dense layered ornaments, thick beveled polished gold with sharp golden edges, dramatic rim light, glowing energy, vivid saturated colors, extremely detailed, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, no text, no letters, no numbers, no watermark.",
+  "seed": 19
+ },
+ "vb_gold": {
+  "w": 384,
+  "h": 768,
+  "p": "One single wing blade feather made of thick polished gold armor plate with a sharp pointed tip, long curved saber shape, vertical, tip at the top, root at the bottom, a thin crimson enamel stripe along the spine. Hand-painted AAA fantasy game UI art, thick beveled shape with sharp polished edges, dramatic rim light, vivid colors, extremely detailed, isolated on a plain solid pure black background, single object only, centered with margin, no text.",
+  "seed": 7
+ },
+ "vb_diam": {
+  "w": 384,
+  "h": 768,
+  "p": "One single wing blade feather made of glowing sapphire blue crystal framed by a sharp polished gold edge, long curved saber shape, vertical, tip at the top, root at the bottom. Hand-painted AAA fantasy game UI art, thick beveled shape with sharp polished edges, dramatic rim light, vivid colors, extremely detailed, isolated on a plain solid pure black background, single object only, centered with margin, no text.",
+  "seed": 7
+ },
+ "vb_royal": {
+  "w": 384,
+  "h": 768,
+  "p": "One single wing blade feather made of glowing magenta pink crystal framed by a sharp polished gold edge, long curved saber shape, vertical, tip at the top, root at the bottom. Hand-painted AAA fantasy game UI art, thick beveled shape with sharp polished edges, dramatic rim light, vivid colors, extremely detailed, isolated on a plain solid pure black background, single object only, centered with margin, no text.",
+  "seed": 7
  }
 }
