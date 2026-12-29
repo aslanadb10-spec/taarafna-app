@@ -4,7 +4,7 @@ concurrency: { group: render, cancel-in-progress: true }
 jobs:
   r:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, matrix: { m: [lv1, lv2, lv3, lv4, entry, card] } }
+    strategy: { fail-fast: false, matrix: { m: [lv1, lv2, lv3, lv4, entry, card, ring] } }
     steps:
       - uses: actions/checkout@v4
         with: { repository: aslanadb10-spec/taarafna, ref: fl-look-2612, token: '${{ secrets.PRIVATE_TOKEN }}', persist-credentials: false, sparse-checkout: lab_app/tools/render }
@@ -14,7 +14,7 @@ jobs:
         run: |
           sudo apt-get update >/dev/null; sudo apt-get install -y libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 >/dev/null
           pip install -q bpy==4.5.3 numpy || pip install -q bpy numpy
-          mkdir -p out; timeout 3000 python3 lab_app/tools/render/rank_kit.py ${{ matrix.m }} out ${{ matrix.m == 'entry' && 1400 || 900 }} > log.txt 2>&1 || true
+          mkdir -p out; timeout 3000 python3 lab_app/tools/render/rank_kit.py ${{ matrix.m }} out ${{ matrix.m == 'entry' && 1800 || 1300 }} > log.txt 2>&1 || true
           tail -5 log.txt; cp log.txt out/; tar czf k-${{ matrix.m }}.tgz -C out .
       - env: { GH_TOKEN: '${{ secrets.PRIVATE_TOKEN }}' }
         run: gh release upload admin-private k-${{ matrix.m }}.tgz --repo aslanadb10-spec/taarafna --clobber
