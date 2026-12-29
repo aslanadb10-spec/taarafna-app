@@ -514,5 +514,173 @@
   "h": 896,
   "p": "A playful game host with long red hair in a ponytail with a golden hair ornament, wearing a white and crimson Chinese style embroidered jacket with a mandarin collar and golden tassels. Adult woman in her mid twenties, original character, beautiful detailed face, big expressive eyes, elegant tasteful outfit with long sleeves and high collar, half body portrait from the waist up, facing the camera, warm friendly smile with closed lips, one hand raised in a welcoming wave, premium 3D stylized mobile game character render, high detail skin and hair, soft studio lighting, sharp focus, centered, isolated on a plain solid flat bright green chroma key background, no text, no watermark, no logo.",
   "seed": 12
+ },
+ "roar_h2a": {
+  "w": 768,
+  "h": 768,
+  "p": "Close-up portrait of a beautiful young woman with long straight black hair with purple highlights and bangs, wireless earbud and headset microphone, premium 3D stylized mobile game character render, soft studio lighting, bright green background. She is speaking, her mouth is open wide in the middle of saying AH, upper teeth visible, dark inside of the mouth, pink lips.",
+  "seed": 5,
+  "src": "girls-src.tgz",
+  "init": "h2f.png",
+  "crop": [
+   0,
+   0,
+   768,
+   768
+  ],
+  "mask": [
+   262,
+   588,
+   474,
+   738
+  ],
+  "s": 0.82
+ },
+ "roar_h2e": {
+  "w": 768,
+  "h": 768,
+  "p": "Close-up portrait of a beautiful young woman with long straight black hair with purple highlights and bangs, wireless earbud and headset microphone, premium 3D stylized mobile game character render, soft studio lighting, bright green background. She is speaking, her mouth is slightly open in the middle of saying EH, a small gap between the pink lips with upper teeth visible.",
+  "seed": 5,
+  "src": "girls-src.tgz",
+  "init": "h2f.png",
+  "crop": [
+   0,
+   0,
+   768,
+   768
+  ],
+  "mask": [
+   262,
+   588,
+   474,
+   738
+  ],
+  "s": 0.82
+ },
+ "roar_h2o": {
+  "w": 768,
+  "h": 768,
+  "p": "Close-up portrait of a beautiful young woman with long straight black hair with purple highlights and bangs, wireless earbud and headset microphone, premium 3D stylized mobile game character render, soft studio lighting, bright green background. She is speaking, her lips are rounded into a small O shape in the middle of saying OH, pink lips.",
+  "seed": 5,
+  "src": "girls-src.tgz",
+  "init": "h2f.png",
+  "crop": [
+   0,
+   0,
+   768,
+   768
+  ],
+  "mask": [
+   262,
+   588,
+   474,
+   738
+  ],
+  "s": 0.82
+ },
+ "roar_h2b": {
+  "w": 768,
+  "h": 768,
+  "p": "Close-up portrait of a beautiful young woman with long straight black hair with purple highlights and bangs, wireless earbud and headset microphone, premium 3D stylized mobile game character render, soft studio lighting, bright green background. Both of her eyes are fully closed, relaxed closed eyelids with long dark eyelashes resting down, peaceful happy expression.",
+  "seed": 5,
+  "src": "girls-src.tgz",
+  "init": "h2f.png",
+  "crop": [
+   0,
+   0,
+   768,
+   768
+  ],
+  "mask": [
+   190,
+   366,
+   598,
+   514
+  ],
+  "s": 0.82
+ },
+ "roar_g3a": {
+  "w": 768,
+  "h": 768,
+  "p": "Close-up portrait of a beautiful young woman with red hair in a ponytail, white and crimson Chinese collar, premium 3D stylized mobile game character render, soft studio lighting, bright green background. She is speaking, her mouth is open wide in the middle of saying AH, upper teeth visible, dark inside of the mouth, pink lips.",
+  "seed": 5,
+  "src": "girls-src.tgz",
+  "init": "g3f.png",
+  "crop": [
+   0,
+   0,
+   768,
+   768
+  ],
+  "mask": [
+   296,
+   470,
+   520,
+   612
+  ],
+  "s": 0.82
+ },
+ "roar_g3e": {
+  "w": 768,
+  "h": 768,
+  "p": "Close-up portrait of a beautiful young woman with red hair in a ponytail, white and crimson Chinese collar, premium 3D stylized mobile game character render, soft studio lighting, bright green background. She is speaking, her mouth is slightly open in the middle of saying EH, a small gap between the pink lips with upper teeth visible.",
+  "seed": 5,
+  "src": "girls-src.tgz",
+  "init": "g3f.png",
+  "crop": [
+   0,
+   0,
+   768,
+   768
+  ],
+  "mask": [
+   296,
+   470,
+   520,
+   612
+  ],
+  "s": 0.82
+ },
+ "roar_g3o": {
+  "w": 768,
+  "h": 768,
+  "p": "Close-up portrait of a beautiful young woman with red hair in a ponytail, white and crimson Chinese collar, premium 3D stylized mobile game character render, soft studio lighting, bright green background. She is speaking, her lips are rounded into a small O shape in the middle of saying OH, pink lips.",
+  "seed": 5,
+  "src": "girls-src.tgz",
+  "init": "g3f.png",
+  "crop": [
+   0,
+   0,
+   768,
+   768
+  ],
+  "mask": [
+   296,
+   470,
+   520,
+   612
+  ],
+  "s": 0.82
+ },
+ "roar_g3b": {
+  "w": 768,
+  "h": 768,
+  "p": "Close-up portrait of a beautiful young woman with red hair in a ponytail, white and crimson Chinese collar, premium 3D stylized mobile game character render, soft studio lighting, bright green background. Both of her eyes are fully closed, relaxed closed eyelids with long dark eyelashes resting down, peaceful happy expression.",
+  "seed": 5,
+  "src": "girls-src.tgz",
+  "init": "g3f.png",
+  "crop": [
+   0,
+   0,
+   768,
+   768
+  ],
+  "mask": [
+   200,
+   232,
+   640,
+   366
+  ],
+  "s": 0.82
  }
 }
