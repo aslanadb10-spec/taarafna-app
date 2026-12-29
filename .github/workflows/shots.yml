@@ -10,8 +10,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          #- { v: new, part: list, ref: 92259c757a575945a99fc903d41c90c2bd2be791 }
-          - { v: new, part: crowd, ref: 92259c757a575945a99fc903d41c90c2bd2be791 }
+          - { v: new, part: list, ref: 889e96a4d02f06c72a5b1472ca1ee966270d742e }
+          - { v: new, part: crowd, ref: 889e96a4d02f06c72a5b1472ca1ee966270d742e }
     permissions:
       contents: write
     env:
@@ -128,7 +128,7 @@ jobs:
           mkdir -p test /tmp/pics && cp shots/perf_test.dart test/
           cp ../tool/lab_app/shots/crazy_test.dart test/; if [ "${{ matrix.part }}" = crowd ]; then flutter analyze lib > crz-an.txt 2>&1 || true; mv crz-an.txt crz-${{ matrix.v }}-analyze.txt; fi
           case "${{ matrix.part }}" in crowd) export T=crowd;; btn) export T=btn;; evt*) export T=evt;; pic) export T=pic;; list) export T=list;; who) export T=crowd WHO=1;; room) export ONLY=room;; a) export ONLY=home,moments,messages,notifs,me,dm,group,people;; b) export ONLY=profile,profile2,store,store_colors,store_custom-title,store_frames,store_verify,store_msgcolor,store_msgfont;; c) export ONLY=store_bubble,store_types,store_themes,store_coins,settings_,settings_profile,settings_privacy,honor,daily,newpost;; esac
-          if [ "${{ matrix.part }}" = crowd ]; then for d in flutter_webrtc-1.8.0 just_audio-0.9.46 record-6 web_socket_channel-3 cached_network_image-3 flutter_cache_manager-3 livekit_client-2.16 audio_session-0 video_player-2 device_info_plus wakelock_plus- firebase_messaging-1 google_sign_in-7 shared_preferences_android path_provider_android permission_handler-1 image_picker_android just_audio_platform rxdart webview_flutter_android; do for x in ~/.pub-cache/hosted/pub.dev/$d*; do grep -rnE '[])A-Za-z0-9_]!([^=]|$)' $x/lib --include=*.dart | sed "s#$HOME/.pub-cache/hosted/pub.dev/##" ; done; done > crz-bang.txt; cat ~/.pub-cache/hosted/pub.dev/just_audio-0.9.46/lib/just_audio.dart ~/.pub-cache/hosted/pub.dev/flutter_webrtc-1.8.0/lib/src/native/rtc_peerconnection_impl.dart ~/.pub-cache/hosted/pub.dev/flutter_webrtc-1.8.0/lib/src/native/event_channel.dart > crz-pc.txt || true; fi
+          true
           VER=now timeout 2400 flutter test test/crazy_test.dart > crz-${{ matrix.part }}.txt 2>&1 || true
           mv crz-${{ matrix.part }}.txt crz-${{ env.TAG }}-${{ matrix.part }}.txt; if [ -d pics ]; then tar czf crz-${{ env.TAG }}-pics.txt pics; fi; wc -l crz-*.txt
       - name: Upload (private repo)
