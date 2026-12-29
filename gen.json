@@ -690,5 +690,35 @@
   ],
   "s": 0.82,
   "up": 3
+ },
+ "cn_panel": {
+  "w": 896,
+  "h": 768,
+  "p": "An empty Chinese imperial style game window panel, wide rounded rectangle, dark red silk center area completely empty and smooth, thick ornate golden border with two golden dragons at the top holding a red pearl, golden cloud corners, two small red lanterns with golden tassels hanging at the upper left and upper right. Premium luxury mobile game UI asset, hand-painted, polished gold with crisp bevels, deep imperial red lacquer, strong rim light, glowing highlights, extremely detailed, perfectly symmetrical, front view, centered, isolated on a plain solid pure black background, no text, no letters, no numbers, no characters, no writing, no watermark.",
+  "seed": 9
+ },
+ "cn_panel2": {
+  "w": 896,
+  "h": 768,
+  "p": "An empty Chinese imperial style game window panel, wide rounded rectangle, dark red lacquer center area completely empty and smooth with a faint cloud pattern, elegant golden border with a pagoda roof ornament at the top, golden phoenix wings at the upper corners, golden coins and ingots piled at the bottom corners. Premium luxury mobile game UI asset, hand-painted, polished gold with crisp bevels, deep imperial red lacquer, strong rim light, glowing highlights, extremely detailed, perfectly symmetrical, front view, centered, isolated on a plain solid pure black background, no text, no letters, no numbers, no characters, no writing, no watermark.",
+  "seed": 9
+ },
+ "cn_btn": {
+  "w": 768,
+  "h": 320,
+  "p": "One wide empty golden game button, horizontal pill shape, bright polished gold face completely empty and smooth, ornate red and gold Chinese border with small cloud ornaments on both ends. Premium luxury mobile game UI asset, hand-painted, polished gold with crisp bevels, deep imperial red lacquer, strong rim light, glowing highlights, extremely detailed, perfectly symmetrical, front view, centered, isolated on a plain solid pure black background, no text, no letters, no numbers, no characters, no writing, no watermark.",
+  "seed": 9
+ },
+ "cn_back": {
+  "w": 448,
+  "h": 640,
+  "p": "The back side of one luxury playing card, vertical rounded rectangle, imperial red with a golden dragon circle medallion in the middle and golden Chinese cloud pattern, thick golden border. Premium luxury mobile game UI asset, hand-painted, polished gold with crisp bevels, deep imperial red lacquer, strong rim light, glowing highlights, extremely detailed, perfectly symmetrical, front view, centered, isolated on a plain solid pure black background, no text, no letters, no numbers, no characters, no writing, no watermark.",
+  "seed": 9
+ },
+ "cn_table": {
+  "w": 896,
+  "h": 512,
+  "p": "A wide luxury Chinese casino banner panel, horizontal rounded rectangle, dark red silk center completely empty and smooth, golden dragon border, golden cloud corners. Premium luxury mobile game UI asset, hand-painted, polished gold with crisp bevels, deep imperial red lacquer, strong rim light, glowing highlights, extremely detailed, perfectly symmetrical, front view, centered, isolated on a plain solid pure black background, no text, no letters, no numbers, no characters, no writing, no watermark.",
+  "seed": 9
  }
 }

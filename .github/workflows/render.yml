@@ -1,10 +1,10 @@
 name: render
 on: { push: { branches: [render] } }
-concurrency: { group: render-girls2, cancel-in-progress: true }
+concurrency: { group: render-cn1, cancel-in-progress: true }
 jobs:
   g:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, matrix: { m: [roar_h2a, roar_h2e, roar_h2o, roar_h2b, roar_g3a, roar_g3e, roar_g3o, roar_g3b] } }
+    strategy: { fail-fast: false, matrix: { m: [cn_panel, cn_panel2, cn_btn, cn_back, cn_table] } }
     steps:
       - uses: actions/checkout@v4
       - env: { GT: '${{ github.token }}', GH_TOKEN: '${{ secrets.PRIVATE_TOKEN }}' }
