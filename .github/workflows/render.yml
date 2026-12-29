@@ -1,10 +1,10 @@
 name: render
 on: { push: { branches: [render] } }
-concurrency: { group: render-kit, cancel-in-progress: true }
+concurrency: { group: render-gifts2, cancel-in-progress: true }
 jobs:
   g:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, matrix: { m: [roar0, roar1, roar2, roar3, carfree, carfreeb, ringgold, ringsilver, ringrose, ringdark, ptops, psides, pbottoms, pleaves, pbeasts, pflowers, psquare] } }
+    strategy: { fail-fast: false, matrix: { m: [nheart, nbear, nbday, ncupcake, nwedding, nproposal, nram, nstraw, nice, nfruit, neagle, nbike] } }
     steps:
       - uses: actions/checkout@v4
       - env: { GT: '${{ github.token }}', GH_TOKEN: '${{ secrets.PRIVATE_TOKEN }}' }

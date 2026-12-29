@@ -1,164 +1,74 @@
 {
- "roar0": {
-  "w": 512,
-  "h": 512,
-  "p": "A majestic golden lion with a flowing golden mane roaring powerfully, mouth wide open, showing sharp white fangs, red tongue and dark throat, fierce eyes, wearing a small jeweled crown, polished gold, black background.",
-  "src": "g-glion.tgz",
-  "init": "glion_0.png",
-  "crop": [
-   150,
-   0,
-   662,
-   512
-  ],
-  "mask": [
-   330,
-   140,
-   500,
-   372
-  ],
-  "s": 0.75,
-  "seed": 5
- },
- "roar1": {
-  "w": 512,
-  "h": 512,
-  "p": "A majestic golden lion with a flowing golden mane roaring powerfully, mouth wide open, showing sharp white fangs, red tongue and dark throat, fierce eyes, wearing a small jeweled crown, polished gold, black background.",
-  "src": "g-glion.tgz",
-  "init": "glion_0.png",
-  "crop": [
-   150,
-   0,
-   662,
-   512
-  ],
-  "mask": [
-   330,
-   140,
-   500,
-   372
-  ],
-  "s": 0.85,
-  "seed": 5
- },
- "roar2": {
-  "w": 512,
-  "h": 512,
-  "p": "A majestic golden lion with a flowing golden mane roaring powerfully, mouth wide open, showing sharp white fangs, red tongue and dark throat, fierce eyes, wearing a small jeweled crown, polished gold, black background.",
-  "src": "g-glion.tgz",
-  "init": "glion_0.png",
-  "crop": [
-   150,
-   0,
-   662,
-   512
-  ],
-  "mask": [
-   330,
-   140,
-   500,
-   372
-  ],
-  "s": 0.92,
-  "seed": 17
- },
- "roar3": {
-  "w": 512,
-  "h": 512,
-  "p": "A majestic golden lion with a flowing golden mane roaring powerfully, mouth wide open, showing sharp white fangs, red tongue and dark throat, fierce eyes, wearing a small jeweled crown, polished gold, black background.",
-  "src": "g-glion.tgz",
-  "init": "glion_0.png",
-  "crop": [
-   150,
-   0,
-   662,
-   512
-  ],
-  "mask": [
-   330,
-   140,
-   500,
-   372
-  ],
-  "s": 1.0,
-  "seed": 29
- },
- "carfree": {
-  "w": 1024,
-  "h": 640,
-  "p": "A futuristic luxury sports car of black and gold with violet neon light strips, original concept design with no logo and no badge, three quarter front view facing right, large wheels fully visible, parked on nothing, no platform, no ground, no floor glow, whole car inside the picture with margin. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark.",
-  "seed": 11
- },
- "carfreeb": {
-  "w": 1024,
-  "h": 640,
-  "p": "Exact side view facing right. A futuristic luxury sports car of black and gold with violet neon light strips, original concept design with no logo and no badge, pure side profile, large wheels fully visible, parked on nothing, no platform, no ground, no floor glow, whole car inside the picture with margin. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark.",
-  "seed": 23
- },
- "ringgold": {
+ "nheart": {
   "w": 768,
   "h": 768,
-  "p": "One simple plain circular ring, thin smooth beveled metal band with two tones, completely undecorated, no gems, no ornaments, large empty pure black hole in the middle, perfectly round, centered, front view. Warm yellow gold with dark bronze inner side. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark.",
+  "p": "A large faceted ruby red crystal heart wrapped in delicate golden filigree vines, small diamonds, warm inner glow. Luxury mobile game gift icon, ultra detailed 3D render, polished gold accents, glossy materials, dramatic rim light, centered, whole object visible with margin, isolated on pure black background, no text, no logo.",
   "seed": 11
  },
- "ringsilver": {
+ "nbear": {
   "w": 768,
   "h": 768,
-  "p": "One simple plain circular ring, thin smooth beveled metal band with two tones, completely undecorated, no gems, no ornaments, large empty pure black hole in the middle, perfectly round, centered, front view. Cold silver with blue steel inner side. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark.",
+  "p": "A premium plush teddy bear with soft cream fur, golden satin bow tie, sitting and hugging a shiny red velvet heart. Luxury mobile game gift icon, ultra detailed 3D render, polished gold accents, glossy materials, dramatic rim light, centered, whole object visible with margin, isolated on pure black background, no text, no logo.",
   "seed": 11
  },
- "ringrose": {
+ "nbday": {
   "w": 768,
   "h": 768,
-  "p": "One simple plain circular ring, thin smooth beveled metal band with two tones, completely undecorated, no gems, no ornaments, large empty pure black hole in the middle, perfectly round, centered, front view. Rose gold with deep pink enamel inner side. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark.",
+  "p": "A luxurious three tier birthday cake, glossy dark chocolate and white cream, gold leaf, strawberries, lit candles with warm flames. Luxury mobile game gift icon, ultra detailed 3D render, polished gold accents, glossy materials, dramatic rim light, centered, whole object visible with margin, isolated on pure black background, no text, no logo.",
   "seed": 11
  },
- "ringdark": {
+ "ncupcake": {
   "w": 768,
   "h": 768,
-  "p": "One simple plain circular ring, thin smooth beveled metal band with two tones, completely undecorated, no gems, no ornaments, large empty pure black hole in the middle, perfectly round, centered, front view. Black obsidian with thin gold edges. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark.",
+  "p": "A luxurious cupcake with swirled pink cream, gold leaf flakes, a fresh raspberry and pearls, in a golden pleated cup. Luxury mobile game gift icon, ultra detailed 3D render, polished gold accents, glossy materials, dramatic rim light, centered, whole object visible with margin, isolated on pure black background, no text, no logo.",
   "seed": 11
  },
- "ptops": {
-  "w": 896,
+ "nwedding": {
+  "w": 768,
   "h": 768,
-  "p": "A sheet of separate small decorative ornaments for assembling round avatar frames, each piece fully separated with wide empty black space around it, front view: six different small golden crest tops, each holding one diamond shaped gem, emerald, sapphire, amethyst, ruby, topaz, pearl, in a two by three grid. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark.",
+  "p": "Two golden wedding rings interlocked, one with a big sparkling diamond, resting on white roses and a white satin ribbon. Luxury mobile game gift icon, ultra detailed 3D render, polished gold accents, glossy materials, dramatic rim light, centered, whole object visible with margin, isolated on pure black background, no text, no logo.",
   "seed": 11
  },
- "psides": {
-  "w": 896,
+ "nproposal": {
+  "w": 768,
   "h": 768,
-  "p": "A sheet of separate small decorative ornaments for assembling round avatar frames, each piece fully separated with wide empty black space around it, front view: three mirrored pairs of curved golden horn shaped ribbons and blades that hug the side of a ring, left and right versions, in three rows. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark.",
+  "p": "Two elegant white swans facing each other, their necks forming a heart, wearing tiny gold crowns, red rose petals around. Luxury mobile game gift icon, ultra detailed 3D render, polished gold accents, glossy materials, dramatic rim light, centered, whole object visible with margin, isolated on pure black background, no text, no logo.",
   "seed": 11
  },
- "pbottoms": {
-  "w": 896,
+ "nram": {
+  "w": 768,
   "h": 768,
-  "p": "A sheet of separate small decorative ornaments for assembling round avatar frames, each piece fully separated with wide empty black space around it, front view: four different small golden knot and shield ornaments for the bottom of a ring, in a two by two grid. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark.",
+  "p": "A majestic ram with huge curved golden horns and luxurious white wool, golden collar with a red gem, standing proud. Luxury mobile game gift icon, ultra detailed 3D render, polished gold accents, glossy materials, dramatic rim light, centered, whole object visible with margin, isolated on pure black background, no text, no logo.",
   "seed": 11
  },
- "pleaves": {
-  "w": 896,
+ "nstraw": {
+  "w": 768,
   "h": 768,
-  "p": "A sheet of separate small decorative ornaments for assembling round avatar frames, each piece fully separated with wide empty black space around it, front view: three mirrored pairs of curved branches, golden laurel, silver feathers, green jade leaves, left and right versions, in three rows. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark.",
+  "p": "Three fresh glossy strawberries dipped in dark chocolate with gold leaf, in a small golden bowl. Luxury mobile game gift icon, ultra detailed 3D render, polished gold accents, glossy materials, dramatic rim light, centered, whole object visible with margin, isolated on pure black background, no text, no logo.",
   "seed": 11
  },
- "pbeasts": {
-  "w": 896,
+ "nice": {
+  "w": 768,
   "h": 768,
-  "p": "A sheet of separate small decorative ornaments for assembling round avatar frames, each piece fully separated with wide empty black space around it, front view: four small golden animal head ornaments seen from the front, lion, dragon, eagle, wolf, in a two by two grid. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark.",
+  "p": "A luxurious ice cream sundae in a golden crystal goblet, vanilla and berry scoops, chocolate drip, gold leaf, cherry on top. Luxury mobile game gift icon, ultra detailed 3D render, polished gold accents, glossy materials, dramatic rim light, centered, whole object visible with margin, isolated on pure black background, no text, no logo.",
   "seed": 11
  },
- "pflowers": {
-  "w": 896,
+ "nfruit": {
+  "w": 768,
   "h": 768,
-  "p": "A sheet of separate small decorative ornaments for assembling round avatar frames, each piece fully separated with wide empty black space around it, front view: six small ornaments, red rose, pink cherry blossom, blue crystal flower, golden lotus, pink butterfly, blue butterfly, in a two by three grid. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark.",
+  "p": "A luxurious golden bowl filled with fresh glossy watermelon slices, grapes, orange and mango, water drops. Luxury mobile game gift icon, ultra detailed 3D render, polished gold accents, glossy materials, dramatic rim light, centered, whole object visible with margin, isolated on pure black background, no text, no logo.",
   "seed": 11
  },
- "psquare": {
-  "w": 896,
+ "neagle": {
+  "w": 768,
   "h": 768,
-  "p": "A sheet of separate small decorative ornaments for assembling round avatar frames, each piece fully separated with wide empty black space around it, front view: four different thin golden corner brackets for a rectangular card, one in each corner of the picture, each with a tiny gem. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark.",
+  "p": "A majestic golden eagle with wide spread wings, sharp detailed feathers, fierce eyes, talons forward. Luxury mobile game gift icon, ultra detailed 3D render, polished gold accents, glossy materials, dramatic rim light, centered, whole object visible with margin, isolated on pure black background, no text, no logo.",
+  "seed": 11
+ },
+ "nbike": {
+  "w": 768,
+  "h": 768,
+  "p": "A futuristic black and gold sport superbike motorcycle, side view facing right, red glowing lights, no brand. Luxury mobile game gift icon, ultra detailed 3D render, polished gold accents, glossy materials, dramatic rim light, centered, whole object visible with margin, isolated on pure black background, no text, no logo.",
   "seed": 11
  }
 }
