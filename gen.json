@@ -1,98 +1,14 @@
 {
- "rdrum2": {
+ "lioness2": {
   "w": 768,
   "h": 768,
-  "p": "An ornate traditional middle eastern goblet drum with golden rim, white skin, red body decorated only with simple golden star and flower geometric pattern, colorful silk tassels, a wooden drumstick resting on top. Absolutely no writing, no calligraphy, no letters. Luxury mobile game gift art, ultra detailed 3D render, polished gold accents, dramatic rim light, centered, whole subject visible with wide margin, isolated on pure black background, no text, no logo.",
-  "seed": 23
+  "p": "A sleek female mountain lion, cougar with smooth short golden fur on the head and neck, slim smooth neck, round ears, standing proudly on four legs, three quarter view with the head turned to the right, mouth closed, calm fierce eyes, full body from head to paws, wearing a thin golden collar with a pink gem. Luxury mobile game gift art, ultra detailed 3D render, dramatic rim light, centered, whole subject visible with wide margin, isolated on pure black background, no text, no logo.",
+  "seed": 11
  },
- "rcannon2": {
-  "w": 1024,
+ "lioness3": {
+  "w": 768,
   "h": 768,
-  "p": "An antique golden cannon on a wooden two wheeled carriage, side view, barrel pointing up to the right, engraved with simple golden star and leaf patterns, polished gold. Absolutely no writing, no calligraphy, no letters. Luxury mobile game gift art, ultra detailed 3D render, polished gold accents, dramatic rim light, centered, whole subject visible with wide margin, isolated on pure black background, no text, no logo.",
-  "seed": 23
- },
- "roar_tiger17": {
-  "w": 512,
-  "h": 512,
-  "p": "A majestic royal bengal tiger with vivid orange fur, black stripes and white muzzle roaring powerfully, mouth wide open, showing sharp white fangs, red tongue and dark throat, wrinkled nose, fierce eyes, wearing a golden jeweled collar, dark background.",
-  "src": "g-tiger.tgz",
-  "init": "tiger_0.png",
-  "crop": [
-   256,
-   0,
-   768,
-   512
-  ],
-  "mask": [
-   505,
-   85,
-   705,
-   352
-  ],
-  "s": 0.92,
-  "seed": 17
- },
- "roar_tiger29": {
-  "w": 512,
-  "h": 512,
-  "p": "A majestic royal bengal tiger with vivid orange fur, black stripes and white muzzle roaring powerfully, mouth wide open, showing sharp white fangs, red tongue and dark throat, wrinkled nose, fierce eyes, wearing a golden jeweled collar, dark background.",
-  "src": "g-tiger.tgz",
-  "init": "tiger_0.png",
-  "crop": [
-   256,
-   0,
-   768,
-   512
-  ],
-  "mask": [
-   505,
-   85,
-   705,
-   352
-  ],
-  "s": 0.92,
-  "seed": 29
- },
- "roar_leopard17": {
-  "w": 512,
-  "h": 512,
-  "p": "A majestic leopard with golden spotted fur roaring powerfully, mouth wide open, showing sharp white fangs, red tongue and dark throat, wrinkled nose, fierce eyes, wearing a golden jeweled collar, dark background.",
-  "src": "g-leopard.tgz",
-  "init": "leopard_0.png",
-  "crop": [
-   256,
-   0,
-   768,
-   512
-  ],
-  "mask": [
-   505,
-   85,
-   705,
-   352
-  ],
-  "s": 0.92,
-  "seed": 17
- },
- "roar_leopard29": {
-  "w": 512,
-  "h": 512,
-  "p": "A majestic leopard with golden spotted fur roaring powerfully, mouth wide open, showing sharp white fangs, red tongue and dark throat, wrinkled nose, fierce eyes, wearing a golden jeweled collar, dark background.",
-  "src": "g-leopard.tgz",
-  "init": "leopard_0.png",
-  "crop": [
-   256,
-   0,
-   768,
-   512
-  ],
-  "mask": [
-   505,
-   85,
-   705,
-   352
-  ],
-  "s": 0.92,
-  "seed": 29
+  "p": "A female lion, sleek hunting lioness with completely smooth short tawny fur on head, cheeks and neck, bare slim neck, no long hair anywhere, round ears, standing proudly on four legs, three quarter view with the head turned to the right, mouth closed, calm fierce eyes, full body from head to paws, wearing a thin golden collar with a pink gem. Luxury mobile game gift art, ultra detailed 3D render, dramatic rim light, centered, whole subject visible with wide margin, isolated on pure black background, no text, no logo.",
+  "seed": 31
  }
 }
