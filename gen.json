@@ -1,37 +1,97 @@
 {
- "ring": {
+ "lva": {
   "w": 768,
   "h": 768,
-  "p": "An ornate circular avatar frame, empty round hole in the middle showing pure black. Sweeping layered golden feathers with pearl white tips rising along both sides, a deep violet enamel band around the ring, a small elegant crown at the top with one cut amethyst, golden palm leaves meeting at the bottom around a small violet gem. Premium mobile game UI asset, hand-painted digital illustration, polished metallic gold with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered, isolated on a plain solid pure black background, high detail, no text, no letters, no watermark."
+  "p": "A single game level badge emblem, a shield with a smooth empty center and no symbol inside, a tiny crescent moon at the bottom. Simple polished bronze shield, two short bronze feathers on each side, small emerald on top. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
  },
- "fire": {
+ "lvb": {
   "w": 768,
   "h": 768,
-  "p": "An ornate circular avatar frame, empty round hole in the middle showing pure black. Made of blazing orange and golden flame wings on both sides, dark red metal ring with golden edges, a falcon head crest at the top, a glowing ruby at the bottom, small sparks. Premium mobile game UI asset, hand-painted digital illustration, polished metallic gold with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered, isolated on a plain solid pure black background, high detail, no text, no letters, no watermark."
+  "p": "A single game level badge emblem, a shield with a smooth empty center and no symbol inside, a tiny crescent moon at the bottom. Polished silver shield with icy blue enamel center, silver wings with three feathers each side, small sapphire on top. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
  },
- "lv": {
+ "lvc": {
   "w": 768,
   "h": 768,
-  "p": "A luxurious level badge emblem: a violet faceted crystal shield with an empty smooth center, thick golden border, three layered golden wings on each side, a small royal crown on top, a crescent moon ornament at the bottom. Premium mobile game UI asset, hand-painted digital illustration, polished metallic gold with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered, isolated on a plain solid pure black background, high detail, no text, no letters, no watermark."
+  "p": "A single game level badge emblem, a shield with a smooth empty center and no symbol inside, a tiny crescent moon at the bottom. Bright gold shield with deep red enamel center, layered golden wings, small golden crown with a ruby on top. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
  },
- "lvset": {
-  "w": 1024,
+ "lvd": {
+  "w": 768,
   "h": 768,
-  "p": "A set of six game rank badges arranged in a grid of two rows and three columns, each badge is an empty round medallion with wings, progressing from simple bronze, silver, blue steel, to gold, ruby and gold, and diamond violet with crown. Wings grow larger with each rank. Premium mobile game UI asset, hand-painted digital illustration, polished metallic gold with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered, isolated on a plain solid pure black background, high detail, no text, no letters, no watermark."
+  "p": "A single game level badge emblem, a shield with a smooth empty center and no symbol inside, a tiny crescent moon at the bottom. Emerald crystal shield with golden border, wings of emerald crystal and gold, a crown of green gems on top. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
  },
- "entry": {
+ "lve": {
+  "w": 768,
+  "h": 768,
+  "p": "A single game level badge emblem, a shield with a smooth empty center and no symbol inside, a tiny crescent moon at the bottom. Cyan diamond crystal shield with white gold border, large angel wings of white feathers with diamond tips, a diamond tiara on top. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
+ },
+ "lvf": {
+  "w": 768,
+  "h": 768,
+  "p": "A single game level badge emblem, a shield with a smooth empty center and no symbol inside, a tiny crescent moon at the bottom. Black obsidian shield cracked with glowing lava, golden border, huge wings of living fire, a spiked golden crown with a large ruby on top. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
+ },
+ "rbutterfly": {
+  "w": 768,
+  "h": 768,
+  "p": "An ornate circular avatar frame, the round hole in the middle is large, empty and pure black. Two large glowing pink butterfly wings made of pink flame and rose crystal spread from the sides, thin rose gold ring, small pink blossoms and sparkles. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
+ },
+ "rfox": {
+  "w": 768,
+  "h": 768,
+  "p": "An ornate circular avatar frame, the round hole in the middle is large, empty and pure black. A white spirit fox head with calm blue eyes at the top, nine flowing white tails with blue glowing tips curling around the ring, silver metal, small blue lightning sparks. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
+ },
+ "rphoenix": {
+  "w": 768,
+  "h": 768,
+  "p": "An ornate circular avatar frame, the round hole in the middle is large, empty and pure black. A majestic violet phoenix at the top with its long purple and gold wings wrapping down both sides of the ring, amethyst gem at the bottom, violet flames. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
+ },
+ "rdragon": {
+  "w": 768,
+  "h": 768,
+  "p": "An ornate circular avatar frame, the round hole in the middle is large, empty and pure black. Two black and purple galaxy dragons facing each other at the top, their scaled bodies wrapping around the ring, star dust in the wings, violet gem at the bottom. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
+ },
+ "rice": {
+  "w": 768,
+  "h": 768,
+  "p": "An ornate circular avatar frame, the round hole in the middle is large, empty and pure black. Sharp pale blue ice crystals and frost feathers growing around a white gold ring, a crown of ice crystals at the top with a sapphire, cold glow. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
+ },
+ "rrose": {
+  "w": 768,
+  "h": 768,
+  "p": "An ornate circular avatar frame, the round hole in the middle is large, empty and pure black. Dark red velvet roses with golden leaves and thorny golden vines, a ruby heart with a small crown at the bottom, black and gold ring. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
+ },
+ "rcards": {
+  "w": 768,
+  "h": 768,
+  "p": "An ornate circular avatar frame, the round hole in the middle is large, empty and pure black. Royal casino theme, a black and gold ring, golden spade, heart, club and diamond ornaments on the four sides, a king crown at the top, two golden dice at the bottom. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
+ },
+ "efire": {
   "w": 1280,
   "h": 448,
-  "p": "A long horizontal entrance banner bar for a game chat room, empty smooth middle area. Royal violet to magenta gradient panel with tiny stars, thick ornate golden border, a round empty portrait ring with golden wings and a crown at the right end, a golden crescent moon and star ornament at the left end. Premium mobile game UI asset, hand-painted digital illustration, polished metallic gold with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered, isolated on a plain solid pure black background, high detail, no text, no letters, no watermark."
+  "p": "A long horizontal entrance banner bar for a game chat room, the middle area is smooth and empty, a round empty portrait ring at the right end. Black and dark red panel with glowing embers, golden border, blazing fire wings around the portrait ring, flames trailing to the left end. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
  },
- "card": {
+ "eice": {
+  "w": 1280,
+  "h": 448,
+  "p": "A long horizontal entrance banner bar for a game chat room, the middle area is smooth and empty, a round empty portrait ring at the right end. Deep blue to cyan panel with snowflakes, silver white border, ice crystal wings around the portrait ring, ice shards at the left end. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
+ },
+ "erose": {
+  "w": 1280,
+  "h": 448,
+  "p": "A long horizontal entrance banner bar for a game chat room, the middle area is smooth and empty, a round empty portrait ring at the right end. Soft pink to magenta panel with sparkles, rose gold border, pink butterfly wings around the portrait ring, roses and petals at the left end. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
+ },
+ "cice": {
   "w": 768,
   "h": 1152,
-  "p": "An ornate vertical rectangular profile card frame, empty inside showing pure black. Thin elegant golden border, corners decorated with golden palm leaves and violet cut gems, a crown with spread golden wings at the top center, a violet jewel with golden scrollwork at the bottom center. Premium mobile game UI asset, hand-painted digital illustration, polished metallic gold with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered, isolated on a plain solid pure black background, high detail, no text, no letters, no watermark."
+  "p": "An ornate vertical rectangular profile card frame, the inside is empty pure black, thin elegant border. White gold and blue ice crystals at the corners, a crown of ice at the top center, a sapphire at the bottom center. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
  },
- "chest": {
+ "cbutterfly": {
   "w": 768,
-  "h": 768,
-  "p": "A magical open treasure chest of violet enamel and gold trim, filled with glowing colorful cut gems and gold coins, blue light shining from inside. Premium mobile game UI asset, hand-painted digital illustration, polished metallic gold with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered, isolated on a plain solid pure black background, high detail, no text, no letters, no watermark."
+  "h": 1152,
+  "p": "An ornate vertical rectangular profile card frame, the inside is empty pure black, thin elegant border. Rose gold vines with pink blossoms, glowing pink butterflies at the corners, a pink heart gem with a small crown at the top center. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
+ },
+ "cphoenix": {
+  "w": 768,
+  "h": 1152,
+  "p": "An ornate vertical rectangular profile card frame, the inside is empty pure black, thin elegant border. Black and violet with golden edges, purple phoenix wings spreading at the top center, violet flames at the lower corners, an amethyst at the bottom center. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
  }
 }
