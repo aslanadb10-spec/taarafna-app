@@ -268,5 +268,89 @@
   "h": 768,
   "p": "A luxurious legendary circular avatar frame, the round hole in the middle is large, empty and pure black. A dark navy blue and silver ring with a roaring white crystal lion head wearing a diamond crown at the top, blue diamond spikes along both sides, a big hexagonal diamond shield at the bottom. Premium mobile game UI asset, legendary tier, hand-painted digital illustration, crisp bevels and engraved details, rich saturated colors, strong rim light, glowing highlights, very clean compact silhouette hugging the ring, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark.",
   "seed": 31
+ },
+ "lx_cfeat": {
+  "w": 384,
+  "h": 768,
+  "p": "One single long wing feather made of faceted pale blue and white diamond crystal with a thin silver spine, perfectly vertical and straight, smooth pointed tip at the top, wide elegant blade, narrow root at the bottom. Premium jewelry render for a luxury mobile game, extremely detailed, polished precious metal and brilliant cut gemstones, crisp reflections, strong rim light, vivid colors, very clean silhouette, isolated on a plain solid pure black background, single object only, centered with margin, front view, no text, no watermark, no picture frame.",
+  "seed": 5
+ },
+ "lx_gfeat": {
+  "w": 384,
+  "h": 768,
+  "p": "One single long wing feather made of polished engraved yellow gold, perfectly vertical and straight, smooth pointed tip at the top, wide elegant solid blade without gaps, narrow root at the bottom. Premium jewelry render for a luxury mobile game, extremely detailed, polished precious metal and brilliant cut gemstones, crisp reflections, strong rim light, vivid colors, very clean silhouette, isolated on a plain solid pure black background, single object only, centered with margin, front view, no text, no watermark, no picture frame.",
+  "seed": 5
+ },
+ "lx_gfeat2": {
+  "w": 384,
+  "h": 768,
+  "p": "One single long wing feather made of deep red enamel with polished gold edges and gold spine, perfectly vertical and straight, smooth pointed tip at the top, wide elegant solid blade without gaps, narrow root at the bottom. Premium jewelry render for a luxury mobile game, extremely detailed, polished precious metal and brilliant cut gemstones, crisp reflections, strong rim light, vivid colors, very clean silhouette, isolated on a plain solid pure black background, single object only, centered with margin, front view, no text, no watermark, no picture frame.",
+  "seed": 5
+ },
+ "lx_pends": {
+  "w": 384,
+  "h": 640,
+  "p": "One hanging jewelry pendant: a small round diamond at the top connected to a big teardrop shaped royal blue sapphire surrounded by tiny white diamonds in a silver setting. Premium jewelry render for a luxury mobile game, extremely detailed, polished precious metal and brilliant cut gemstones, crisp reflections, strong rim light, vivid colors, very clean silhouette, isolated on a plain solid pure black background, single object only, centered with margin, front view, no text, no watermark, no picture frame.",
+  "seed": 5
+ },
+ "lx_pendr": {
+  "w": 384,
+  "h": 640,
+  "p": "One hanging jewelry pendant: a small round ruby at the top connected to a big teardrop shaped red ruby surrounded by an ornate engraved gold setting. Premium jewelry render for a luxury mobile game, extremely detailed, polished precious metal and brilliant cut gemstones, crisp reflections, strong rim light, vivid colors, very clean silhouette, isolated on a plain solid pure black background, single object only, centered with margin, front view, no text, no watermark, no picture frame.",
+  "seed": 5
+ },
+ "lx_roseb": {
+  "w": 576,
+  "h": 576,
+  "p": "One single blooming rose made of translucent royal blue crystal petals with thin silver edges, seen exactly from the front, round, no leaves, no stem. Premium jewelry render for a luxury mobile game, extremely detailed, polished precious metal and brilliant cut gemstones, crisp reflections, strong rim light, vivid colors, very clean silhouette, isolated on a plain solid pure black background, single object only, centered with margin, front view, no text, no watermark, no picture frame.",
+  "seed": 5
+ },
+ "lx_leafs": {
+  "w": 384,
+  "h": 576,
+  "p": "One single elegant pointed leaf made of polished silver covered with tiny diamonds, perfectly vertical, tip at the top, short stem at the bottom. Premium jewelry render for a luxury mobile game, extremely detailed, polished precious metal and brilliant cut gemstones, crisp reflections, strong rim light, vivid colors, very clean silhouette, isolated on a plain solid pure black background, single object only, centered with margin, front view, no text, no watermark, no picture frame.",
+  "seed": 5
+ },
+ "lx_leafg": {
+  "w": 384,
+  "h": 576,
+  "p": "One single elegant pointed acanthus leaf made of polished engraved yellow gold, perfectly vertical, tip at the top, short stem at the bottom. Premium jewelry render for a luxury mobile game, extremely detailed, polished precious metal and brilliant cut gemstones, crisp reflections, strong rim light, vivid colors, very clean silhouette, isolated on a plain solid pure black background, single object only, centered with margin, front view, no text, no watermark, no picture frame.",
+  "seed": 5
+ },
+ "lx_tiara": {
+  "w": 768,
+  "h": 512,
+  "p": "One tall royal tiara crown made of white diamonds and silver with five big royal blue sapphires, symmetrical. Premium jewelry render for a luxury mobile game, extremely detailed, polished precious metal and brilliant cut gemstones, crisp reflections, strong rim light, vivid colors, very clean silhouette, isolated on a plain solid pure black background, single object only, centered with margin, front view, no text, no watermark, no picture frame.",
+  "seed": 5
+ },
+ "lx_crown": {
+  "w": 768,
+  "h": 576,
+  "p": "One tall majestic king crown made of engraved yellow gold with big red rubies and small diamonds, red velvet inside, symmetrical. Premium jewelry render for a luxury mobile game, extremely detailed, polished precious metal and brilliant cut gemstones, crisp reflections, strong rim light, vivid colors, very clean silhouette, isolated on a plain solid pure black background, single object only, centered with margin, front view, no text, no watermark, no picture frame.",
+  "seed": 5
+ },
+ "lx_rings": {
+  "w": 768,
+  "h": 768,
+  "p": "One large perfectly circular ring band seen exactly from the front, platinum with two rims of small white diamonds and a middle channel of square cut royal blue sapphires, the inside of the ring is empty and pure black. Premium jewelry render for a luxury mobile game, extremely detailed, polished precious metal and brilliant cut gemstones, crisp reflections, strong rim light, vivid colors, very clean silhouette, isolated on a plain solid pure black background, single object only, centered with margin, front view, no text, no watermark, no picture frame.",
+  "seed": 5
+ },
+ "lx_ringg": {
+  "w": 768,
+  "h": 768,
+  "p": "One large perfectly circular ring band seen exactly from the front, thick yellow gold with baroque engraved scrolls and a middle channel of deep red enamel with small rubies, the inside of the ring is empty and pure black. Premium jewelry render for a luxury mobile game, extremely detailed, polished precious metal and brilliant cut gemstones, crisp reflections, strong rim light, vivid colors, very clean silhouette, isolated on a plain solid pure black background, single object only, centered with margin, front view, no text, no watermark, no picture frame.",
+  "seed": 5
+ },
+ "lx_broos": {
+  "w": 576,
+  "h": 576,
+  "p": "One jewelry brooch: a huge heart shaped brilliant white diamond in the middle of ornate silver filigree with small blue sapphires, symmetrical. Premium jewelry render for a luxury mobile game, extremely detailed, polished precious metal and brilliant cut gemstones, crisp reflections, strong rim light, vivid colors, very clean silhouette, isolated on a plain solid pure black background, single object only, centered with margin, front view, no text, no watermark, no picture frame.",
+  "seed": 5
+ },
+ "lx_broog": {
+  "w": 576,
+  "h": 576,
+  "p": "One jewelry brooch: a roaring golden lion head with a big ruby in its forehead surrounded by ornate golden filigree mane, symmetrical. Premium jewelry render for a luxury mobile game, extremely detailed, polished precious metal and brilliant cut gemstones, crisp reflections, strong rim light, vivid colors, very clean silhouette, isolated on a plain solid pure black background, single object only, centered with margin, front view, no text, no watermark, no picture frame.",
+  "seed": 5
  }
 }
