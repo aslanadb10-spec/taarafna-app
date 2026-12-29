@@ -6,6 +6,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q pillow; timeout 1500 python3 find.py > log.txt 2>&1 || true; tail -25 log.txt; timeout 600 python3 oga.py 2>&1 | tee oga.txt || true; mkdir -p out; cp log.txt oga.txt out; tar czf find3d.tgz -C out .
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          sudo apt-get update >/dev/null; sudo apt-get install -y libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 >/dev/null
+          pip install -q bpy==4.5.3 numpy; mkdir -p out; timeout 1500 python3 parts.py > log.txt 2>&1 || true; grep -vE "^Fra|^Saved|^Time" log.txt > out/log.txt; tar czf find3d.tgz -C out .
       - env: { GH_TOKEN: '${{ secrets.PRIVATE_TOKEN }}' }
         run: gh release upload admin-private find3d.tgz --repo aslanadb10-spec/taarafna --clobber
