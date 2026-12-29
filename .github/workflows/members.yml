@@ -117,8 +117,9 @@ jobs:
         run: |
           AKEY=$(python3 -c "import json;print(json.load(open('../app/google-services.json'))['client'][0]['api_key'][0]['current_key'])")
           git checkout -- pubspec.lock && flutter pub get --enforce-lockfile
-          # تشويش الكود (--obfuscate): أسامي الكلاسات والدوال بتصير رموز، وملف الرموز بيضل بالبناء وما بينرفع
-          flutter build apk --release --target-platform android-arm,android-arm64 --build-number=$((3000 + ${{ github.run_number }})) --build-name=0.1.${{ github.run_number }} --dart-define=AKEY=$AKEY --dart-define=BUILD=$(date -u +%y%m%d%H) --obfuscate --split-debug-info=build/symbols
+          # تشويش الكود (--obfuscate): أسامي الكلاسات والدوال بتصير رموز، وملف الرموز ما بينرفع لمكان عام (بالمستودع الخاص بس)
+          B=$(date -u +%y%m%d%H); echo "B=$B" >> $GITHUB_ENV
+          flutter build apk --release --target-platform android-arm,android-arm64 --build-number=$((3000 + ${{ github.run_number }})) --build-name=0.1.${{ github.run_number }} --dart-define=AKEY=$AKEY --dart-define=BUILD=$B --obfuscate --split-debug-info=build/symbols
       - name: Check no admin
         working-directory: lab_app
         run: |
@@ -145,6 +146,11 @@ jobs:
             gh release create members-app --repo "${{ github.repository }}" --prerelease --title "هلا بيك" --notes "نسخة الأعضاء"
           fi
           gh release upload members-app taarafna-64.apk taarafna-32.apk --repo "${{ github.repository }}" --clobber
+      - name: Symbols (private repo only)
+        # تقرير الأخطاء من جوالات الناس بيجي عناوين (0x…): هالملف بيقول أي سطر. للمستودع الخاص بس
+        env:
+          GH_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
+        run: tar czf sym-members-$B.tgz -C lab_app/build symbols && gh release upload admin-private sym-members-$B.tgz --repo aslanadb10-spec/taarafna --clobber
       - name: clean
         if: always()
         run: rm -rf "$GITHUB_WORKSPACE"/* || true
