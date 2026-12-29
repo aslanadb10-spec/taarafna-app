@@ -4,7 +4,7 @@ concurrency: { group: render, cancel-in-progress: true }
 jobs:
   g:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, matrix: { m: [lva, lvb, lvc, lvd, lve, lvf, rbutterfly, rfox, rphoenix, rdragon, rice, rrose, rcards, efire, eice, erose, cice, cbutterfly, cphoenix] } }
+    strategy: { fail-fast: false, matrix: { m: [pwingold, pwinice, pwindark, pcrowns, pgems, pcorners, pchains, cgold, cfirethin, cmoon, crosethin, glion, gphoenix, gcar, gcastle, gheart, gdragon, gship, grose] } }
     steps:
       - uses: actions/checkout@v4
       - env: { GT: '${{ github.token }}' }
