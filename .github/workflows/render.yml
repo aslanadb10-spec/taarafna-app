@@ -1,10 +1,10 @@
 name: render
 on: { push: { branches: [render] } }
-concurrency: { group: render-parts1, cancel-in-progress: true }
+concurrency: { group: render-diam1, cancel-in-progress: true }
 jobs:
   g:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, matrix: { m: [pt_goldf1, pt_goldf2, pt_bluef1, pt_bluef2, pt_icef1, pt_icef2, pt_firef1, pt_firef2, pt_rose1, pt_rose2, pt_bfly1, pt_bfly2] } }
+    strategy: { fail-fast: false, matrix: { m: [dm_1, dm_2, dm_3, dm_4, dm_5] } }
     steps:
       - uses: actions/checkout@v4
       - env: { GT: '${{ github.token }}', GH_TOKEN: '${{ secrets.PRIVATE_TOKEN }}' }
