@@ -4,18 +4,8 @@ concurrency: { group: render, cancel-in-progress: true }
 jobs:
   r:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, matrix: { m: [{"n": "fanous", "p": "", "k": "fanous", "o": "", "s": 48, "t": 1, "r": 480}, {"n": "hilal", "p": "", "k": "hilal", "o": "SWING=42", "s": 48, "t": 1, "r": 480}, {"n": "moneygun", "p": "", "k": "moneygun", "o": "SWING=38", "s": 48, "t": 1, "r": 480}, {"n": "goldjet", "p": "", "k": "goldjet", "o": "", "s": 48, "t": 1, "r": 480}, {"n": "mosque9", "p": "glbs/000-096/d499d9113e7440c38aa7922880cbaeff.glb", "k": "x", "o": "", "s": 48, "t": 1, "r": 480}, {"n": "dallah9", "p": "glbs/000-157/0eecf555488e4adfb57cbb0afe7836d6.glb", "k": "x", "o": "", "s": 48, "t": 1, "r": 480}, {"n": "camel1", "p": "glbs/000-038/44ef2ea4b50a49e395e5e3ebbdc99f98.glb", "k": "x", "o": "", "s": 48, "t": 1, "r": 480}, {"n": "cannon8", "p": "glbs/000-115/d93798b2ee5d443fbc37ea9d46c38b23.glb", "k": "x", "o": "X_DROP=lambert1", "s": 48, "t": 1, "r": 480}, {"n": "gift9", "p": "glbs/000-026/1be0f09f70cd422d87cff81073b3c2cb.glb", "k": "x", "o": "", "s": 48, "t": 1, "r": 480}, {"n": "candy9", "p": "glbs/000-145/9b5cf3b735c34cbca29d47bb1bb5808f.glb", "k": "x", "o": "SWING=45 X_YAW=0", "s": 48, "t": 1, "r": 480}, {"n": "candy5", "p": "glbs/000-042/f63a19caad054232bada31bf9dda010b.glb", "k": "x", "o": "", "s": 48, "t": 1, "r": 480}, {"n": "balloon7", "p": "glbs/000-086/ab7a88ee339a4a1b9c36ddbae44ae4a2.glb", "k": "x", "o": "", "s": 48, "t": 1, "r": 480}] } }
     steps:
       - uses: actions/checkout@v4
-        with: { repository: aslanadb10-spec/taarafna, ref: fl-look-2612, token: '${{ secrets.PRIVATE_TOKEN }}', persist-credentials: false, sparse-checkout: lab_app/tools/render }
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }
-      - name: render
-        run: |
-          sudo apt-get update >/dev/null; sudo apt-get install -y libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 >/dev/null
-          pip install -q bpy==4.5.3 numpy || pip install -q bpy numpy
-          mkdir -p m out; [ -z "${{ matrix.m.p }}" ] || curl -fsSL -o m/x.glb "https://huggingface.co/datasets/allenai/objaverse/resolve/main/${{ matrix.m.p }}"; ls -la m
-          env ${{ matrix.m.o }} X_FILE=x.glb SPIN=${{ matrix.m.s || 48 }} STEP=${{ matrix.m.t || 12 }} RES=${{ matrix.m.r || 400 }} timeout 3300 python3 lab_app/tools/render/gifts3d.py ${{ matrix.m.k }} m out > log.txt 2>&1 || true
-          tail -4 log.txt; cp log.txt out/; tar czf x-${{ matrix.m.n }}.tgz -C out .
+      - run: pip install -q pillow; timeout 1500 python3 find.py > log.txt 2>&1 || true; tail -25 log.txt; mkdir -p out; cp log.txt out; tar czf find3d.tgz -C out .
       - env: { GH_TOKEN: '${{ secrets.PRIVATE_TOKEN }}' }
-        run: gh release upload admin-private x-${{ matrix.m.n }}.tgz --repo aslanadb10-spec/taarafna --clobber
+        run: gh release upload admin-private find3d.tgz --repo aslanadb10-spec/taarafna --clobber
