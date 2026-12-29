@@ -1,98 +1,98 @@
 {
- "lioness": {
+ "rdrum2": {
   "w": 768,
   "h": 768,
-  "p": "A majestic lioness without mane, standing proudly on four legs, three quarter view with the head turned to the right, mouth closed, calm fierce eyes, thick shiny fur, full body from head to paws, sleek golden fur, wearing an elegant golden tiara with a pink gem and a jeweled golden collar. Luxury mobile game gift art, ultra detailed 3D render, polished gold accents, dramatic rim light, centered, whole subject visible with wide margin, isolated on pure black background, no text, no logo.",
-  "seed": 11
+  "p": "An ornate traditional middle eastern goblet drum with golden rim, white skin, red body decorated only with simple golden star and flower geometric pattern, colorful silk tassels, a wooden drumstick resting on top. Absolutely no writing, no calligraphy, no letters. Luxury mobile game gift art, ultra detailed 3D render, polished gold accents, dramatic rim light, centered, whole subject visible with wide margin, isolated on pure black background, no text, no logo.",
+  "seed": 23
  },
- "leopard": {
-  "w": 768,
-  "h": 768,
-  "p": "A majestic leopard with golden spotted fur, standing proudly on four legs, three quarter view with the head turned to the right, mouth closed, calm fierce eyes, thick shiny fur, full body from head to paws, wearing a golden collar with emerald gems. Luxury mobile game gift art, ultra detailed 3D render, polished gold accents, dramatic rim light, centered, whole subject visible with wide margin, isolated on pure black background, no text, no logo.",
-  "seed": 11
- },
- "tiger": {
-  "w": 768,
-  "h": 768,
-  "p": "A majestic royal bengal tiger with vivid orange fur and bold black stripes and bright white belly, standing proudly on four legs, three quarter view with the head turned to the right, mouth closed, calm fierce eyes, thick shiny fur, full body from head to paws, wearing a golden collar with a big ruby. Luxury mobile game gift art, ultra detailed 3D render, polished gold accents, dramatic rim light, centered, whole subject visible with wide margin, isolated on pure black background, no text, no logo.",
-  "seed": 11
- },
- "princess": {
-  "w": 768,
-  "h": 1024,
-  "p": "An elegant fairytale princess, full body standing, modest long sleeved royal ball gown in deep purple and gold with a wide embroidered skirt, long wavy brown hair, golden crown with diamonds, gentle smile, hands holding the skirt gracefully, porcelain figurine quality. Luxury mobile game gift art, ultra detailed 3D render, polished gold accents, dramatic rim light, centered, whole subject visible with wide margin, isolated on pure black background, no text, no logo.",
-  "seed": 11
- },
- "yacht": {
-  "w": 1024,
-  "h": 640,
-  "p": "A luxurious modern white and gold mega yacht, exact side view facing right, sleek hull, three decks with glowing warm windows, golden trim, no water, whole boat visible. Luxury mobile game gift art, ultra detailed 3D render, polished gold accents, dramatic rim light, centered, whole subject visible with wide margin, isolated on pure black background, no text, no logo.",
-  "seed": 11
- },
- "dragonf": {
+ "rcannon2": {
   "w": 1024,
   "h": 768,
-  "p": "A mighty crimson and gold dragon flying, side view facing right, huge spread wings raised, long spiked tail, detailed glossy scales, glowing amber eyes, mouth open showing sharp fangs. Luxury mobile game gift art, ultra detailed 3D render, polished gold accents, dramatic rim light, centered, whole subject visible with wide margin, isolated on pure black background, no text, no logo.",
-  "seed": 11
+  "p": "An antique golden cannon on a wooden two wheeled carriage, side view, barrel pointing up to the right, engraved with simple golden star and leaf patterns, polished gold. Absolutely no writing, no calligraphy, no letters. Luxury mobile game gift art, ultra detailed 3D render, polished gold accents, dramatic rim light, centered, whole subject visible with wide margin, isolated on pure black background, no text, no logo.",
+  "seed": 23
  },
- "rlantern": {
-  "w": 768,
-  "h": 768,
-  "p": "An ornate golden Ramadan lantern fanous with colorful stained glass panels in teal, ruby and amber, glowing warm candle light inside, ring handle on top. Luxury mobile game gift art, ultra detailed 3D render, polished gold accents, dramatic rim light, centered, whole subject visible with wide margin, isolated on pure black background, no text, no logo.",
-  "seed": 11
+ "roar_tiger17": {
+  "w": 512,
+  "h": 512,
+  "p": "A majestic royal bengal tiger with vivid orange fur, black stripes and white muzzle roaring powerfully, mouth wide open, showing sharp white fangs, red tongue and dark throat, wrinkled nose, fierce eyes, wearing a golden jeweled collar, dark background.",
+  "src": "g-tiger.tgz",
+  "init": "tiger_0.png",
+  "crop": [
+   256,
+   0,
+   768,
+   512
+  ],
+  "mask": [
+   505,
+   85,
+   705,
+   325
+  ],
+  "s": 0.92,
+  "seed": 17
  },
- "rcannon": {
-  "w": 1024,
-  "h": 768,
-  "p": "An antique ornate golden Ramadan iftar cannon on a wooden two wheeled carriage, side view facing right, engraved arabesque patterns. Luxury mobile game gift art, ultra detailed 3D render, polished gold accents, dramatic rim light, centered, whole subject visible with wide margin, isolated on pure black background, no text, no logo.",
-  "seed": 11
+ "roar_tiger29": {
+  "w": 512,
+  "h": 512,
+  "p": "A majestic royal bengal tiger with vivid orange fur, black stripes and white muzzle roaring powerfully, mouth wide open, showing sharp white fangs, red tongue and dark throat, wrinkled nose, fierce eyes, wearing a golden jeweled collar, dark background.",
+  "src": "g-tiger.tgz",
+  "init": "tiger_0.png",
+  "crop": [
+   256,
+   0,
+   768,
+   512
+  ],
+  "mask": [
+   505,
+   85,
+   705,
+   325
+  ],
+  "s": 0.92,
+  "seed": 29
  },
- "rmoon": {
-  "w": 768,
-  "h": 768,
-  "p": "A big ornate golden crescent moon with engraved arabesque filigree and diamonds, a small glowing golden lantern and a star hanging from it. Luxury mobile game gift art, ultra detailed 3D render, polished gold accents, dramatic rim light, centered, whole subject visible with wide margin, isolated on pure black background, no text, no logo.",
-  "seed": 11
+ "roar_leopard17": {
+  "w": 512,
+  "h": 512,
+  "p": "A majestic leopard with golden spotted fur roaring powerfully, mouth wide open, showing sharp white fangs, red tongue and dark throat, wrinkled nose, fierce eyes, wearing a golden jeweled collar, dark background.",
+  "src": "g-leopard.tgz",
+  "init": "leopard_0.png",
+  "crop": [
+   256,
+   0,
+   768,
+   512
+  ],
+  "mask": [
+   505,
+   85,
+   705,
+   325
+  ],
+  "s": 0.92,
+  "seed": 17
  },
- "rdates": {
-  "w": 768,
-  "h": 768,
-  "p": "A luxurious golden tray with glossy medjool dates stuffed with nuts, a golden arabic coffee pot dallah and two small ornate cups. Luxury mobile game gift art, ultra detailed 3D render, polished gold accents, dramatic rim light, centered, whole subject visible with wide margin, isolated on pure black background, no text, no logo.",
-  "seed": 11
- },
- "rmosque": {
-  "w": 768,
-  "h": 768,
-  "p": "A magnificent miniature golden and turquoise mosque with one large dome and two tall minarets, glowing warm windows, little palm trees, on a round marble base. Luxury mobile game gift art, ultra detailed 3D render, polished gold accents, dramatic rim light, centered, whole subject visible with wide margin, isolated on pure black background, no text, no logo.",
-  "seed": 11
- },
- "rdrum": {
-  "w": 768,
-  "h": 768,
-  "p": "An ornate traditional Ramadan drum with golden rim, white skin, red and gold arabesque body, colorful tassels, and a wooden drumstick. Luxury mobile game gift art, ultra detailed 3D render, polished gold accents, dramatic rim light, centered, whole subject visible with wide margin, isolated on pure black background, no text, no logo.",
-  "seed": 11
- },
- "rbeads": {
-  "w": 768,
-  "h": 768,
-  "p": "A luxurious string of amber prayer beads with golden dividers and a golden tassel, coiled elegantly on a small red velvet cushion with gold trim. Luxury mobile game gift art, ultra detailed 3D render, polished gold accents, dramatic rim light, centered, whole subject visible with wide margin, isolated on pure black background, no text, no logo.",
-  "seed": 11
- },
- "rsweet": {
-  "w": 768,
-  "h": 768,
-  "p": "A golden plate of arabic Ramadan sweets, glossy qatayef filled with cream and pistachio, baklava, honey drops, gold leaf. Luxury mobile game gift art, ultra detailed 3D render, polished gold accents, dramatic rim light, centered, whole subject visible with wide margin, isolated on pure black background, no text, no logo.",
-  "seed": 11
- },
- "rthrone": {
-  "w": 768,
-  "h": 768,
-  "p": "A luxurious royal throne chair, deep purple velvet, carved gold frame, lion armrests, diamonds and a golden crown on top. Luxury mobile game gift art, ultra detailed 3D render, polished gold accents, dramatic rim light, centered, whole subject visible with wide margin, isolated on pure black background, no text, no logo.",
-  "seed": 11
- },
- "rhorse": {
-  "w": 1024,
-  "h": 768,
-  "p": "A majestic white arabian stallion galloping, exact side view facing right, flowing silver mane and tail, golden ornate saddle and bridle with red tassels. Luxury mobile game gift art, ultra detailed 3D render, polished gold accents, dramatic rim light, centered, whole subject visible with wide margin, isolated on pure black background, no text, no logo.",
-  "seed": 11
+ "roar_leopard29": {
+  "w": 512,
+  "h": 512,
+  "p": "A majestic leopard with golden spotted fur roaring powerfully, mouth wide open, showing sharp white fangs, red tongue and dark throat, wrinkled nose, fierce eyes, wearing a golden jeweled collar, dark background.",
+  "src": "g-leopard.tgz",
+  "init": "leopard_0.png",
+  "crop": [
+   256,
+   0,
+   768,
+   512
+  ],
+  "mask": [
+   505,
+   85,
+   705,
+   325
+  ],
+  "s": 0.92,
+  "seed": 29
  }
 }
