@@ -1,65 +1,86 @@
 {
- "roar_lioness17": {
-  "w": 512,
-  "h": 512,
-  "p": "A majestic lioness with short smooth tawny golden fur roaring powerfully, mouth wide open, showing sharp white fangs, red tongue and dark throat, wrinkled nose, fierce eyes, thin golden collar, black background.",
-  "src": "g-lioness3.tgz",
-  "init": "lioness3_0.png",
-  "crop": [
-   256,
-   0,
-   768,
-   512
-  ],
-  "mask": [
-   455,
-   85,
-   640,
-   350
-  ],
-  "s": 0.92,
-  "seed": 17
+ "ac_gold1": {
+  "w": 832,
+  "h": 1024,
+  "p": "Full screen vertical luxury card background artwork for a premium mobile app, flat front view, the artwork fills the whole image edge to edge. A very thin delicate polished gold border line runs close to the four edges, with small elegant ornaments only in the four corners. Deep black and dark brown silk background with soft golden light rays from the top, a faint golden royal lion silhouette glowing at the bottom, golden dust particles, small golden crown ornament at the bottom center. The large middle area is calm, smooth, dark and almost empty so text can be placed on it, soft vignette, details only near the edges and the bottom. Rich deep colors, cinematic light, ultra detailed, high-end game UI, perfectly symmetrical, no people, no text, no letters, no numbers, no logo.",
+  "seed": 11
  },
- "roar_lioness29": {
-  "w": 512,
-  "h": 512,
-  "p": "A majestic lioness with short smooth tawny golden fur roaring powerfully, mouth wide open, showing sharp white fangs, red tongue and dark throat, wrinkled nose, fierce eyes, thin golden collar, black background.",
-  "src": "g-lioness3.tgz",
-  "init": "lioness3_0.png",
-  "crop": [
-   256,
-   0,
-   768,
-   512
-  ],
-  "mask": [
-   455,
-   85,
-   640,
-   350
-  ],
-  "s": 0.92,
-  "seed": 29
+ "ac_gold2": {
+  "w": 832,
+  "h": 1024,
+  "p": "Full screen vertical luxury card background artwork for a premium mobile app, flat front view, the artwork fills the whole image edge to edge. A very thin delicate polished gold border line runs close to the four edges, with small elegant ornaments only in the four corners. Dark espresso brown velvet damask background with subtle golden baroque pattern fading toward the center, golden light from the top, golden laurel leaves and gold coins glowing in the bottom corners. The large middle area is calm, smooth, dark and almost empty so text can be placed on it, soft vignette, details only near the edges and the bottom. Rich deep colors, cinematic light, ultra detailed, high-end game UI, perfectly symmetrical, no people, no text, no letters, no numbers, no logo.",
+  "seed": 23
  },
- "roar_lioness5": {
-  "w": 512,
-  "h": 512,
-  "p": "A majestic lioness with short smooth tawny golden fur roaring powerfully, mouth wide open, showing sharp white fangs, red tongue and dark throat, wrinkled nose, fierce eyes, thin golden collar, black background.",
-  "src": "g-lioness3.tgz",
-  "init": "lioness3_0.png",
-  "crop": [
-   256,
-   0,
-   768,
-   512
-  ],
-  "mask": [
-   455,
-   85,
-   640,
-   350
-  ],
-  "s": 0.92,
-  "seed": 5
+ "ac_ice1": {
+  "w": 832,
+  "h": 1024,
+  "p": "Full screen vertical luxury card background artwork for a premium mobile app, flat front view, the artwork fills the whole image edge to edge. A very thin delicate silver and ice crystal border line runs close to the four edges, with small elegant ornaments only in the four corners. Deep midnight blue frozen background, glowing blue ice crystals growing from the bottom corners, frost on the edges, soft aurora light at the top, tiny snowflakes. The large middle area is calm, smooth, dark and almost empty so text can be placed on it, soft vignette, details only near the edges and the bottom. Rich deep colors, cinematic light, ultra detailed, high-end game UI, perfectly symmetrical, no people, no text, no letters, no numbers, no logo.",
+  "seed": 11
+ },
+ "ac_ice2": {
+  "w": 832,
+  "h": 1024,
+  "p": "Full screen vertical luxury card background artwork for a premium mobile app, flat front view, the artwork fills the whole image edge to edge. A very thin delicate silver and ice crystal border line runs close to the four edges, with small elegant ornaments only in the four corners. Dark blue arctic night, snowy ice palace faint at the bottom, sharp blue crystals in the bottom corners, cold light rays from the top, sparkling frost. The large middle area is calm, smooth, dark and almost empty so text can be placed on it, soft vignette, details only near the edges and the bottom. Rich deep colors, cinematic light, ultra detailed, high-end game UI, perfectly symmetrical, no people, no text, no letters, no numbers, no logo.",
+  "seed": 23
+ },
+ "ac_fire1": {
+  "w": 832,
+  "h": 1024,
+  "p": "Full screen vertical luxury card background artwork for a premium mobile app, flat front view, the artwork fills the whole image edge to edge. A very thin delicate dark red gold border line runs close to the four edges, with small elegant ornaments only in the four corners. Deep black and dark crimson background, realistic flames and glowing lava rising from the bottom edge, floating embers, faint phoenix wings glowing in the darkness. The large middle area is calm, smooth, dark and almost empty so text can be placed on it, soft vignette, details only near the edges and the bottom. Rich deep colors, cinematic light, ultra detailed, high-end game UI, perfectly symmetrical, no people, no text, no letters, no numbers, no logo.",
+  "seed": 11
+ },
+ "ac_fire2": {
+  "w": 832,
+  "h": 1024,
+  "p": "Full screen vertical luxury card background artwork for a premium mobile app, flat front view, the artwork fills the whole image edge to edge. A very thin delicate dark red gold border line runs close to the four edges, with small elegant ornaments only in the four corners. Dark volcanic background with glowing lava cracks at the bottom corners, elegant fire waves along the bottom, red ember sparks, warm red light from the top. The large middle area is calm, smooth, dark and almost empty so text can be placed on it, soft vignette, details only near the edges and the bottom. Rich deep colors, cinematic light, ultra detailed, high-end game UI, perfectly symmetrical, no people, no text, no letters, no numbers, no logo.",
+  "seed": 23
+ },
+ "ac_royal1": {
+  "w": 832,
+  "h": 1024,
+  "p": "Full screen vertical luxury card background artwork for a premium mobile app, flat front view, the artwork fills the whole image edge to edge. A very thin delicate rose gold border line runs close to the four edges, with small elegant ornaments only in the four corners. Deep plum and magenta velvet background, elegant velvet curtains with golden tassels only at the left and right edges, pink roses in the bottom corners, soft pink light from the top, a small crown ornament at the top center. The large middle area is calm, smooth, dark and almost empty so text can be placed on it, soft vignette, details only near the edges and the bottom. Rich deep colors, cinematic light, ultra detailed, high-end game UI, perfectly symmetrical, no people, no text, no letters, no numbers, no logo.",
+  "seed": 11
+ },
+ "ac_royal2": {
+  "w": 832,
+  "h": 1024,
+  "p": "Full screen vertical luxury card background artwork for a premium mobile app, flat front view, the artwork fills the whole image edge to edge. A very thin delicate rose gold border line runs close to the four edges, with small elegant ornaments only in the four corners. Deep burgundy and purple silk background, blooming pink roses and butterflies in the bottom corners, sparkling pink dust, soft light rays from the top. The large middle area is calm, smooth, dark and almost empty so text can be placed on it, soft vignette, details only near the edges and the bottom. Rich deep colors, cinematic light, ultra detailed, high-end game UI, perfectly symmetrical, no people, no text, no letters, no numbers, no logo.",
+  "seed": 23
+ },
+ "ac_diamond1": {
+  "w": 832,
+  "h": 1024,
+  "p": "Full screen vertical luxury card background artwork for a premium mobile app, flat front view, the artwork fills the whole image edge to edge. A very thin delicate platinum silver border line runs close to the four edges, with small elegant ornaments only in the four corners. Deep sapphire navy blue background with stars, big sparkling diamonds and sapphires piled in the bottom corners, blue light rays from the top, glittering particles. The large middle area is calm, smooth, dark and almost empty so text can be placed on it, soft vignette, details only near the edges and the bottom. Rich deep colors, cinematic light, ultra detailed, high-end game UI, perfectly symmetrical, no people, no text, no letters, no numbers, no logo.",
+  "seed": 11
+ },
+ "ac_diamond2": {
+  "w": 832,
+  "h": 1024,
+  "p": "Full screen vertical luxury card background artwork for a premium mobile app, flat front view, the artwork fills the whole image edge to edge. A very thin delicate platinum silver border line runs close to the four edges, with small elegant ornaments only in the four corners. Dark royal blue satin background, crystal chandelier light sparkles at the top edge, brilliant cut diamonds scattered along the bottom, soft blue glow. The large middle area is calm, smooth, dark and almost empty so text can be placed on it, soft vignette, details only near the edges and the bottom. Rich deep colors, cinematic light, ultra detailed, high-end game UI, perfectly symmetrical, no people, no text, no letters, no numbers, no logo.",
+  "seed": 23
+ },
+ "ac_r11m1": {
+  "w": 832,
+  "h": 1024,
+  "p": "Full screen vertical luxury card background artwork for a premium mobile app, flat front view, the artwork fills the whole image edge to edge. A very thin delicate fine gold border line runs close to the four edges, with small elegant ornaments only in the four corners. Black marble background with fine glowing golden veins at the edges, golden art deco ornaments in the corners, faint golden lion head emblem at the bottom, soft golden light from the top. The large middle area is calm, smooth, dark and almost empty so text can be placed on it, soft vignette, details only near the edges and the bottom. Rich deep colors, cinematic light, ultra detailed, high-end game UI, perfectly symmetrical, no people, no text, no letters, no numbers, no logo.",
+  "seed": 11
+ },
+ "ac_r11m2": {
+  "w": 832,
+  "h": 1024,
+  "p": "Full screen vertical luxury card background artwork for a premium mobile app, flat front view, the artwork fills the whole image edge to edge. A very thin delicate fine gold border line runs close to the four edges, with small elegant ornaments only in the four corners. Black onyx and carbon background, thin golden geometric art deco lines at the edges, blue sapphire gems in the corners, soft golden glow at the bottom. The large middle area is calm, smooth, dark and almost empty so text can be placed on it, soft vignette, details only near the edges and the bottom. Rich deep colors, cinematic light, ultra detailed, high-end game UI, perfectly symmetrical, no people, no text, no letters, no numbers, no logo.",
+  "seed": 23
+ },
+ "ac_r11f1": {
+  "w": 832,
+  "h": 1024,
+  "p": "Full screen vertical luxury card background artwork for a premium mobile app, flat front view, the artwork fills the whole image edge to edge. A very thin delicate rose gold border line runs close to the four edges, with small elegant ornaments only in the four corners. Soft pearl pink and lavender dreamy clouds background, pink roses and butterflies in the bottom corners, a faint fairytale castle in the clouds at the bottom, tiny golden stars, soft light from the top. The large middle area is calm, smooth, light pastel and almost empty so text can be placed on it, soft vignette, details only near the edges and the bottom. Delicate pastel colors, cinematic light, ultra detailed, high-end game UI, perfectly symmetrical, no people, no text, no letters, no numbers, no logo.",
+  "seed": 11
+ },
+ "ac_r11f2": {
+  "w": 832,
+  "h": 1024,
+  "p": "Full screen vertical luxury card background artwork for a premium mobile app, flat front view, the artwork fills the whole image edge to edge. A very thin delicate rose gold border line runs close to the four edges, with small elegant ornaments only in the four corners. Pale pink silk and pearls background, blooming pink peonies in the bottom corners, rose gold sparkles, soft lavender light. The large middle area is calm, smooth, light pastel and almost empty so text can be placed on it, soft vignette, details only near the edges and the bottom. Delicate pastel colors, cinematic light, ultra detailed, high-end game UI, perfectly symmetrical, no people, no text, no letters, no numbers, no logo.",
+  "seed": 23
  }
 }
