@@ -1,15 +1,15 @@
 name: render
 on: { push: { branches: [render] } }
-concurrency: { group: render-wide, cancel-in-progress: true }
+concurrency: { group: render-kit, cancel-in-progress: true }
 jobs:
   g:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, matrix: { m: [wgold, wfire, wice, wrose, wdragon, wroyal] } }
+    strategy: { fail-fast: false, matrix: { m: [roar0, roar1, roar2, roar3, carfree, carfreeb, ringgold, ringsilver, ringrose, ringdark, ptops, psides, pbottoms, pleaves, pbeasts, pflowers, psquare] } }
     steps:
       - uses: actions/checkout@v4
-      - env: { GT: '${{ github.token }}' }
+      - env: { GT: '${{ github.token }}', GH_TOKEN: '${{ secrets.PRIVATE_TOKEN }}' }
         run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android; sudo apt-get install -y libgomp1 >/dev/null; free -g | head -2
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android; sudo apt-get install -y libgomp1 >/dev/null; case ${{ matrix.m }} in roar*) pip install -q pillow; gh release download admin-private -p g-glion.tgz --repo aslanadb10-spec/taarafna;; esac
           timeout 3000 python3 gen.py ${{ matrix.m }} 1 2>&1 | tee log.txt || true
           mkdir -p out; cp log.txt out/; tar czf g-${{ matrix.m }}.tgz -C out .
       - env: { GH_TOKEN: '${{ secrets.PRIVATE_TOKEN }}' }

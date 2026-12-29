@@ -23,6 +23,8 @@ dl(*pick(['Comfy-Org/z_image_turbo'], [r'vae/ae\.safetensors', r'ae\.safetensors
 rel = api('https://api.github.com/repos/leejet/stable-diffusion.cpp/releases?per_page=5'); A = [a for r in rel for a in r['assets']]; print([a['name'] for a in A][:14], flush=True)
 a = next(a for a in A if re.search(r'linux.*x86_64', a['name'], re.I) and not re.search('vulkan|rocm|cuda', a['name'], re.I)); subprocess.run(['curl', '-fsSL', '-o', 'w/s.zip', a['browser_download_url']], check=True); zipfile.ZipFile('w/s.zip').extractall('w/s')
 B = next(p for p in glob.glob('w/s/**/*', recursive=True) if os.path.basename(p) in ('sd-cli', 'sd')); os.chmod(B, 0o755); env = dict(os.environ, LD_LIBRARY_PATH=os.path.abspath(os.path.dirname(B)))
-it = json.load(open('gen.json'))[sys.argv[1]]
-for s in range(int(sys.argv[2]) if len(sys.argv) > 2 else 1):
-    t = time.time(); r = subprocess.run([B, '--diffusion-model', 'w/m.gguf', '--vae', 'w/v.safetensors', '--llm', 'w/t.gguf', '-p', it['p'], '--cfg-scale', '1.0', '--steps', '8', '-W', str(it['w']), '-H', str(it['h']), '-s', str(11 + s * 31), '--diffusion-fa', '--vae-tiling', '-t', '4', '-o', f'out/{sys.argv[1]}_{s}.png'], env=env, capture_output=True, text=True); print(s, r.returncode, round(time.time() - t), 's', (r.stdout + r.stderr)[-500:], flush=True)
+it = json.load(open('gen.json'))[sys.argv[1]]; X = []
+if 'init' in it:
+    from PIL import Image, ImageDraw, ImageFilter
+    subprocess.run(['tar', 'xzf', it['src'], '-C', 'w'], check=True); im = Image.open('w/' + it['init']).convert('RGB').crop(it['crop']); im.save('w/i.png'); m = Image.new('L', im.size); x0, y0 = it['crop'][:2]; ImageDraw.Draw(m).ellipse([v - o for v, o in zip(it['mask'], (x0, y0, x0, y0))], fill=255); m.save('w/k.png'); X = ['--init-img', 'w/i.png', '--mask', 'w/k.png', '--strength', str(it['s'])]
+t = time.time(); r = subprocess.run([B, '--diffusion-model', 'w/m.gguf', '--vae', 'w/v.safetensors', '--llm', 'w/t.gguf', '-p', it['p'], '--cfg-scale', '1.0', '--steps', '12' if X else '8', '-W', str(it['w']), '-H', str(it['h']), '-s', str(it.get('seed', 11)), '--diffusion-fa', '--vae-tiling', '-t', '4', '-o', f'out/{sys.argv[1]}_0.png'] + X, env=env, capture_output=True, text=True); print(r.returncode, round(time.time() - t), 's', (r.stdout + r.stderr)[-900:], flush=True)

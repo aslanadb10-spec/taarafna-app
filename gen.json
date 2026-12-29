@@ -1,32 +1,164 @@
 {
- "wgold": {
-  "w": 1152,
-  "h": 896,
-  "p": "A wide landscape user info card frame for a chat app, thin border line, the large inside is completely empty pure black. Decorations sit on top of the border edges and corners, the top center has a small half round notch left free for a portrait. Fine gold border, golden wings spreading along the top edge from the center, small violet gems, a jewel at the bottom center. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
+ "roar0": {
+  "w": 512,
+  "h": 512,
+  "p": "A majestic golden lion with a flowing golden mane roaring powerfully, mouth wide open, showing sharp white fangs, red tongue and dark throat, fierce eyes, wearing a small jeweled crown, polished gold, black background.",
+  "src": "g-glion.tgz",
+  "init": "glion_0.png",
+  "crop": [
+   150,
+   0,
+   662,
+   512
+  ],
+  "mask": [
+   330,
+   140,
+   500,
+   372
+  ],
+  "s": 0.75,
+  "seed": 5
  },
- "wfire": {
-  "w": 1152,
-  "h": 896,
-  "p": "A wide landscape user info card frame for a chat app, thin border line, the large inside is completely empty pure black. Decorations sit on top of the border edges and corners, the top center has a small half round notch left free for a portrait. Black and gold border, flame wings spreading along the top edge from the center, small flames at the lower corners, a ruby at the bottom center. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
+ "roar1": {
+  "w": 512,
+  "h": 512,
+  "p": "A majestic golden lion with a flowing golden mane roaring powerfully, mouth wide open, showing sharp white fangs, red tongue and dark throat, fierce eyes, wearing a small jeweled crown, polished gold, black background.",
+  "src": "g-glion.tgz",
+  "init": "glion_0.png",
+  "crop": [
+   150,
+   0,
+   662,
+   512
+  ],
+  "mask": [
+   330,
+   140,
+   500,
+   372
+  ],
+  "s": 0.85,
+  "seed": 5
  },
- "wice": {
-  "w": 1152,
-  "h": 896,
-  "p": "A wide landscape user info card frame for a chat app, thin border line, the large inside is completely empty pure black. Decorations sit on top of the border edges and corners, the top center has a small half round notch left free for a portrait. White gold border, ice crystal wings spreading along the top edge from the center, frost at the lower corners, a sapphire at the bottom center. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
+ "roar2": {
+  "w": 512,
+  "h": 512,
+  "p": "A majestic golden lion with a flowing golden mane roaring powerfully, mouth wide open, showing sharp white fangs, red tongue and dark throat, fierce eyes, wearing a small jeweled crown, polished gold, black background.",
+  "src": "g-glion.tgz",
+  "init": "glion_0.png",
+  "crop": [
+   150,
+   0,
+   662,
+   512
+  ],
+  "mask": [
+   330,
+   140,
+   500,
+   372
+  ],
+  "s": 0.92,
+  "seed": 17
  },
- "wrose": {
-  "w": 1152,
-  "h": 896,
-  "p": "A wide landscape user info card frame for a chat app, thin border line, the large inside is completely empty pure black. Decorations sit on top of the border edges and corners, the top center has a small half round notch left free for a portrait. Rose gold border, pink butterfly wings spreading along the top edge from the center, roses at the lower corners, a pink heart gem at the bottom center. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
+ "roar3": {
+  "w": 512,
+  "h": 512,
+  "p": "A majestic golden lion with a flowing golden mane roaring powerfully, mouth wide open, showing sharp white fangs, red tongue and dark throat, fierce eyes, wearing a small jeweled crown, polished gold, black background.",
+  "src": "g-glion.tgz",
+  "init": "glion_0.png",
+  "crop": [
+   150,
+   0,
+   662,
+   512
+  ],
+  "mask": [
+   330,
+   140,
+   500,
+   372
+  ],
+  "s": 1.0,
+  "seed": 29
  },
- "wdragon": {
-  "w": 1152,
-  "h": 896,
-  "p": "A wide landscape user info card frame for a chat app, thin border line, the large inside is completely empty pure black. Decorations sit on top of the border edges and corners, the top center has a small half round notch left free for a portrait. Dark silver and violet border, two purple dragons lying along the top edge facing the center, an amethyst at the bottom center. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
+ "carfree": {
+  "w": 1024,
+  "h": 640,
+  "p": "A futuristic luxury sports car of black and gold with violet neon light strips, original concept design with no logo and no badge, three quarter front view facing right, large wheels fully visible, parked on nothing, no platform, no ground, no floor glow, whole car inside the picture with margin. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark.",
+  "seed": 11
  },
- "wroyal": {
-  "w": 1152,
-  "h": 896,
-  "p": "A wide landscape user info card frame for a chat app, thin border line, the large inside is completely empty pure black. Decorations sit on top of the border edges and corners, the top center has a small half round notch left free for a portrait. Black and gold border, golden lion heads at the two upper corners, golden laurel along the top edge, a ruby at the bottom center. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, glowing highlights, very clean silhouette, perfectly symmetrical, front view, centered with margin, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark."
+ "carfreeb": {
+  "w": 1024,
+  "h": 640,
+  "p": "Exact side view facing right. A futuristic luxury sports car of black and gold with violet neon light strips, original concept design with no logo and no badge, pure side profile, large wheels fully visible, parked on nothing, no platform, no ground, no floor glow, whole car inside the picture with margin. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark.",
+  "seed": 23
+ },
+ "ringgold": {
+  "w": 768,
+  "h": 768,
+  "p": "One simple plain circular ring, thin smooth beveled metal band with two tones, completely undecorated, no gems, no ornaments, large empty pure black hole in the middle, perfectly round, centered, front view. Warm yellow gold with dark bronze inner side. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark.",
+  "seed": 11
+ },
+ "ringsilver": {
+  "w": 768,
+  "h": 768,
+  "p": "One simple plain circular ring, thin smooth beveled metal band with two tones, completely undecorated, no gems, no ornaments, large empty pure black hole in the middle, perfectly round, centered, front view. Cold silver with blue steel inner side. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark.",
+  "seed": 11
+ },
+ "ringrose": {
+  "w": 768,
+  "h": 768,
+  "p": "One simple plain circular ring, thin smooth beveled metal band with two tones, completely undecorated, no gems, no ornaments, large empty pure black hole in the middle, perfectly round, centered, front view. Rose gold with deep pink enamel inner side. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark.",
+  "seed": 11
+ },
+ "ringdark": {
+  "w": 768,
+  "h": 768,
+  "p": "One simple plain circular ring, thin smooth beveled metal band with two tones, completely undecorated, no gems, no ornaments, large empty pure black hole in the middle, perfectly round, centered, front view. Black obsidian with thin gold edges. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark.",
+  "seed": 11
+ },
+ "ptops": {
+  "w": 896,
+  "h": 768,
+  "p": "A sheet of separate small decorative ornaments for assembling round avatar frames, each piece fully separated with wide empty black space around it, front view: six different small golden crest tops, each holding one diamond shaped gem, emerald, sapphire, amethyst, ruby, topaz, pearl, in a two by three grid. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark.",
+  "seed": 11
+ },
+ "psides": {
+  "w": 896,
+  "h": 768,
+  "p": "A sheet of separate small decorative ornaments for assembling round avatar frames, each piece fully separated with wide empty black space around it, front view: three mirrored pairs of curved golden horn shaped ribbons and blades that hug the side of a ring, left and right versions, in three rows. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark.",
+  "seed": 11
+ },
+ "pbottoms": {
+  "w": 896,
+  "h": 768,
+  "p": "A sheet of separate small decorative ornaments for assembling round avatar frames, each piece fully separated with wide empty black space around it, front view: four different small golden knot and shield ornaments for the bottom of a ring, in a two by two grid. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark.",
+  "seed": 11
+ },
+ "pleaves": {
+  "w": 896,
+  "h": 768,
+  "p": "A sheet of separate small decorative ornaments for assembling round avatar frames, each piece fully separated with wide empty black space around it, front view: three mirrored pairs of curved branches, golden laurel, silver feathers, green jade leaves, left and right versions, in three rows. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark.",
+  "seed": 11
+ },
+ "pbeasts": {
+  "w": 896,
+  "h": 768,
+  "p": "A sheet of separate small decorative ornaments for assembling round avatar frames, each piece fully separated with wide empty black space around it, front view: four small golden animal head ornaments seen from the front, lion, dragon, eagle, wolf, in a two by two grid. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark.",
+  "seed": 11
+ },
+ "pflowers": {
+  "w": 896,
+  "h": 768,
+  "p": "A sheet of separate small decorative ornaments for assembling round avatar frames, each piece fully separated with wide empty black space around it, front view: six small ornaments, red rose, pink cherry blossom, blue crystal flower, golden lotus, pink butterfly, blue butterfly, in a two by three grid. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark.",
+  "seed": 11
+ },
+ "psquare": {
+  "w": 896,
+  "h": 768,
+  "p": "A sheet of separate small decorative ornaments for assembling round avatar frames, each piece fully separated with wide empty black space around it, front view: four different thin golden corner brackets for a rectangular card, one in each corner of the picture, each with a tiny gem. Premium mobile game UI asset, hand-painted digital illustration, polished metal with crisp bevels, rich saturated colors, strong rim light, very clean silhouette, isolated on a plain solid pure black background, high detail, no text, no letters, no numbers, no watermark.",
+  "seed": 11
  }
 }
