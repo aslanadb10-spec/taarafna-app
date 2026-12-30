@@ -10,7 +10,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: feat, ref: 476387a6b01d9127399aeb67665bd10b6eb6b129, m: perf_new }
+          - { v: feat, ref: 72e6144433f2b30754a465de9351cfd26266e5fb, m: perf_new }
+          - { v: now, ref: 72e6144433f2b30754a465de9351cfd26266e5fb, m: perf_main }
     permissions:
       contents: write
     env:
