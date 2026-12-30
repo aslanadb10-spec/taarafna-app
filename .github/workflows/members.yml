@@ -1,6 +1,6 @@
 name: members (Flutter للناس)
 # نسخة الأعضاء: نفس كود فلوتر (فرع lab-app بالمستودع الخاص، الكود ما بينحفظ هون) بس بلا أدوات الإدارة (ما في ADMIN)،
-# باسم com.taarafna.app وبمفتاح الأعضاء (MEM_KS_B64/MEM_KS_PASS). بترفع لإصدار «members-app» (تجربة) — ما بتلمس الموقع ولا التحديثات.
+# باسم com.taarafna.app وبمفتاح الأعضاء (MEM_KS_B64/MEM_KS_PASS). بتروح للمستودع الخاص بس — ما بتلمس الموقع ولا التحديثات ولا رابط التنزيل.
 on:
   workflow_dispatch:
 concurrency: { group: members-test, cancel-in-progress: true }
@@ -8,7 +8,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
     env:
       # مفتاح الأعضاء: لازم يضل نفسو، وإلا التحديثات ما بتركب فوق
       MEM_KS: ${{ secrets.MEM_KS_B64 }}
@@ -139,12 +139,14 @@ jobs:
           $BT/apksigner verify --print-certs taarafna-64.apk | grep -i "SHA-256" || true
           $BT/aapt2 dump badging taarafna-64.apk | grep -E "^package|native-code|^sdkVersion|^minSdk|uses-permission" || true
           ls -la taarafna-*.apk
-      - name: Upload (test release)
+      - name: Hand over (private repo only)
+        # نسخة التجربة ما بتنحط بالمستودع العام أبداً (المالك 30/12 23:21). بتروح للخاص بس
+        env:
+          GH_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
         run: |
-          if ! gh release view test-app --repo "${{ github.repository }}" >/dev/null 2>&1; then
-            gh release create test-app --repo "${{ github.repository }}" --prerelease --title "نسخة تجربة" --notes "للتجربة بس — مش للأعضاء"
-          fi
-          gh release upload test-app taarafna-64.apk taarafna-32.apk --repo "${{ github.repository }}" --clobber
+          [ "$(gh api repos/aslanadb10-spec/taarafna -q .private)" = "true" ] || { echo "::error::repo not private"; exit 1; }
+          mv taarafna-64.apk members-test.apk
+          gh release upload admin-private members-test.apk --repo aslanadb10-spec/taarafna --clobber
       - name: clean
         if: always()
         run: rm -rf "$GITHUB_WORKSPACE"/* || true
