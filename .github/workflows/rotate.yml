@@ -1,0 +1,33 @@
+name: lab key password
+# مرة وحدة، بطلب المالك 30/12 23:35: كلمة مرور جديدة لملف توقيع نسخة الإدارة، والمفتاح نفسو. الكلمة بتنعمل هون وبتروح عالأسرار، وما بتنطبع
+on: { push: { branches: [lab-key-rotate] } }
+permissions: { contents: read }
+jobs:
+  rotate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: can we manage secrets
+        env: { GH_TOKEN: "${{ secrets.PRIVATE_TOKEN }}" }
+        run: gh secret list --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || { echo "::error::token cannot manage secrets, nothing changed"; exit 3; }
+      - name: rotate
+        env:
+          LAB_KS: ${{ secrets.LAB_KS_B64 }}
+          HAVE: ${{ secrets.LAB_KS_PASS }}
+          GH_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
+        run: |
+          set -euo pipefail; umask 077; D=$RUNNER_TEMP
+          [ -z "$HAVE" ] || { echo "::error::LAB_KS_PASS already set"; exit 1; }
+          echo "$LAB_KS" | base64 -d > $D/a.jks
+          OLD=$(grep -oE -- '--ks-pass pass:[^ ]+' .github/workflows/lab.yml | head -1 | sed 's/.*pass://'); export OLD; echo "::add-mask::$OLD"
+          NEW=$(openssl rand -hex 24); export NEW; echo "::add-mask::$NEW"
+          fp() { keytool -list -v -keystore "$1" -storepass:env "$2" -alias lab 2>/dev/null | grep -m1 "SHA256:" | tr -d ' \t'; }
+          A=$(fp $D/a.jks OLD)
+          keytool -importkeystore -noprompt -srckeystore $D/a.jks -srcstorepass:env OLD -srcalias lab -srckeypass:env OLD -destkeystore $D/b.jks -deststoretype PKCS12 -deststorepass:env NEW -destkeypass:env NEW -destalias lab >/dev/null 2>&1
+          B=$(fp $D/b.jks NEW); echo "before $A"; echo "after  $B"; [ -n "$A" ] && [ "$A" = "$B" ] || { echo "::error::fingerprint changed, nothing replaced"; exit 1; }
+          printf '%s' "$NEW" | gh secret set LAB_KS_PASS --repo "$GITHUB_REPOSITORY"
+          base64 -w0 $D/b.jks | gh secret set LAB_KS_B64 --repo "$GITHUB_REPOSITORY"
+          rm -f $D/a.jks $D/b.jks; echo "replaced"
