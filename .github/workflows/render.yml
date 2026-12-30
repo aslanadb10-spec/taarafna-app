@@ -1,10 +1,10 @@
 name: render
 on: { push: { branches: [render] } }
-concurrency: { group: render-ry1, cancel-in-progress: true }
+concurrency: { group: render-zh1, cancel-in-progress: true }
 jobs:
   g:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, matrix: { m: [ry_peac, ry_phx, ry_crown, ry_panth, et_gold, et_ice, et_fire, et_diam, et_royal, et_r11m, et_r11f] } }
+    strategy: { fail-fast: false, matrix: { m: [me_dragon, me_phoenix, me_tiger, me_lion, me_koi, me_turtle, me_panda, me_horse, sl_lantern, sl_fan, sl_ingot, sl_coins, sl_drum, sl_jade, sl_pearl] } }
     steps:
       - uses: actions/checkout@v4
       - env: { GT: '${{ github.token }}', GH_TOKEN: '${{ secrets.PRIVATE_TOKEN }}' }

@@ -786,5 +786,95 @@
   "h": 448,
   "p": "A wide horizontal entrance banner. At the left end an elegant white swan head with a golden crown and one purple amethyst feathered wing sweeping up bursting out of the banner toward the left with open mouth. Purple pearl plate with thick rose gold border, pink flowers and golden butterflies at the right end. The middle of the banner is a long smooth completely empty plate for a name. Epic fantasy mobile game VIP room entrance banner, hand-painted AAA game UI art, thick beveled polished metal with sharp edges, dramatic rim light, glowing energy, vivid saturated colors, extremely detailed, side composition, centered with margin, isolated on a plain solid pure black background, no text, no letters, no numbers, no watermark.",
   "seed": 7
+ },
+ "me_dragon": {
+  "w": 512,
+  "h": 512,
+  "p": "A round golden medallion with a thick ornate golden rim and deep red enamel background, with a fierce golden Chinese dragon head embossed in the center popping out of the medallion. Premium luxury Chinese mobile casino game icon, hand-painted 3D render, polished gold with crisp bevels, rich lacquer colors, strong rim light, glossy highlights, extremely detailed, front view, single object centered with margin, isolated on a plain solid pure black background, no text, no letters, no numbers, no writing, no watermark.",
+  "seed": 21
+ },
+ "me_phoenix": {
+  "w": 512,
+  "h": 512,
+  "p": "A round golden medallion with a thick ornate golden rim and magenta pink enamel background, with a majestic Chinese phoenix bird with spread colorful tail embossed in the center popping out of the medallion. Premium luxury Chinese mobile casino game icon, hand-painted 3D render, polished gold with crisp bevels, rich lacquer colors, strong rim light, glossy highlights, extremely detailed, front view, single object centered with margin, isolated on a plain solid pure black background, no text, no letters, no numbers, no writing, no watermark.",
+  "seed": 22
+ },
+ "me_tiger": {
+  "w": 512,
+  "h": 512,
+  "p": "A round golden medallion with a thick ornate golden rim and emerald green enamel background, with a roaring orange tiger head embossed in the center popping out of the medallion. Premium luxury Chinese mobile casino game icon, hand-painted 3D render, polished gold with crisp bevels, rich lacquer colors, strong rim light, glossy highlights, extremely detailed, front view, single object centered with margin, isolated on a plain solid pure black background, no text, no letters, no numbers, no writing, no watermark.",
+  "seed": 23
+ },
+ "me_lion": {
+  "w": 512,
+  "h": 512,
+  "p": "A round golden medallion with a thick ornate golden rim and royal blue enamel background, with a Chinese guardian lion dance head, red and gold with fluffy white fur embossed in the center popping out of the medallion. Premium luxury Chinese mobile casino game icon, hand-painted 3D render, polished gold with crisp bevels, rich lacquer colors, strong rim light, glossy highlights, extremely detailed, front view, single object centered with margin, isolated on a plain solid pure black background, no text, no letters, no numbers, no writing, no watermark.",
+  "seed": 24
+ },
+ "me_koi": {
+  "w": 512,
+  "h": 512,
+  "p": "A round golden medallion with a thick ornate golden rim and turquoise enamel background, with a leaping red and white koi fish with water splash embossed in the center popping out of the medallion. Premium luxury Chinese mobile casino game icon, hand-painted 3D render, polished gold with crisp bevels, rich lacquer colors, strong rim light, glossy highlights, extremely detailed, front view, single object centered with margin, isolated on a plain solid pure black background, no text, no letters, no numbers, no writing, no watermark.",
+  "seed": 25
+ },
+ "me_turtle": {
+  "w": 512,
+  "h": 512,
+  "p": "A round golden medallion with a thick ornate golden rim and dark green enamel background, with a jade dragon turtle embossed in the center popping out of the medallion. Premium luxury Chinese mobile casino game icon, hand-painted 3D render, polished gold with crisp bevels, rich lacquer colors, strong rim light, glossy highlights, extremely detailed, front view, single object centered with margin, isolated on a plain solid pure black background, no text, no letters, no numbers, no writing, no watermark.",
+  "seed": 26
+ },
+ "me_panda": {
+  "w": 512,
+  "h": 512,
+  "p": "A round golden medallion with a thick ornate golden rim and light green enamel background, with a cute panda head with bamboo leaves embossed in the center popping out of the medallion. Premium luxury Chinese mobile casino game icon, hand-painted 3D render, polished gold with crisp bevels, rich lacquer colors, strong rim light, glossy highlights, extremely detailed, front view, single object centered with margin, isolated on a plain solid pure black background, no text, no letters, no numbers, no writing, no watermark.",
+  "seed": 27
+ },
+ "me_horse": {
+  "w": 512,
+  "h": 512,
+  "p": "A round golden medallion with a thick ornate golden rim and purple enamel background, with a galloping white horse with golden mane embossed in the center popping out of the medallion. Premium luxury Chinese mobile casino game icon, hand-painted 3D render, polished gold with crisp bevels, rich lacquer colors, strong rim light, glossy highlights, extremely detailed, front view, single object centered with margin, isolated on a plain solid pure black background, no text, no letters, no numbers, no writing, no watermark.",
+  "seed": 28
+ },
+ "sl_lantern": {
+  "w": 512,
+  "h": 512,
+  "p": "A single glowing round red Chinese paper lantern with golden caps and a golden tassel. Premium luxury Chinese mobile casino game icon, hand-painted 3D render, polished gold with crisp bevels, rich lacquer colors, strong rim light, glossy highlights, extremely detailed, front view, single object centered with margin, isolated on a plain solid pure black background, no text, no letters, no numbers, no writing, no watermark.",
+  "seed": 29
+ },
+ "sl_fan": {
+  "w": 512,
+  "h": 512,
+  "p": "A single open red Chinese folding fan with golden edges and cloud pattern. Premium luxury Chinese mobile casino game icon, hand-painted 3D render, polished gold with crisp bevels, rich lacquer colors, strong rim light, glossy highlights, extremely detailed, front view, single object centered with margin, isolated on a plain solid pure black background, no text, no letters, no numbers, no writing, no watermark.",
+  "seed": 30
+ },
+ "sl_ingot": {
+  "w": 512,
+  "h": 512,
+  "p": "A single shiny golden Chinese yuanbao ingot. Premium luxury Chinese mobile casino game icon, hand-painted 3D render, polished gold with crisp bevels, rich lacquer colors, strong rim light, glossy highlights, extremely detailed, front view, single object centered with margin, isolated on a plain solid pure black background, no text, no letters, no numbers, no writing, no watermark.",
+  "seed": 31
+ },
+ "sl_coins": {
+  "w": 512,
+  "h": 512,
+  "p": "Three ancient round golden Chinese coins with square holes tied with a red knot. Premium luxury Chinese mobile casino game icon, hand-painted 3D render, polished gold with crisp bevels, rich lacquer colors, strong rim light, glossy highlights, extremely detailed, front view, single object centered with margin, isolated on a plain solid pure black background, no text, no letters, no numbers, no writing, no watermark.",
+  "seed": 32
+ },
+ "sl_drum": {
+  "w": 512,
+  "h": 512,
+  "p": "A single red Chinese drum with golden studs and golden rim. Premium luxury Chinese mobile casino game icon, hand-painted 3D render, polished gold with crisp bevels, rich lacquer colors, strong rim light, glossy highlights, extremely detailed, front view, single object centered with margin, isolated on a plain solid pure black background, no text, no letters, no numbers, no writing, no watermark.",
+  "seed": 33
+ },
+ "sl_jade": {
+  "w": 512,
+  "h": 512,
+  "p": "A single glowing green jade ring pendant with a golden dragon wrapped around it and a red tassel. Premium luxury Chinese mobile casino game icon, hand-painted 3D render, polished gold with crisp bevels, rich lacquer colors, strong rim light, glossy highlights, extremely detailed, front view, single object centered with margin, isolated on a plain solid pure black background, no text, no letters, no numbers, no writing, no watermark.",
+  "seed": 34
+ },
+ "sl_pearl": {
+  "w": 512,
+  "h": 512,
+  "p": "A single glowing blue dragon pearl orb wrapped in golden flames. Premium luxury Chinese mobile casino game icon, hand-painted 3D render, polished gold with crisp bevels, rich lacquer colors, strong rim light, glossy highlights, extremely detailed, front view, single object centered with margin, isolated on a plain solid pure black background, no text, no letters, no numbers, no writing, no watermark.",
+  "seed": 35
  }
 }
