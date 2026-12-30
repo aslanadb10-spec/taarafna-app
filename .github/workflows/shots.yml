@@ -15,7 +15,7 @@ jobs:
           - { v: c17, ref: c1736a6bc5a6de42042fd7d1810568b36d75c8d8, m: perf_3012 }
           - { v: d13, ref: c2b5c70b9ef2c6632bb8e42f473b11a0177143eb, m: perf_3012 }
           - { v: e15, ref: 73eeafbd974e8181080dd8b21c57cb0e6ebbd8e3, m: perf_3012 }
-          - { v: f14, ref: 29f90487a3d6126504a3773bd3b0acb454325bf7, m: perf_3012 }
+          - { v: f14, ref: 85668cfcb17cbccc6e8e9b39644a5e2c16ca6933, m: perf_3012 }
     permissions:
       contents: write
     env:
@@ -159,8 +159,8 @@ jobs:
             adb uninstall com.taarafna.app; adb install -r -g cmp-$w.apk
             adb shell pm grant com.taarafna.app android.permission.RECORD_AUDIO; adb shell pm grant com.taarafna.app android.permission.BLUETOOTH_CONNECT; adb logcat -G 4M; adb logcat -c
             sleep 20; adb shell am start -n com.taarafna.app/.MainActivity
-            sleep 40
-            for i in $(seq 1 90); do sleep 6; adb logcat -d -s flutter:I > $f; grep -q "PERF END" $f && break; done
+            sleep 20
+            for i in $(seq 1 130); do sleep 6; adb logcat -d -s flutter:I > $f; grep -q "PERF END" $f && break; done
             echo ==CRASH >> $f; adb logcat -d -b crash | head -60 >> $f; echo "CPUMODEL $(grep -m1 'model name' /proc/cpuinfo)" >> $f
           done
           true
