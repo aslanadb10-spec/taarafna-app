@@ -1,10 +1,10 @@
 name: render
 on: { push: { branches: [render] } }
-concurrency: { group: render-rank1, cancel-in-progress: true }
+concurrency: { group: render-chest1, cancel-in-progress: true }
 jobs:
   g:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, matrix: { m: [rl1, rl2, rl3, rl4, rl5, rl6, rl7, rl8, rl9, rl10, rs1, rs2, rs3, rs4, rs5, rs6, rs7, rs8, rs9, rs10] } }
+    strategy: { fail-fast: false, matrix: { m: [ch_g_idle31, ch_g_idle32, ch_g_open31, ch_g_open32, ch_g_empty31, ch_s_idle31, ch_s_idle32, ch_s_open31, ch_s_open32, ch_s_empty31] } }
     steps:
       - uses: actions/checkout@v4
       - env: { GT: '${{ github.token }}', GH_TOKEN: '${{ secrets.PRIVATE_TOKEN }}' }
