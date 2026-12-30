@@ -1,8 +1,8 @@
-name: vidnames
+name: whopaint
 on:
   push:
-    branches: [vidnames]
-concurrency: { group: vidnames, cancel-in-progress: true }
+    branches: [whopaint]
+concurrency: { group: whopaint, cancel-in-progress: true }
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -10,8 +10,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: a11, ref: 4d0f19de537e5e229d43f03d1c26c95cc8f7f7fa, m: vid_names }
-          - { v: f14, ref: 2011f1919fc358ce604aae8277b39a8a07be7f39, m: vid_names }
+          - { v: f14, ref: fe095584319d47911b9a421b81cfced1a47b2a8e, m: perf_who }
     permissions:
       contents: write
     env:
@@ -124,13 +123,13 @@ jobs:
         run: |
           cp ../tool/lab_app/bench/${{ matrix.m }}.dart lib/perf_main.dart
           flutter pub get > /tmp/pg.txt 2>&1
-          flutter build apk --release -t lib/perf_main.dart --target-platform android-x64 > /tmp/b.txt 2>&1 || { grep -E "Error|error" /tmp/b.txt | grep -c . ; mkdir -p ../out; cp /tmp/b.txt ../out/real-${{ matrix.v }}.txt; GH_TOKEN=${{ secrets.PRIVATE_TOKEN }} gh release upload admin-private ../out/real-${{ matrix.v }}.txt --repo aslanadb10-spec/taarafna --clobber; exit 1; }
-          mkdir -p ../keep ../out && cp build/app/outputs/flutter-apk/app-release.apk ../keep/a.apk
+          flutter build apk --debug -t lib/perf_main.dart --target-platform android-x64 > /tmp/b.txt 2>&1 || { grep -E "Error|error" /tmp/b.txt | grep -c . ; mkdir -p ../out; cp /tmp/b.txt ../out/real-${{ matrix.v }}.txt; GH_TOKEN=${{ secrets.PRIVATE_TOKEN }} gh release upload admin-private ../out/real-${{ matrix.v }}.txt --repo aslanadb10-spec/taarafna --clobber; exit 1; }
+          mkdir -p ../keep ../out && cp build/app/outputs/flutter-apk/app-debug.apk ../keep/a.apk
           rm -rf build ~/.gradle/caches android/.gradle
       - name: Keep (private repo)
         env:
           GH_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
-        run: cp keep/a.apk vid-${{ matrix.v }}.apk && gh release upload admin-private vid-${{ matrix.v }}.apk --repo aslanadb10-spec/taarafna --clobber
+        run: cp keep/a.apk who-${{ matrix.v }}.apk && gh release upload admin-private who-${{ matrix.v }}.apk --repo aslanadb10-spec/taarafna --clobber
   bench:
     needs: build
     runs-on: ubuntu-latest
@@ -138,22 +137,22 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { n: 31, order: "a11 f14" }
+          - { n: 41, order: "f14" }
     steps:
       - name: Script
         env:
           GH_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
         run: |
-          mkdir -p out && gh release download admin-private --repo aslanadb10-spec/taarafna -p vid-a11.apk -p vid-f14.apk
+          mkdir -p out && gh release download admin-private --repo aslanadb10-spec/taarafna -p who-f14.apk
           cat > run_emu.sh <<'X'
           adb shell wm size 540x1170; adb shell wm density 210
           for w in $2; do
             f=out/real-pair$1-$w.txt
-            adb uninstall com.taarafna.app; adb install -r -g vid-$w.apk
+            adb uninstall com.taarafna.app; adb install -r -g who-$w.apk
             adb shell pm grant com.taarafna.app android.permission.RECORD_AUDIO; adb shell pm grant com.taarafna.app android.permission.BLUETOOTH_CONNECT; adb logcat -G 4M; adb logcat -c
             sleep 20; adb shell am start -n com.taarafna.app/.MainActivity
             sleep 12
-            for i in $(seq 1 200); do sleep 1; adb logcat -d -s flutter:I > $f; if grep -q "PERF REC" $f; then adb shell screenrecord --time-limit 9 --bit-rate 6000000 /sdcard/v.mp4; adb pull /sdcard/v.mp4 out/vid-$w.mp4; break; fi; done
+            for i in $(seq 1 200); do sleep 1; adb logcat -d -s flutter:I > $f; if false; then adb shell screenrecord --time-limit 9 --bit-rate 6000000 /sdcard/v.mp4; adb pull /sdcard/v.mp4 out/who-$w.mp4; break; fi; grep -q "PERF END" $f && break; done
             echo ==CRASH >> $f; adb logcat -d -b crash | head -60 >> $f; echo "CPUMODEL $(grep -m1 'model name' /proc/cpuinfo)" >> $f
           done
           true
@@ -177,7 +176,7 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
-        run: ls out; gh release upload admin-private out/real-pair*.txt out/vid-*.mp4 --repo aslanadb10-spec/taarafna --clobber
+        run: ls out; gh release upload admin-private out/real-pair*.txt --repo aslanadb10-spec/taarafna --clobber
       - name: clean
         if: always()
         run: rm -rf "$GITHUB_WORKSPACE"/* || true
