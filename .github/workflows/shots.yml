@@ -10,8 +10,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: base, ref: df6b4dc4826d3c8ba0097ad4d89d44843b6ba976, m: perf_main }
-          - { v: now, ref: 476387a6b01d9127399aeb67665bd10b6eb6b129, m: perf_main }
           - { v: feat, ref: 476387a6b01d9127399aeb67665bd10b6eb6b129, m: perf_new }
     permissions:
       contents: write
@@ -125,7 +123,7 @@ jobs:
         run: |
           cp ../tool/lab_app/bench/${{ matrix.m }}.dart lib/perf_main.dart
           flutter pub get > /tmp/pg.txt 2>&1
-          flutter build apk --release -t lib/perf_main.dart --target-platform android-x64 > /tmp/b.txt 2>&1 || { grep -E "Error|error" /tmp/b.txt | grep -c . ; mkdir -p ../out; cp /tmp/b.txt ../out/real-${{ matrix.v }}.txt; }
+          flutter build apk --release -t lib/perf_main.dart --target-platform android-x64 > /tmp/b.txt 2>&1 || { grep -E "Error|error" /tmp/b.txt | grep -c . ; mkdir -p ../out; cp /tmp/b.txt ../out/real-${{ matrix.v }}.txt; GH_TOKEN=${{ secrets.PRIVATE_TOKEN }} gh release upload admin-private ../out/real-${{ matrix.v }}.txt --repo aslanadb10-spec/taarafna --clobber; exit 1; }
           mkdir -p ../keep ../out && cp build/app/outputs/flutter-apk/app-release.apk ../keep/a.apk
           rm -rf build ~/.gradle/caches android/.gradle
       - name: Keep (private repo)
