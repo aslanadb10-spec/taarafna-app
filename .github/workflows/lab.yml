@@ -1,172 +1,23 @@
-name: lab (Flutter trial)
-# نسخة فلوتر التجريبية: بتنبنى من فرع lab-app بالمستودع الخاص (الكود ما بينحفظ هون). ما بتلمس التطبيق الأصلي ولا التحديثات.
-# التشغيل: ملف lab.txt أو يدوياً من Actions.
+name: lab
 on:
-  push:
-    branches: [main]
-    paths: ['lab.txt']
   workflow_dispatch:
-concurrency: { group: lab-2612, cancel-in-progress: true }
+    inputs:
+      ref: { default: '' }
+permissions: { contents: read }
 jobs:
   build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write  # لمسح النسخة العامة القديمة بس
-    env:
-      # مفتاح توقيع النسخة التجريبية بس (مش مفتاح التطبيق الأصلي): ثابت، فكل نسخة جديدة بتتركّب فوق القديمة بلا مسح
-      LAB_KS: ${{ secrets.LAB_KS_B64 }}
-      GH_TOKEN: ${{ github.token }}
     steps:
-      - name: check
-        run: if [ -z "${{ secrets.PRIVATE_TOKEN }}" ]; then echo "::error::PRIVATE_TOKEN missing"; exit 1; fi
-      - name: Private place ready
-        # قبل البناء: المستودع لازم يكون خاص، والمفتاح يقدر يكتب عليه. غير هيك منوقف هون
-        env:
-          GH_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
-        run: |
-          [ "$(gh api repos/aslanadb10-spec/taarafna -q .private)" = "true" ] || { echo "::error::repo not private"; exit 1; }
-          gh release view admin-private --repo aslanadb10-spec/taarafna >/dev/null 2>&1 || gh release create admin-private --repo aslanadb10-spec/taarafna --prerelease --title "admin" --notes "admin"
-      - name: Remove public copy
-        # نسخة الإدارة ما لازم تكون بالمستودع العام (أي حدا كان يقدر ينزّلها): منمسح أي نسخة قديمة هون أول شي
-        run: |
-          gh release delete lab-app --repo "${{ github.repository }}" --yes --cleanup-tag 2>/dev/null || true
-          ! gh release view lab-app --repo "${{ github.repository }}" >/dev/null 2>&1
       - uses: actions/checkout@v4
-        with:
-          repository: aslanadb10-spec/taarafna
-          ref: fl-look-2612
-          token: ${{ secrets.PRIVATE_TOKEN }}
-          persist-credentials: false
+        with: { repository: aslanadb10-spec/taarafna, ref: build-tools, path: bt, token: '${{ secrets.PRIVATE_TOKEN }}', persist-credentials: false }
       - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
+        with: { distribution: temurin, java-version: 17 }
       - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          flutter-version: 3.50.4 # مثبّت: ما بيتبدّل لحالو
-          cache: true
-      - name: Make project
-        working-directory: lab_app
-        run: |
-          flutter --version
-          flutter create --org com.taarafna --project-name lab --platforms android --no-pub .
-          # كود أندرويد تبعنا (شهادة الجوال الحقيقي + بصمة الجوال) فوق يلي عملو flutter create
-          mkdir -p android/app/src/main/kotlin/com/taarafna/lab && rm -f android/app/src/main/kotlin/com/taarafna/lab/MainActivity.kt && cp native/MainActivity.kt android/app/src/main/kotlin/com/taarafna/lab/MainActivity.kt
-          rm -rf lib test assets && mkdir lib assets && cp -r src/. lib/
-          # أيقونة التطبيق الأصلية (هلا بيك) بدل أيقونة فلاتر
-          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do [ -f ../app/icons/$d.png ] && cp ../app/icons/$d.png android/app/src/main/res/mipmap-$d/ic_launcher.png; done; ls ../app/icons
-          cp -r ../site/assets/badges ../site/assets/home assets/ && cp ../site/assets/fire_frame.webp ../site/assets/logo.webp ../site/assets/logo_full.webp assets/
-          # رسومات الفضاء (أصلها SVG) مرسومة WebP بنفس الضبابية والظلال
-          sudo apt-get install -y librsvg2-bin >/dev/null 2>&1 || true
-          python3 -m pip install --quiet pillow || true
-          python3 tools/art.py ../site assets
-          mkdir -p assets/ico assets/emo && cp ../site/assets/ico/bot_merchant.webp ../site/assets/ico/coin.webp ../site/assets/ico/frame_close.webp ../site/assets/ico/frame_angel.webp ../site/assets/ico/frame_eternal.webp assets/ico/ && cp ../site/assets/emo/rx_like.webp ../site/assets/emo/rx_love.webp ../site/assets/emo/rx_haha.webp ../site/assets/emo/rx_wow.webp ../site/assets/emo/rx_sad.webp ../site/assets/emo/rx_angry.webp assets/emo/
-          # تصاميم الأصلي (ألوان الأسامي، الألقاب، الفقاعات، الشارات) من نفس ملفاته
-          node tools/extract.mjs ../site assets/web.json
-          # شارات المستوى والدعم بوجهيها (الرسمة/الرقم) من ranks.js الأصلي — بكروم بلا شاشة
-          npm i --no-save --no-audit --no-fund puppeteer-core >/dev/null 2>&1
-          node tools/ranks.mjs ../site assets/rk2
-          node tools/gift_sfx.mjs ../site assets/sfx
-          node tools/badges.mjs ../site assets/bdg
-          ls assets/rk2 | wc -l
-          # خطوط التطبيق الأصلي (Readex Pro + El Messiri + Amiri) من غوغل
-          mkdir -p fonts
-          ff() { u=$(curl -s "https://fonts.googleapis.com/css2?family=$1:wght@$2" | grep -o 'https://[^)]*\.ttf' | head -1); curl -sL "$u" -o "fonts/$3-$2.ttf"; [ -s "fonts/$3-$2.ttf" ] || { echo "font fail $1 $2"; exit 1; }; }
-          for w in 400 500 600 700; do ff Readex+Pro $w Readex; done
-          for w in 500 700; do ff El+Messiri $w Messiri; done
-          ff Amiri 700 Amiri
-          # خطوط الرسائل المشتراة (نفس msg_style.js)
-          for x in "Aref+Ruqaa Aref" "Reem+Kufi Reem" "Marhey Marhey" "Lemonada Lemonada" "Mada Mada" "Harmattan Harmattan"; do set -- $x; ff $1 400 $2; ff $1 700 $2; done
-          ff Amiri 400 Amiri
-          ff Lalezar 400 Lalezar
-          ff Rakkas 400 Rakkas
-          ls -la fonts
-          M=android/app/src/main/AndroidManifest.xml
-          # أذونات جايين مع مكتبات الصوت وما منستعملهن (كاميرا، تصوير شاشة، حالة الهاتف): بينشالو كلياً، حتى ما حدا يفكر إنو التطبيق بيفتح الكاميرا
-          grep -q 'xmlns:tools' $M || sed -i 's#<manifest #<manifest xmlns:tools="http://schemas.android.com/tools" #' $M
-          for P in CAMERA FOREGROUND_SERVICE_MEDIA_PROJECTION READ_PHONE_STATE READ_EXTERNAL_STORAGE WRITE_EXTERNAL_STORAGE READ_MEDIA_IMAGES READ_MEDIA_VIDEO; do sed -i "s#<application#<uses-permission android:name=\"android.permission.$P\" tools:node=\"remove\"/>\n    <application#" $M; done
-          sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/>\n    <uses-permission android:name="android.permission.RECORD_AUDIO"/>\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>\n    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>\n    <application#' $M
-          sed -i 's#android:label="[^"]*"#android:label="هلا بيك تجربة"#' $M
-          # الرسم بـSkia مش Impeller: على أجهزة كتير (تابلت/Mali) لما ترجع عالتطبيق من تطبيق تاني كان نص الشاشة يطلع أسود (سطح الرسم ما بيرجع كامل)
-          sed -i 's#</application>#    <meta-data android:name="io.flutter.embedding.android.EnableImpeller" android:value="false"/>\n    </application>#' $M
-          for f in android/app/build.gradle.kts android/app/build.gradle; do [ -f $f ] && sed -i -e 's/minSdk = flutter.minSdkVersion/minSdk = 24/' -e 's/minSdkVersion flutter.minSdkVersion/minSdkVersion 24/' $f; done
-          printf -- '-keep class io.agora.** { *; }\n-dontwarn io.agora.**\n-keep class org.webrtc.** { *; }\n-keep class io.livekit.** { *; }\n' > android/app/proguard-rules.pro
-          # مكتبة الصوت مبنية على نسخة أندرويد قديمة: منخليها تتبنى على الأحدث (بدون ما نغيّر شي فيها)
-          R=android/build.gradle.kts
-          { printf '%s\n' 'subprojects {' '    afterEvaluate {' '        if (plugins.hasPlugin("com.android.library")) {' '            extensions.findByName("android")?.withGroovyBuilder { "compileSdkVersion"(36) }' '        }' '    }' '}'; cat $R; } > $R.new && mv $R.new $R
-          # فحص lint تبع مكتبة الصور (image_picker) بيوقع عنسخة Java الحالية (خطأ بأداة الفحص نفسها، مش بالكود): منطفّي فحص البناء النهائي
-          printf '%s\n' 'subprojects {' '    tasks.matching { it.name.startsWith("lintVital") }.configureEach { enabled = false }' '}' >> $R
-          head -12 $R
-          # الصوت بس: منشيل إضافات الفيديو والوجوه والتأثيرات يلي ما منستعملها (كانت ناطرة حجم التطبيق)
-          cat >> android/app/build.gradle.kts <<'KTS'
-          android {
-              packaging {
-                  jniLibs {
-                      // أغورا وWebRTC التنين معهن نفس المكتبة المشتركة: منخلّي وحدة
-                      pickFirsts += setOf("**/libc++_shared.so")
-                      excludes += setOf("**/libagora_lip_sync_extension.so", "**/libagora_clear_vision_extension.so", "**/libagora_spatial_audio_extension.so",
-                          "**/libagora_face_capture_extension.so", "**/libagora_face_detection_extension.so", "**/libagora_segmentation_extension.so",
-                          "**/libagora_content_inspect_extension.so", "**/libagora_video_quality_analyzer_extension.so", "**/libagora_video_av1_encoder_extension.so",
-                          "**/libagora_video_av1_decoder_extension.so", "**/libagora_video_encoder_extension.so", "**/libagora_video_decoder_extension.so",
-                          "**/libagora_audio_beauty_extension.so", "**/libagora_screen_capture_extension.so", "**/libvideo_dec.so", "**/libvideo_enc.so")
-                  }
-              }
-          }
-          KTS
-          grep -n "minSdk\|applicationId" android/app/build.gradle* || true
-      - name: Extra (badges, notifications)
-        working-directory: lab_app
-        run: bash tools/build_extra.sh
-      - name: Build
-        working-directory: lab_app
-        run: |
-          AKEY=$(python3 -c "import json;print(json.load(open('../app/google-services.json'))['client'][0]['api_key'][0]['current_key'])")
-          git checkout -- pubspec.lock && flutter pub get --enforce-lockfile
-          # تشويش الكود (--obfuscate): أسامي الكلاسات والدوال بتصير رموز، وملف الرموز بيضل بالبناء وما بينرفع
-          flutter build apk --release --split-per-abi --target-platform android-arm,android-arm64 --build-number=${{ github.run_number }} --build-name=0.1.${{ github.run_number }} --dart-define=AKEY=$AKEY --dart-define=ADMIN=true --dart-define=VER=${{ github.run_number }} --dart-define=BUILD=$(date -u +%y%m%d%H) --obfuscate --split-debug-info=build/symbols
-      - name: Sign
-        run: |
-          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
-          O=lab_app/build/app/outputs/flutter-apk
-          [ -n "$LAB_KS" ] && echo "$LAB_KS" | base64 -d > $RUNNER_TEMP/ks.jks
-          # 64: أغلب التلفونات. 32: التلفونات القديمة/الضعيفة كتير
-          for a in arm64-v8a:64 armeabi-v7a:32; do
-            IN=$O/app-${a%%:*}-release.apk; OUT=taarafna-lab-${a##*:}.apk
-            if [ -n "$LAB_KS" ]; then $BT/apksigner sign --ks $RUNNER_TEMP/ks.jks --ks-key-alias lab --ks-pass pass:taarafna-lab --key-pass pass:taarafna-lab --out $OUT $IN; else echo "::warning::LAB_KS_B64 missing: مفتاح debug (بيتغيّر كل بناء)"; cp $IN $OUT; fi
-          done
-          rm -f $RUNNER_TEMP/ks.jks
-          $BT/apksigner verify --print-certs taarafna-lab-64.apk | grep -i "SHA-1\|SHA-256" || true
-          ls -la taarafna-lab-*.apk
-      - name: Encrypt (private)
-        # نسخة الإدارة ما بتنرفع مكشوفة لأي مكان: بتتشفّر بمفتاح عام (الخاص بس مع Claude بجلسة المالك)، وبتنحفظ يوم واحد مشفّرة
-        run: |
-          cat > pub.pem <<'PUB'
-          -----BEGIN PUBLIC KEY-----
-          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAuMhbTYac7Qz38Fc0AFjY
-          IWFhGukGNJNf5PhNWRhB++Fls9ZgczW38cf2avxx9kqP34U8ZzAMCJZ3mT3zOdDw
-          ELkiW1BgIyZ9Gjbw4q60rdToSTMg5llplbV0C3VpJYlx09402KZA9F5Ef5PnD9PA
-          jRoIlCAd8XsGoxbUdmIhlLkih3XieeUzylU5YKPU57FlokgLg1txLUjJHrrrWDJ8
-          xosG4LuC94zo4aOLG8PHj99tB5MDgIEFrC2/2zgmhYh9JES1Wypsr9Z7GW4SIBwV
-          4MPMS2c1Y64bj3JP/Dzm3yXiwgPVRosgwPgbuR8KE0iEelbIYXHSxOya6yWm9Edl
-          b625VT8/Ureeb8qIsH3FT+WIB/8ExvDxwRVOI3eCpIXczijzk8/XRW3gcxXaRkj6
-          m5Tv+L2U+JIiG9Y0w6jLEWZfs7sPTReIqjTMbSn7DelOsI4xdFMxNILnMf+lNARn
-          XAFc4m/PItdjP32dhi87mab8ZeOem9Knmx3nT6FDRogVAgMBAAE=
-          -----END PUBLIC KEY-----
-          PUB
-          mkdir enc
-          for f in taarafna-lab-64.apk taarafna-lab-32.apk; do
-            k=$(openssl rand -hex 32)
-            openssl enc -aes-256-cbc -pbkdf2 -salt -pass pass:$k -in $f -out enc/s1-$f.enc
-            printf '%s' "$k" | openssl pkeyutl -encrypt -pubin -inkey pub.pem -pkeyopt rsa_padding_mode:oaep -out enc/s1-$f.key
-            unset k
-          done
-          rm -f taarafna-lab-*.apk; ls -la enc
-      - name: Hand over (private repo only)
-        # قرار صاحب التطبيق 22/12: نسخة الإدارة ما بتنحط بأي مكان عام، ولا مقفولة. بتروح للمستودع الخاص بس
+        with: { channel: stable, flutter-version: '3.50.4', cache: true }
+      - run: bash bt/run.sh admin
         env:
-          GH_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
-        run: gh release upload admin-private enc/* --repo aslanadb10-spec/taarafna --clobber
-      - name: clean
-        if: always()
-        run: rm -rf "$GITHUB_WORKSPACE"/* || true
+          PRIVATE_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          LAB_KS: ${{ secrets.LAB_KS_B64 }}
+          LAB_KS_PASS: ${{ secrets.LAB_KS_PASS }}
+          REF: ${{ inputs.ref }}
