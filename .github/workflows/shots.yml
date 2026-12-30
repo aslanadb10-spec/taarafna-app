@@ -1,8 +1,8 @@
-name: realperf
+name: vidnames
 on:
   push:
-    branches: [realperf]
-concurrency: { group: realperf, cancel-in-progress: true }
+    branches: [vidnames]
+concurrency: { group: vidnames, cancel-in-progress: true }
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -10,12 +10,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: a11, ref: 4d0f19de537e5e229d43f03d1c26c95cc8f7f7fa, m: perf_3012 }
-          - { v: b16, ref: 788e9aeed8a2064460c7a678b47032f0ce36fb1f, m: perf_3012 }
-          - { v: c17, ref: c1736a6bc5a6de42042fd7d1810568b36d75c8d8, m: perf_3012 }
-          - { v: d13, ref: c2b5c70b9ef2c6632bb8e42f473b11a0177143eb, m: perf_3012 }
-          - { v: e15, ref: 73eeafbd974e8181080dd8b21c57cb0e6ebbd8e3, m: perf_3012 }
-          - { v: f14, ref: 29f90487a3d6126504a3773bd3b0acb454325bf7, m: perf_3012 }
+          - { v: a11, ref: 4d0f19de537e5e229d43f03d1c26c95cc8f7f7fa, m: vid_names }
+          - { v: f14, ref: 29f90487a3d6126504a3773bd3b0acb454325bf7, m: vid_names }
     permissions:
       contents: write
     env:
@@ -134,7 +130,7 @@ jobs:
       - name: Keep (private repo)
         env:
           GH_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
-        run: cp keep/a.apk cmp-${{ matrix.v }}.apk && gh release upload admin-private cmp-${{ matrix.v }}.apk --repo aslanadb10-spec/taarafna --clobber
+        run: cp keep/a.apk vid-${{ matrix.v }}.apk && gh release upload admin-private vid-${{ matrix.v }}.apk --repo aslanadb10-spec/taarafna --clobber
   bench:
     needs: build
     runs-on: ubuntu-latest
@@ -142,25 +138,22 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { n: 21, order: "a11 b16 c17 d13 e15 f14" }
-          - { n: 22, order: "f14 e15 d13 c17 b16 a11" }
-          - { n: 23, order: "d13 e15 f14 a11 b16 c17" }
-          - { n: 24, order: "c17 b16 a11 f14 e15 d13" }
+          - { n: 21, order: "a11 f14" }
     steps:
       - name: Script
         env:
           GH_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
         run: |
-          mkdir -p out && gh release download admin-private --repo aslanadb10-spec/taarafna -p cmp-a11.apk -p cmp-b16.apk -p cmp-c17.apk -p cmp-d13.apk -p cmp-e15.apk -p cmp-f14.apk
+          mkdir -p out && gh release download admin-private --repo aslanadb10-spec/taarafna -p vid-a11.apk -p vid-f14.apk
           cat > run_emu.sh <<'X'
           adb shell wm size 540x1170; adb shell wm density 210
           for w in $2; do
             f=out/real-pair$1-$w.txt
-            adb uninstall com.taarafna.app; adb install -r -g cmp-$w.apk
+            adb uninstall com.taarafna.app; adb install -r -g vid-$w.apk
             adb shell pm grant com.taarafna.app android.permission.RECORD_AUDIO; adb shell pm grant com.taarafna.app android.permission.BLUETOOTH_CONNECT; adb logcat -G 4M; adb logcat -c
             sleep 20; adb shell am start -n com.taarafna.app/.MainActivity
-            sleep 40
-            for i in $(seq 1 90); do sleep 6; adb logcat -d -s flutter:I > $f; grep -q "PERF END" $f && break; done
+            sleep 12
+            for i in $(seq 1 200); do sleep 1; adb logcat -d -s flutter:I > $f; if grep -q "PERF REC" $f; then adb shell screenrecord --time-limit 9 --bit-rate 6000000 /sdcard/v.mp4; adb pull /sdcard/v.mp4 out/vid-$w.mp4; break; fi; done
             echo ==CRASH >> $f; adb logcat -d -b crash | head -60 >> $f; echo "CPUMODEL $(grep -m1 'model name' /proc/cpuinfo)" >> $f
           done
           true
@@ -184,7 +177,7 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
-        run: ls out; gh release upload admin-private out/real-pair*.txt --repo aslanadb10-spec/taarafna --clobber
+        run: ls out; gh release upload admin-private out/real-pair*.txt out/vid-*.mp4 --repo aslanadb10-spec/taarafna --clobber
       - name: clean
         if: always()
         run: rm -rf "$GITHUB_WORKSPACE"/* || true
