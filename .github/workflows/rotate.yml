@@ -1,6 +1,6 @@
 name: lab key password
 # مرة وحدة، بطلب المالك 30/12 23:35: كلمة مرور جديدة لملف توقيع نسخة الإدارة، والمفتاح نفسو. الكلمة بتنعمل هون وبتروح عالأسرار، وما بتنطبع
-on: { push: { branches: [lab-key-rotate] } }
+on: { push: { branches: [lab-key-rotate] }, workflow_dispatch: {} }
 permissions: { contents: read }
 jobs:
   rotate:
@@ -11,13 +11,13 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - name: can we manage secrets
-        env: { GH_TOKEN: "${{ secrets.PRIVATE_TOKEN }}" }
+        env: { GH_TOKEN: "${{ secrets.ROTATE_TOKEN }}" }
         run: gh secret list --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || { echo "::error::token cannot manage secrets, nothing changed"; exit 3; }
       - name: rotate
         env:
           LAB_KS: ${{ secrets.LAB_KS_B64 }}
           HAVE: ${{ secrets.LAB_KS_PASS }}
-          GH_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
+          GH_TOKEN: ${{ secrets.ROTATE_TOKEN }}
         run: |
           set -euo pipefail; umask 077; D=$RUNNER_TEMP
           [ -z "$HAVE" ] || { echo "::error::LAB_KS_PASS already set"; exit 1; }
