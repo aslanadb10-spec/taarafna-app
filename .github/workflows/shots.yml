@@ -10,8 +10,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: feat, ref: 72e6144433f2b30754a465de9351cfd26266e5fb, m: perf_new }
-          - { v: now, ref: 72e6144433f2b30754a465de9351cfd26266e5fb, m: perf_main }
+          - { v: a11, ref: 4d0f19de537e5e229d43f03d1c26c95cc8f7f7fa, m: perf_3012 }
+          - { v: b16, ref: 788e9aeed8a2064460c7a678b47032f0ce36fb1f, m: perf_3012 }
+          - { v: c17, ref: c1736a6bc5a6de42042fd7d1810568b36d75c8d8, m: perf_3012 }
+          - { v: d13, ref: c2b5c70b9ef2c6632bb8e42f473b11a0177143eb, m: perf_3012 }
+          - { v: e15, ref: 73eeafbd974e8181080dd8b21c57cb0e6ebbd8e3, m: perf_3012 }
+          - { v: f14, ref: 29f90487a3d6126504a3773bd3b0acb454325bf7, m: perf_3012 }
     permissions:
       contents: write
     env:
@@ -138,16 +142,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { n: 11, order: "base now feat" }
-          - { n: 12, order: "now base feat" }
-          - { n: 13, order: "feat base now" }
-          - { n: 14, order: "feat now base" }
+          - { n: 21, order: "a11 b16 c17 d13 e15 f14" }
+          - { n: 22, order: "f14 e15 d13 c17 b16 a11" }
+          - { n: 23, order: "d13 e15 f14 a11 b16 c17" }
+          - { n: 24, order: "c17 b16 a11 f14 e15 d13" }
     steps:
       - name: Script
         env:
           GH_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
         run: |
-          mkdir -p out && gh release download admin-private --repo aslanadb10-spec/taarafna -p cmp-base.apk -p cmp-now.apk -p cmp-feat.apk
+          mkdir -p out && gh release download admin-private --repo aslanadb10-spec/taarafna -p cmp-a11.apk -p cmp-b16.apk -p cmp-c17.apk -p cmp-d13.apk -p cmp-e15.apk -p cmp-f14.apk
           cat > run_emu.sh <<'X'
           adb shell wm size 540x1170; adb shell wm density 210
           for w in $2; do
