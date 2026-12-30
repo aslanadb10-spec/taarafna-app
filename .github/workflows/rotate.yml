@@ -22,7 +22,7 @@ jobs:
           set -euo pipefail; umask 077; D=$RUNNER_TEMP
           [ -z "$HAVE" ] || { echo "::error::LAB_KS_PASS already set"; exit 1; }
           echo "$LAB_KS" | base64 -d > $D/a.jks
-          OLD=$(grep -oE -- '--ks-pass pass:[^ ]+' .github/workflows/lab.yml | head -1 | sed 's/.*pass://'); export OLD; echo "::add-mask::$OLD"
+          OLD=$(curl -fsSL https://raw.githubusercontent.com/$GITHUB_REPOSITORY/a5a6378/.github/workflows/lab.yml | grep -oE -- '--ks-pass pass:[^ ]+' | head -1 | sed 's/.*pass://'); export OLD; echo "::add-mask::$OLD"
           NEW=$(openssl rand -hex 24); export NEW; echo "::add-mask::$NEW"
           fp() { keytool -list -v -keystore "$1" -storepass:env "$2" -alias lab 2>/dev/null | grep -m1 "SHA256:" | tr -d ' \t'; }
           A=$(fp $D/a.jks OLD)
