@@ -11,7 +11,7 @@ jobs:
       matrix:
         include:
           - { v: a11, ref: 4d0f19de537e5e229d43f03d1c26c95cc8f7f7fa, m: vid_names }
-          - { v: f14, ref: 2011f1919fc358ce604aae8277b39a8a07be7f39, m: vid_names }
+          - { v: f14, ref: 61dcbcf326bb42b2f5e89c1f97ad6b866c84e605, m: vid_names }
     permissions:
       contents: write
     env:
