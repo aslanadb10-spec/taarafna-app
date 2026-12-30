@@ -10,9 +10,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: a11, ref: 4d0f19de537e5e229d43f03d1c26c95cc8f7f7fa, m: perf_1617 }
-          - { v: b16, ref: 788e9aeed8a2064460c7a678b47032f0ce36fb1f, m: perf_1617 }
-          - { v: c17, ref: c1736a6bc5a6de42042fd7d1810568b36d75c8d8, m: perf_1617 }
+          - { v: w15, ref: db0e1d93f0c983b78fa7109b3acb8c9816322fa1, m: perf_gift }
+          - { v: n15, ref: 3c808f7da51492a39308419d53665129e2dc5fc3, m: perf_gift }
     permissions:
       contents: write
     env:
@@ -139,16 +138,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { n: 51, order: "a11 b16 c17" }
-          - { n: 52, order: "c17 b16 a11" }
-          - { n: 53, order: "b16 c17 a11" }
-          - { n: 54, order: "a11 c17 b16" }
+          - { n: 61, order: "w15 n15" }
+          - { n: 62, order: "n15 w15" }
+          - { n: 63, order: "w15 n15" }
+          - { n: 64, order: "n15 w15" }
     steps:
       - name: Script
         env:
           GH_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
         run: |
-          mkdir -p out && gh release download admin-private --repo aslanadb10-spec/taarafna -p cmp-a11.apk -p cmp-b16.apk -p cmp-c17.apk
+          mkdir -p out && gh release download admin-private --repo aslanadb10-spec/taarafna -p cmp-w15.apk -p cmp-n15.apk
           cat > run_emu.sh <<'X'
           adb shell wm size 540x1170; adb shell wm density 210
           for w in $2; do
