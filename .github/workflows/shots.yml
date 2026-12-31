@@ -16,5 +16,6 @@ jobs:
       - run: bash bt/run.sh shots
         env:
           PRIVATE_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
+          REF: dbg-voice
           GH_TOKEN: ${{ github.token }}
           ONLY: ${{ github.event.head_commit.message }}
