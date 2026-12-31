@@ -17,5 +17,4 @@ jobs:
         env:
           PRIVATE_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
           GH_TOKEN: ${{ github.token }}
-          REF: fl-clean-3012
           ONLY: ${{ github.event.head_commit.message }}
