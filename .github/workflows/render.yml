@@ -1,0 +1,24 @@
+name: render
+on: { push: { branches: [render] } }
+concurrency: { group: render, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: { m: '${{ steps.l.outputs.m }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: echo "m=$(cat m.json)" >> "$GITHUB_OUTPUT"
+  g:
+    needs: list
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, matrix: { m: '${{ fromJSON(needs.list.outputs.m) }}' } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: aslanadb10-spec/taarafna, ref: build-tools, path: bt, token: '${{ secrets.PRIVATE_TOKEN }}', persist-credentials: false }
+      - run: bash bt/run.sh render
+        env:
+          PRIVATE_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
+          GT: ${{ github.token }}
+          M: ${{ matrix.m }}
