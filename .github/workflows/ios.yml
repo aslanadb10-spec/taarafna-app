@@ -1,0 +1,20 @@
+name: ios
+on:
+  workflow_dispatch:
+    inputs:
+      ref: { default: '' }
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: aslanadb10-spec/taarafna, ref: build-tools, path: bt, token: '${{ secrets.PRIVATE_TOKEN }}', persist-credentials: false }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, flutter-version: '3.50.4', cache: true }
+      - run: bash bt/run.sh ios
+        env:
+          PRIVATE_TOKEN: ${{ secrets.PRIVATE_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          REF: ${{ inputs.ref }}
